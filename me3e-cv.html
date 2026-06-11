@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robert Medina Betancourt — CV 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --orange:      #FF6B00;
+  --orange2:     #FF8C35;
+  --orange-pale: #FFF3E8;
+  --orange-mid:  #FFD9B5;
+  --dark:        #181A1F;
+  --mid:         #3A3D45;
+  --soft:        #6E7282;
+  --light:       #F3F5F8;
+  --white:       #FFFFFF;
+  --border:      #E4E8EF;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #E4E8F0 0%, #D8DCE6 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 44px 20px;
+}
+
+/* ── WRAPPER ── */
+.cv {
+  width: 940px;
+  display: grid;
+  grid-template-columns: 272px 1fr;
+  background: var(--white);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.04),
+    0 12px 32px rgba(0,0,0,0.10),
+    0 32px 64px rgba(0,0,0,0.08);
+}
+
+/* ══════════════════════════════════
+   SIDEBAR  (dark left panel)
+══════════════════════════════════ */
+.sidebar {
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Photo ── */
+.photo-block {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/5;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.photo-block img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  filter: saturate(1.05);
+}
+.photo-block::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(24,26,31,0.95) 100%
+  );
+}
+.photo-cta {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: var(--orange);
+  color: #fff;
+  font-size: 9.5px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 7px 22px;
+  border-radius: 100px;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(255,107,0,0.55);
+}
+
+/* ── Sidebar content ── */
+.sidebar-inner {
+  padding: 26px 20px 36px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+
+.sb-section {}
+
+.sb-title {
+  font-size: 8.5px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 13px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sb-title::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(255,107,0,0.3), transparent);
+}
+
+/* Contact */
+.contact-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.contact-list li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 400; color: #9DA3B0;
+  line-height: 1.4;
+}
+.contact-list li a { color: #BFC4D0; text-decoration: none; transition: color .2s; }
+.contact-list li a:hover { color: var(--orange); }
+.c-ic {
+  width: 27px; height: 27px; flex-shrink: 0;
+  background: rgba(255,107,0,0.12);
+  border: 1px solid rgba(255,107,0,0.28);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.c-ic svg { width: 12px; height: 12px; fill: var(--orange); }
+
+/* Skill bars */
+.skills-list { display: flex; flex-direction: column; gap: 9px; }
+.sk-row { display: flex; flex-direction: column; gap: 4px; }
+.sk-meta { display: flex; justify-content: space-between; align-items: baseline; }
+.sk-name { font-size: 10.5px; font-weight: 500; color: #BFC4D0; }
+.sk-pct  { font-size: 9px; font-weight: 600; color: var(--orange); }
+.sk-bar  {
+  height: 4px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 100px; overflow: hidden;
+}
+.sk-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--orange), var(--orange2));
+}
+
+/* Chips */
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  font-size: 9.5px; font-weight: 500;
+  color: #9DA3B0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  padding: 3px 10px; border-radius: 100px;
+  transition: all .2s; cursor: default;
+}
+.chip:hover,
+.chip.hi {
+  color: var(--orange);
+  background: rgba(255,107,0,0.13);
+  border-color: rgba(255,107,0,0.4);
+}
+
+/* Edu */
+.edu-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.edu-list li {
+  padding-left: 14px; position: relative;
+  font-size: 10.5px; color: #9DA3B0; line-height: 1.45;
+}
+.edu-list li::before {
+  content: '';
+  position: absolute; left: 0; top: 5px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 6px rgba(255,107,0,.5);
+}
+.edu-list li strong { display: block; color: #CDD1DB; font-weight: 500; font-size: 11px; }
+
+/* ══════════════════════════════════
+   MAIN  (white right panel)
+══════════════════════════════════ */
+.main {
+  background: var(--white);
+  padding: 42px 38px 52px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+
+/* ── Name block ── */
+.hdr-name .first {
+  display: block;
+  font-size: 56px; font-weight: 800;
+  color: var(--dark);
+  line-height: 0.88; letter-spacing: -2.5px;
+}
+.hdr-name .last {
+  display: block;
+  font-size: 22px; font-weight: 300;
+  color: var(--soft); letter-spacing: .06em; line-height: 1.6;
+}
+.hdr-badges {
+  margin-top: 16px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.role-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--orange-pale);
+  border: 1.5px solid var(--orange-mid);
+  border-radius: 100px;
+  padding: 6px 16px;
+}
+.role-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(255,107,0,.2);
+  flex-shrink: 0;
+}
+.role-badge span {
+  font-size: 11px; font-weight: 600;
+  color: var(--orange); letter-spacing: .04em;
+}
+.exp-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--light);
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 11px; font-weight: 600; color: var(--mid);
+}
+.exp-badge b { color: var(--orange); }
+
+/* ── Section heading ── */
+.sec-head {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 16px;
+}
+.sec-label {
+  font-size: 9.5px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--dark); white-space: nowrap;
+}
+.sec-line { flex: 1; height: 1.5px; background: var(--border); }
+.sec-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--orange); flex-shrink: 0;
+}
+
+/* ── About ── */
+.about-text {
+  font-size: 12px; color: var(--soft);
+  line-height: 1.9; font-weight: 400;
+}
+.about-text strong { color: var(--dark); font-weight: 600; }
+
+/* ── Key skills ── */
+.key-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.key-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--orange-pale);
+  border: 1.5px solid var(--orange-mid);
+  border-radius: 11px;
+  padding: 9px 13px;
+  font-size: 11px; font-weight: 500; color: var(--mid);
+  transition: all .2s;
+}
+.key-item:hover {
+  background: #FFE9D0;
+  border-color: var(--orange);
+  color: var(--dark);
+}
+.key-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--orange); flex-shrink: 0;
+}
+
+/* ── Experience ── */
+.exp-list { display: flex; flex-direction: column; gap: 12px; }
+.exp-card {
+  border: 1.5px solid var(--border);
+  border-radius: 15px; overflow: hidden;
+  transition: box-shadow .25s, border-color .25s;
+}
+.exp-card:hover {
+  border-color: var(--orange-mid);
+  box-shadow: 0 6px 24px rgba(255,107,0,.09);
+}
+.exp-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 16px;
+  background: var(--light);
+  gap: 10px; flex-wrap: wrap;
+}
+.exp-role  { font-size: 12.5px; font-weight: 700; color: var(--dark); }
+.exp-co    { font-size: 10.5px; font-weight: 500; color: var(--orange); margin-top: 1px; }
+.exp-period {
+  font-size: 9.5px; font-weight: 700;
+  color: #fff; background: var(--orange);
+  padding: 3px 13px; border-radius: 100px;
+  white-space: nowrap; flex-shrink: 0;
+  letter-spacing: .04em;
+}
+.exp-body  { padding: 12px 16px; }
+.exp-desc  { font-size: 11.5px; color: var(--soft); line-height: 1.75; }
+.exp-tags  { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.exp-tag {
+  font-size: 9.5px; font-weight: 600;
+  color: var(--orange);
+  background: var(--orange-pale);
+  border: 1px solid var(--orange-mid);
+  padding: 2px 10px; border-radius: 100px;
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .cv  { box-shadow: none; border-radius: 0; width: 100%; }
+  .exp-card:hover { border-color: var(--border); box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="cv">
+
+  <!-- ════ SIDEBAR ════ -->
+  <aside class="sidebar">
+
+    <div class="photo-block">
+      <img src="https://3e13.netlify.app/orange/images/perfil.webp"
+           alt="Robert Medina Betancourt"
+           onerror="this.style.display='none'">
+      <span class="photo-cta">✦ Trabaja conmigo</span>
+    </div>
+
+    <div class="sidebar-inner">
+
+      <!-- Contacto -->
+      <div class="sb-section">
+        <p class="sb-title">Contacto</p>
+        <ul class="contact-list">
+          <li>
+            <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></span>
+            55 7512 8958
+          </li>
+          <li>
+            <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+            <a href="mailto:meberoberrt@gmail.com">meberoberrt@gmail.com</a>
+          </li>
+          <li>
+            <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+            Ciudad de México
+          </li>
+          <li>
+            <span class="c-ic"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.9 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></span>
+            <a href="https://3e13.netlify.app/" target="_blank">Click para ver</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Habilidades -->
+      <div class="sb-section">
+        <p class="sb-title">Dominio</p>
+        <div class="skills-list">
+          <div class="sk-row">
+            <div class="sk-meta"><span class="sk-name">UX/UI </span><span class="sk-pct">95%</span></div>
+            <div class="sk-bar"><div class="sk-fill" style="width:95%"></div></div>
+          </div>
+          <div class="sk-row">
+            <div class="sk-meta"><span class="sk-name">E-commerce / Shopify</span><span class="sk-pct">90%</span></div>
+            <div class="sk-bar"><div class="sk-fill" style="width:90%"></div></div>
+          </div>
+          <div class="sk-row">
+            <div class="sk-meta"><span class="sk-name">Full Stack Dev</span><span class="sk-pct">85%</span></div>
+            <div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div>
+          </div>
+          <div class="sk-row">
+            <div class="sk-meta"><span class="sk-name">APIs / Webhooks</span><span class="sk-pct">85%</span></div>
+            <div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div>
+          </div>
+          <div class="sk-row">
+            <div class="sk-meta"><span class="sk-name">Marketing Digital</span><span class="sk-pct">82%</span></div>
+            <div class="sk-bar"><div class="sk-fill" style="width:82%"></div></div>
+          </div>
+          <div class="sk-row">
+            <div class="sk-meta"><span class="sk-name">Branding / Audiovisual</span><span class="sk-pct">92%</span></div>
+            <div class="sk-bar"><div class="sk-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stack -->
+      <div class="sb-section">
+        <p class="sb-title">Stack Tecnológico</p>
+        <div class="chips">
+          <span class="chip hi">HTML/CSS</span>
+          <span class="chip hi">JavaScript</span>
+          <span class="chip hi">Vue.js</span>
+          <span class="chip hi">React</span>
+          <span class="chip hi">Node.js</span>
+          <span class="chip hi">MongoDB</span>
+          <span class="chip hi">Shopify</span>
+          <span class="chip hi">Liquid</span>
+          <span class="chip hi">WooCommerce</span>
+          <span class="chip hi">Magento</span>
+          <span class="chip hi">Git</span>
+          <span class="chip hi">Twilio</span>
+          <span class="chip hi">REST APIs</span>
+          <span class="chip hi">Webhooks</span>
+          <span class="chip hi">Figma</span>
+          <span class="chip hi">Adobe XD</span>
+          <span class="chip hi">VVVV</span>
+          <span class="chip hi">IA Aplicada</span>
+        </div>
+      </div>
+
+      <!-- Adobe -->
+      <div class="sb-section">
+        <p class="sb-title">Adobe Suite</p>
+        <div class="chips">
+          <span class="chip">Photoshop</span>
+          <span class="chip">Illustrator</span>
+          <span class="chip">Premiere</span>
+          <span class="chip">After Effects</span>
+          <span class="chip">InDesign</span>
+          <span class="chip">Animate</span>
+        </div>
+      </div>
+
+      <!-- Educación -->
+      <div class="sb-section">
+        <p class="sb-title">Educación</p>
+        <ul class="edu-list">
+          <li><strong>Google Career Certificates</strong>UX/UI Design</li>
+          <li><strong>SAE Institute CDMX</strong>Diseño y Animación</li>
+          <li><strong>UACM</strong>Comunicación y Cultura</li>
+          <li><strong>Cecati 108</strong>Video, Foto y Animación 3D</li>
+          <li><strong>Diplomado</strong>HTML &amp; CSS</li>
+          <li><strong>Especialización</strong>Full Stack · Vue · React · Node · APIs · Shopify</li>
+        </ul>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ════ MAIN ════ -->
+  <main class="main">
+
+    <header>
+      <div class="hdr-name">
+        <span class="first">Robert</span>
+        <span class="last">Medina Betancourt</span>
+      </div>
+      <div class="hdr-badges">
+        <div class="role-badge">
+          <span class="role-dot"></span>
+          <span>Full Stack Developer &amp; UX/UI Designer</span>
+        </div>
+        <div class="exp-badge">+<b>14</b>&nbsp;años de experiencia</div>
+      </div>
+    </header>
+
+    <!-- Acerca de mí -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-label">Acerca de mí</span>
+        <div class="sec-line"></div>
+        <span class="sec-dot"></span>
+      </div>
+      <p class="about-text">
+        Diseñador Multimedia y <strong>Full Stack Developer</strong> con más de <strong>14 años de experiencia</strong>
+        en la creación de experiencias digitales, plataformas e-commerce y soluciones tecnológicas enfocadas en resultados.
+        He fortalecido mi perfil técnico integrando <strong>Vue.js, React, Node.js, MongoDB</strong> y <strong>Shopify
+        (Liquid)</strong>, así como servicios de comunicación con <strong>Twilio</strong> y lógica backend con
+        HTTP requests y webhooks. Mi enfoque combina diseño, tecnología y negocio para desarrollar productos
+        digitales escalables, optimizados y orientados a conversión.
+      </p>
+    </section>
+
+    <!-- Habilidades clave -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-label">Habilidades Clave</span>
+        <div class="sec-line"></div>
+        <span class="sec-dot"></span>
+      </div>
+      <div class="key-grid">
+        <div class="key-item"><span class="key-dot"></span>Full Stack (Frontend + Backend)</div>
+        <div class="key-item"><span class="key-dot"></span>UX/UI</div>
+        <div class="key-item"><span class="key-dot"></span>Arquitectura E-commerce</div>
+        <div class="key-item"><span class="key-dot"></span>Integración de APIs &amp; Servicios</div>
+        <div class="key-item"><span class="key-dot"></span>Automatización de Procesos</div>
+        <div class="key-item"><span class="key-dot"></span>Marketing Digital &amp; Performance</div>
+        <div class="key-item"><span class="key-dot"></span>Branding &amp; Contenido Audiovisual</div>
+        <div class="key-item"><span class="key-dot"></span>Sistemas Omnicanal (POS + Online)</div>
+      </div>
+    </section>
+
+
+     <div class="exp-co">ULTIMO EMPLEO: Desarrollador Fullstack
+Desarrollo de APIs REST con ASP.NET Core, autenticación JWT, manejo de bases de datos SQL y despliegue en producción con Docker.</div>
+
+    <!-- Experiencia -->
+    <section>
+      <div class="sec-head">
+        <span class="sec-label">Experiencia</span>
+        <div class="sec-line"></div>
+        <span class="sec-dot"></span>
+      </div>
+      <div class="exp-list">
+
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <div class="exp-role">Full Stack Developer &amp; UX/UI Designer</div>
+              <div class="exp-co">Freelance · Independiente</div>
+            </div>
+            <div class="exp-period">2021-2023</div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-desc">Desarrollo de tiendas Shopify con temas custom y optimización UX/UI. Arquitecturas e-commerce en Shopify, WooCommerce y Magento. Frontend con Vue.js y React, backend con Node.js y MongoDB. Integración de APIs, webhooks y Twilio para comunicación automatizada (SMS y flujos interactivos). Sistemas POS e inventarios para entornos omnicanal. Automatización de marketing digital: funnels, email y tracking.</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Shopify / Liquid</span><span class="exp-tag">Vue.js</span>
+              <span class="exp-tag">React</span><span class="exp-tag">Node.js</span>
+              <span class="exp-tag">MongoDB</span><span class="exp-tag">Twilio</span>
+              <span class="exp-tag">REST APIs</span><span class="exp-tag">Webhooks</span><span class="exp-tag">Git</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <div class="exp-role">Coordinador de Diseño Multimedia</div>
+              <div class="exp-co">Mica Publicidad</div>
+            </div>
+            <div class="exp-period">2016 — 2021</div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-desc">Coordinación de proyectos digitales en espacios comerciales de alto impacto. Contenido interactivo para pantallas LCD, kioscos táctiles y experiencias digitales. Campañas en Antara, Artz Pedregal y Barrio Santa Fe. Liderazgo de equipos creativos y ejecución de estrategias visuales.</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Digital Signage</span><span class="exp-tag">Gestión de Equipos</span>
+              <span class="exp-tag">Campañas Digitales</span><span class="exp-tag">Adobe Suite</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <div class="exp-role">Diseñador y Postproducción</div>
+              <div class="exp-co">QuantUM Studio</div>
+            </div>
+            <div class="exp-period">2010 — 2015</div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-desc">Edición y producción audiovisual. Video mapping interactivo y diseño de contenido visual para eventos de alto impacto — incluyendo proyectos con Uri Levine, fundador de Waze.</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Video Mapping</span><span class="exp-tag">VVVV</span>
+              <span class="exp-tag">After Effects</span><span class="exp-tag">Postproducción</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <div class="exp-role">Técnico en Sistemas</div>
+              <div class="exp-co">ACSesa Logistics</div>
+            </div>
+            <div class="exp-period">2010</div>
+          </div>
+          <div class="exp-body">
+            <p class="exp-desc">Mantenimiento preventivo y correctivo de servidores en entornos retail (VIPS). Instalación y configuración de terminales POS y pinpads. Soporte técnico en sitio y aseguramiento de continuidad operativa.</p>
+            <div class="exp-tags">
+              <span class="exp-tag">Servidores</span><span class="exp-tag">POS</span>
+              <span class="exp-tag">Soporte IT</span><span class="exp-tag">Redes</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+</body>
+</html>

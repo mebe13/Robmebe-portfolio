@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roberto Medina Betancourt | CV Landing</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-color: #052a90;
+  --secondary-color: #64748B;
+  --bg-color: #F9FAFB;
+  --text-color: #111827;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 2rem;
+}
+
+header {
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+header h1 {
+  font-size: 2rem;
+  color: var(--primary-color);
+}
+
+header h2 {
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  margin-top: 0.5rem;
+}
+
+header p {
+  margin-top: 1rem;
+  color: var(--secondary-color);
+  line-height: 1.5;
+}
+
+header .btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+header .btn:hover {
+  background-color: #01c7d5;
+}
+
+/* ICONOS HERO */
+.hero-images {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.hero-images div {
+  width: 220px;
+  height: 220px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background-size: cover;
+  background-position: center;
+}
+
+/* SECCIONES */
+section {
+  margin-top: 4rem;
+}
+
+section h3 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+#about p {
+  text-align: center;
+  max-width: 700px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+/* EXPERIENCIA */
+.experience-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.card h4 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--secondary-color);
+  line-height: 1.4;
+}
+
+/* HABILIDADES */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.skill {
+  background-color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+/* BOTÓN WHATSAPP */
+.whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding: 1rem 1.75rem;
+  background-color: #25D366;
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.whatsapp-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  margin: 4rem 0 2rem;
+  color: var(--secondary-color);
+  font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<header>
+  <h1>Roberto Medina Betancourt</h1>
+  <h2>Técnico en Administración de Empresas, E-commerce & Logística</h2>
+  <p>Superviso logística con precisión y puntualidad.</p>
+
+  <a href="https://beme6.netlify.app/blue/adm/img/admon-cv.pdf" class="btn">Descargar CV</a>
+
+  <div class="hero-images">
+    <div style="background-image:url('https://beme6.netlify.app/blue/adm/img/adm.webp')"></div>
+    <div style="background-image:url('https://beme6.netlify.app/blue/adm/img/logi.webp')"></div>
+    <div style="background-image:url('https://beme6.netlify.app/blue/adm/img/ecom.webp')"></div>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- SOBRE MÍ -->
+<section id="about">
+  <h3>Sobre mí</h3>
+  <p>
+    Profesional en administración, e-commerce y logística con experiencia en
+    monitoreo de transportes y coordinación de operaciones, enfocado en eficiencia
+    y cumplimiento de entregas.
+  </p>
+</section>
+
+<!-- EXPERIENCIA -->
+<section id="experience">
+  <h3>Experiencia</h3>
+
+  <div class="experience-cards">
+    <div class="card">
+      <h4>Monitorista de Transportes</h4>
+      <p>Seguimiento en tiempo real, control de rutas, resolución de incidencias y reportes operativos.</p>
+    </div>
+
+    <div class="card">
+      <h4>Administración</h4>
+      <p>Control documental, apoyo administrativo y optimización de procesos internos.</p>
+    </div>
+
+    <div class="card">
+      <h4>Logística</h4>
+      <p>Planeación de rutas, control de inventarios y coordinación de entregas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HABILIDADES -->
+<section id="skills">
+  <h3>Habilidades</h3>
+  <div class="skills">
+    <div class="skill">Monitoreo de Transportes</div>
+    <div class="skill">Gestión Logística</div>
+    <div class="skill">Trabajo Remoto</div>
+    <div class="skill">Comunicación</div>
+    <div class="skill">ERP / Excel</div>
+    <div class="skill">E-commerce</div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contact">
+  <h3>Contacto</h3>
+
+  <div style="text-align:center;">
+    <a
+      href="https://wa.me/5215512345678?text=Hola%20Roberto,%20vi%20tu%20CV%20y%20me%20gustaría%20contactarte"
+      target="_blank"
+      class="whatsapp-btn"
+    >
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+      Contactar por WhatsApp
+    </a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  © 2026 Roberto Medina Betancourt · Todos los derechos reservados
+</footer>
+
+</body>
+</html>

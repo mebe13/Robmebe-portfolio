@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Ejecutivo – Tracking Systems</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family: 'Poppins', sans-serif; background:#F8F8F8; color:#333; line-height:1.6; }
+    header { background:#0D47A1; color:white; padding:60px 20px; text-align:center; }
+    header h1 { font-size:2.5rem; margin-bottom:10px; }
+    header p { font-size:1.2rem; margin-bottom:0; }
+
+    section { padding:50px 20px; max-width:1000px; margin:auto; }
+    h2 { color:#0D47A1; margin-bottom:20px; }
+    h3 { margin-top:20px; color:#333; }
+    ul { margin-left:20px; margin-bottom:20px; }
+    li { margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; margin-bottom:30px; }
+    th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+    th { background:#E3F2FD; }
+    .btn { display:inline-block; background:#0D47A1; color:white; font-weight:700; padding:10px 20px; border-radius:6px; text-decoration:none; margin-top:10px; }
+    footer { background:#0D47A1; color:white; text-align:center; padding:30px 20px; margin-top:50px; }
+
+    /* Sección de imágenes / diagramas */
+    .artes { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-bottom:40px; }
+    .artes img { width:100%; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+  <!-- Portada -->
+  <header>
+    <h1>Plan Ejecutivo – Tracking Systems</h1>
+    <p>Nombre: Robert Medina</p>
+  </header>
+
+  <!-- 1. Análisis de la web -->
+  <section>
+    <h2>1. Análisis de Tracking Systems</h2>
+    <h3>Fortalezas:</h3>
+    <ul>
+      <li>Diseño corporativo coherente con identidad tecnológica.</li>
+      <li>Navegación clara para usuarios frecuentes.</li>
+      <li>Información de productos y servicios bien organizada.</li>
+    </ul>
+    <h3>Áreas de oportunidad:</h3>
+    <ul>
+      <li>Tiempos de carga elevados en páginas con muchas imágenes y scripts.</li>
+      <li>Slider y animaciones pesadas que ralentizan el renderizado.</li>
+      <li>Optimización móvil mejorable (responsive layout).</li>
+      <li>Falta de micro-interacciones que guíen al usuario.</li>
+    </ul>
+  </section>
+
+  <!-- 2. Propuestas de mejora UX y marketing -->
+  <section>
+    <h2>2. Propuestas de mejora</h2>
+    <ul>
+      <li>Optimizar la navegación móvil y desktop con menú sticky y breadcrumbs.</li>
+      <li>Rediseñar secciones principales para destacar productos y servicios clave.</li>
+      <li>Agregar llamadas a la acción (CTA) claras: “Solicita demo”, “Contáctanos”.</li>
+      <li>Implementar sección de testimonios de clientes y casos de éxito.</li>
+      <li>Incluir banners promocionales de servicios y beneficios competitivos.</li>
+    </ul>
+    <div class="artes">
+      <img src="diag1.WebP" alt="UX Propuesta 1">
+      <img src="diag2.WebP" alt="UX Propuesta 2">
+    </div>
+  </section>
+
+  <!-- 3. Optimización de carga y performance -->
+  <section>
+    <h2>3. Optimización de carga</h2>
+    <h3>Problemas detectados:</h3>
+    <ul>
+      <li>Páginas con más de 3MB de imágenes no optimizadas.</li>
+      <li>JS bloqueante y CSS no minificado.</li>
+      <li>Animaciones pesadas en sliders y hero section.</li>
+    </ul>
+    <h3>Soluciones propuestas:</h3>
+    <ul>
+      <li>Usar imágenes WebP y lazy-load para todas las secciones visuales.</li>
+      <li>Minificar y diferir scripts CSS/JS.</li>
+      <li>Reducir peso de sliders y animaciones, usar CSS puro en lugar de JS cuando sea posible.</li>
+      <li>Implementar CDN para recursos estáticos (imágenes, JS, CSS).</li>
+      <li>Medir performance con Lighthouse para asegurar tiempos <2s.</li>
+    </ul>
+    <p><strong>Antes:</strong> Tiempo promedio 5-6s | <strong>Después:</strong> Estimado <2s</p>
+  </section>
+
+  <!-- 4. Conclusión -->
+  <section>
+    <h2>4. Conclusión</h2>
+    <ul>
+      <li>El plan combina estrategia UX, optimización de performance y marketing digital.</li>
+      <li>Mejora experiencia del usuario, reduce tiempos de carga y aumenta conversiones.</li>
+      <li>Resultados esperados: disminución de bounce rate, incremento en solicitudes de demo y mejora de la imagen profesional de la marca.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Tracking Systems | Presentación de plan ejecutivo | Redes sociales: Instagram, Facebook, Pinterest</p>
+  </footer>
+
+</body>
+</html>

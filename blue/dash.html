@@ -1,0 +1,416 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.root{font-family:'DM Sans',sans-serif;background:#fff;color:#0a0a0a;min-height:100vh}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:56px;border-bottom:1px solid #f0f0f0;background:#fff}
+.logo{font-family:'Orbitron',monospace;font-weight:900;font-size:15px;letter-spacing:0.12em;color:#0a0a0a;display:flex;align-items:center;gap:10px}
+.logo-hex{width:28px;height:28px;position:relative;flex-shrink:0}
+.nav{display:flex;gap:2px}
+.nav span{font-size:11px;font-weight:500;letter-spacing:0.06em;padding:5px 12px;border-radius:4px;color:#999;cursor:pointer;transition:all .2s}
+.nav span.on{background:#0a0a0a;color:#fff}
+.nav span:hover:not(.on){background:#f5f5f5;color:#0a0a0a}
+.ping{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:600;letter-spacing:0.1em;color:#059669;background:#ecfdf5;padding:4px 12px;border-radius:20px;border:1px solid #a7f3d0}
+.ping-dot{width:6px;height:6px;background:#10b981;border-radius:50%;animation:bk 1.2s ease-in-out infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:0.15}}
+.body{padding:1.5rem 2rem 2rem;max-width:1500px;margin:0 auto}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem}
+.hero-title{font-family:'Orbitron',monospace;font-weight:900;font-size:24px;letter-spacing:0.04em;color:#0a0a0a;line-height:1}
+.hero-sub{font-size:11px;color:#bbb;letter-spacing:0.08em;margin-top:5px;font-weight:500}
+.hero-chip{font-size:10px;font-weight:700;letter-spacing:0.12em;background:#0a0a0a;color:#fff;padding:4px 12px;border-radius:2px}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:1.25rem}
+.kcard{background:#fff;border:1px solid #f0f0f0;border-radius:12px;padding:1.1rem 1.25rem;position:relative;overflow:hidden}
+.kcard-accent{position:absolute;top:0;left:0;right:0;height:2px}
+.kcard-num{font-family:'Orbitron',monospace;font-size:28px;font-weight:700;color:#0a0a0a;line-height:1;margin:4px 0}
+.kcard-lbl{font-size:10px;font-weight:600;letter-spacing:0.1em;color:#bbb;text-transform:uppercase}
+.kcard-delta{font-size:11px;font-weight:600;margin-top:6px}
+.kcard-icon{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.up{color:#059669}.dn{color:#dc2626}
+.row1{display:grid;grid-template-columns:2.2fr 1fr;gap:12px;margin-bottom:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.row3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-bottom:12px}
+.card{background:#fff;border:1px solid #f0f0f0;border-radius:14px;padding:1.25rem 1.5rem;overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.ct{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:0.12em;color:#0a0a0a}
+.cbadge{font-size:9px;font-weight:700;letter-spacing:0.1em;padding:3px 9px;border-radius:2px}
+.b-blue{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.b-green{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.b-amber{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.b-red{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.b-purple{background:#faf5ff;color:#7e22ce;border:1px solid #e9d5ff}
+.seg-bar{height:8px;border-radius:4px;background:#f4f4f4;overflow:hidden;margin:6px 0 2px}
+.seg-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.seg-row{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f8f8f8;font-size:12px}
+.seg-row:last-child{border-bottom:none}
+.seg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-right:8px}
+.seg-name{color:#333;font-weight:500;display:flex;align-items:center}
+.seg-val{font-family:'Orbitron',monospace;font-size:11px;font-weight:700;color:#0a0a0a}
+.radar-wrap{display:flex;justify-content:center;align-items:center;margin:0.5rem 0}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{font-size:10px;font-weight:700;letter-spacing:0.09em;color:#bbb;text-transform:uppercase;padding:0 0 8px;border-bottom:1px solid #f2f2f2;text-align:left}
+.tbl td{padding:9px 0;border-bottom:1px solid #fafafa;color:#333;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 8px;border-radius:3px;font-size:9px;font-weight:700;letter-spacing:0.08em}
+.p-ok{background:#f0fdf4;color:#15803d}.p-lo{background:#fffbeb;color:#b45309}.p-out{background:#fef2f2;color:#b91c1c}
+.mbar{height:4px;border-radius:2px;background:#f0f0f0;overflow:hidden;width:60px;display:inline-block;vertical-align:middle}
+.mbar-f{height:100%;border-radius:2px}
+.sparkline{display:inline-flex;align-items:flex-end;gap:2px;height:24px;vertical-align:middle}
+.sp-bar{width:4px;border-radius:2px;background:#e0e7ff;flex-shrink:0}
+.sp-bar.hi{background:#1d4ed8}
+.hexgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0.5rem 0}
+.hex-cell{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:9px;font-weight:700;border:1px solid #f0f0f0;flex-direction:column;gap:1px;cursor:default;transition:border-color .2s}
+.hex-cell:hover{border-color:#1d4ed8}
+.hc-val{font-size:11px;font-weight:900;line-height:1}
+.hc-lbl{font-size:8px;font-weight:500;color:#aaa;letter-spacing:0.05em}
+.footer{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;border-top:1px solid #f4f4f4;font-size:10px;color:#ccc;letter-spacing:0.07em}
+.f-brand{font-family:'Orbitron',monospace;font-size:11px;font-weight:900;color:#0a0a0a;letter-spacing:0.12em}
+</style>
+
+<h2 class="sr-only" style="position:absolute;left:-9999px">Dashboard de ventas e inventario ORBITSTOCK con métricas en tiempo real, gráficas de ventas mensuales, distribución por canal, categorías, rendimiento por día y estado de inventario.</h2>
+
+<div class="root">
+<div class="topbar">
+  <div class="logo">
+    <svg class="logo-hex" viewBox="0 0 28 28" fill="none">
+      <polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#0a0a0a" stroke="none"/>
+      <polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="#fff" stroke="none"/>
+      <polygon points="14,11 18,13.5 18,16.5 14,19 10,16.5 10,13.5" fill="#0a0a0a" stroke="none"/>
+    </svg>
+    Dashboard Me3e
+  </div>
+  <nav class="nav">
+    <span class="on">PANEL</span>
+    <span>INVENTARIO</span>
+    <span>PEDIDOS</span>
+    <span>CLIENTES</span>
+    <span>CONFIG</span>
+  </nav>
+  <div class="ping"><div class="ping-dot"></div>EN VIVO ·</div>
+</div>
+
+<div class="body">
+  <div class="hero">
+    <div>
+      <div style="font-size:10px;font-weight:700;letter-spacing:0.15em;color:#bbb;margin-bottom:6px">SISTEMA DE GESTIÓN / Q2 2026</div>
+      <div class="hero-title">CONTROL CENTRAL</div>
+      <div class="hero-sub">MARTES 7 DE ABRIL · SINCRONIZACIÓN ACTIVA</div>
+    </div>
+    <div class="hero-chip">SYS. OPERATIVO</div>
+  </div>
+
+  <div class="kgrid">
+    <div class="kcard">
+      <div class="kcard-accent" style="background:#1d4ed8"></div>
+      <div class="kcard-lbl">Ingresos del mes</div>
+      <div class="kcard-num">$847K</div>
+      <div class="kcard-delta up">▲ 18.4% vs mes anterior</div>
+      <div class="kcard-icon" style="background:#eff6ff">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="10" width="2" height="5" fill="#1d4ed8" rx="1"/><rect x="5" y="7" width="2" height="8" fill="#1d4ed8" rx="1"/><rect x="9" y="4" width="2" height="11" fill="#1d4ed8" rx="1"/><rect x="13" y="1" width="2" height="14" fill="#1d4ed8" rx="1"/></svg>
+      </div>
+    </div>
+    <div class="kcard">
+      <div class="kcard-accent" style="background:#059669"></div>
+      <div class="kcard-lbl">Pedidos hoy</div>
+      <div class="kcard-num">1,432</div>
+      <div class="kcard-delta up">▲ 6.2% vs ayer</div>
+      <div class="kcard-icon" style="background:#f0fdf4">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="5" width="12" height="10" rx="2" stroke="#059669" stroke-width="1.5" fill="none"/><path d="M5 5V4a3 3 0 016 0v1" stroke="#059669" stroke-width="1.5" stroke-linecap="round" fill="none"/><circle cx="8" cy="10" r="1.5" fill="#059669"/></svg>
+      </div>
+    </div>
+    <div class="kcard">
+      <div class="kcard-accent" style="background:#d97706"></div>
+      <div class="kcard-lbl">SKUs activos</div>
+      <div class="kcard-num">3,891</div>
+      <div class="kcard-delta up">▲ +42 esta semana</div>
+      <div class="kcard-icon" style="background:#fffbeb">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="7" width="6" height="8" rx="1.5" fill="#d97706"/><rect x="9" y="3" width="6" height="12" rx="1.5" fill="#d97706" opacity=".6"/><rect x="5" y="1" width="6" height="14" rx="1.5" fill="#d97706" opacity=".35"/></svg>
+      </div>
+    </div>
+    <div class="kcard">
+      <div class="kcard-accent" style="background:#dc2626"></div>
+      <div class="kcard-lbl">Stock crítico</div>
+      <div class="kcard-num">24</div>
+      <div class="kcard-delta dn">▼ 3 requieren reorden</div>
+      <div class="kcard-icon" style="background:#fef2f2">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 13H2L8 2Z" stroke="#dc2626" stroke-width="1.5" fill="none" stroke-linejoin="round"/><line x1="8" y1="6" x2="8" y2="9.5" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r="0.75" fill="#dc2626"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="row1">
+    <div class="card">
+      <div class="ch"><span class="ct">VENTAS MENSUALES · 2025</span><span class="cbadge b-blue">MXN</span></div>
+      <div style="display:flex;gap:16px;margin-bottom:10px;font-size:11px;color:#aaa">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:2px;background:#1d4ed8;display:inline-block"></span>Ingresos</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:2px;border-top:1.5px dashed #0a0a0a;display:inline-block"></span>Objetivo</span>
+      </div>
+      <div style="position:relative;width:100%;height:200px"><canvas id="c1" role="img" aria-label="Ventas mensuales 2025: Ene 520K, Feb 680K, Mar 590K, Abr 740K, May 820K, Jun 760K, Jul 847K">Ventas mensuales 2025 en miles.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">CANALES</span><span class="cbadge b-green">ACTIVOS</span></div>
+      <div style="position:relative;width:100%;height:130px"><canvas id="c2" role="img" aria-label="Distribución por canal: Shopify 42%, WooCommerce 28%, Mayoreo B2B 18%, POS 12%">Canales de venta.</canvas></div>
+      <div style="margin-top:10px">
+        <div class="seg-row"><span class="seg-name"><span class="seg-dot" style="background:#1d4ed8"></span>Shopify</span><span class="seg-val">$355K</span><span style="font-size:10px;color:#aaa">42%</span></div>
+        <div class="seg-row"><span class="seg-name"><span class="seg-dot" style="background:#059669"></span>WooCommerce</span><span class="seg-val">$237K</span><span style="font-size:10px;color:#aaa">28%</span></div>
+        <div class="seg-row"><span class="seg-name"><span class="seg-dot" style="background:#d97706"></span>Mayoreo B2B</span><span class="seg-val">$152K</span><span style="font-size:10px;color:#aaa">18%</span></div>
+        <div class="seg-row"><span class="seg-name"><span class="seg-dot" style="background:#94a3b8"></span>POS Físico</span><span class="seg-val">$102K</span><span style="font-size:10px;color:#aaa">12%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="card">
+      <div class="ch"><span class="ct">PEDIDOS POR HORA · HOY</span><span class="cbadge b-purple">TIEMPO REAL</span></div>
+      <div style="position:relative;width:100%;height:160px"><canvas id="c3" role="img" aria-label="Pedidos por hora, pico de 148 pedidos a las 20h">Pedidos por hora del día.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">CATEGORÍAS TOP · 7 DÍAS</span><span class="cbadge b-amber">RANKING</span></div>
+      <div style="position:relative;width:100%;height:160px"><canvas id="c4" role="img" aria-label="Categorías: Electrónica 34%, Ropa 22%, Hogar 18%, Alimentos 14%, Otros 12%">Top categorías por ingreso.</canvas></div>
+    </div>
+  </div>
+
+  <div class="row3">
+    <div class="card">
+      <div class="ch"><span class="ct">RENDIMIENTO SEMANAL</span><span class="cbadge b-blue">7 DÍAS</span></div>
+      <div style="position:relative;width:100%;height:150px"><canvas id="c5" role="img" aria-label="Rendimiento semanal por canal Shopify, WooCommerce y POS en los últimos 7 días">Rendimiento semanal multicanal.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">FLUJO DE CAJA · Q2</span><span class="cbadge b-green">ACUMULADO</span></div>
+      <div style="position:relative;width:100%;height:150px"><canvas id="c6" role="img" aria-label="Flujo de caja acumulado Q2 2025">Flujo de caja acumulado Q2.</canvas></div>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">ALERTAS DEL SISTEMA</span><span class="cbadge b-red">4 CRÍTICAS</span></div>
+      <div style="font-size:12px">
+        <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #fafafa;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:#dc2626;margin-top:4px;flex-shrink:0"></div>
+          <div><div style="color:#333;font-weight:500">Nike Air Max 270 — agotado</div><div style="color:#bbb;font-size:10px;margin-top:2px">hace 12 min</div></div>
+        </div>
+        <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #fafafa;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:#d97706;margin-top:4px;flex-shrink:0"></div>
+          <div><div style="color:#333;font-weight:500">iPhone 15 Case — 8 uds.</div><div style="color:#bbb;font-size:10px;margin-top:2px">hace 34 min</div></div>
+        </div>
+        <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #fafafa;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:#d97706;margin-top:4px;flex-shrink:0"></div>
+          <div><div style="color:#333;font-weight:500">Cafetera Nespresso — mínimo</div><div style="color:#bbb;font-size:10px;margin-top:2px">hace 1h 20min</div></div>
+        </div>
+        <div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid #fafafa;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:#1d4ed8;margin-top:4px;flex-shrink:0"></div>
+          <div><div style="color:#333;font-weight:500">MX Logistics — envío demorado</div><div style="color:#bbb;font-size:10px;margin-top:2px">hace 2h</div></div>
+        </div>
+        <div style="display:flex;gap:8px;padding:8px 0;align-items:flex-start">
+          <div style="width:6px;height:6px;border-radius:50%;background:#059669;margin-top:4px;flex-shrink:0"></div>
+          <div><div style="color:#333;font-weight:500">Shopify sync — completado</div><div style="color:#bbb;font-size:10px;margin-top:2px">hace 3h</div></div>
+        </div>
+        <button onclick="sendPrompt('¿Cómo optimizo la gestión de stock crítico para mi tienda?')" style="width:100%;margin-top:8px;padding:8px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border:1.5px solid #0a0a0a;border-radius:6px;background:#fff;color:#0a0a0a;cursor:pointer">PLAN DE REORDEN ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div class="ch"><span class="ct">INVENTARIO · TOP PRODUCTOS</span><span class="cbadge b-blue">TIEMPO REAL</span></div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <thead><tr>
+        <th>SKU</th><th>Producto</th><th>Cat.</th><th>Stock</th><th>Estado</th>
+        <th>Ventas 7d</th><th>Tendencia</th><th>% Stock</th><th>Precio</th>
+      </tr></thead>
+      <tbody id="inv"></tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">MAPA DE CALOR · VENTAS POR DÍA/HORA</span><span class="cbadge b-purple">HEATMAP</span></div>
+    <div style="font-size:10px;color:#bbb;font-weight:600;letter-spacing:0.08em;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">
+      <span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span>
+    </div>
+    <div id="heatmap" style="display:grid;gap:4px"></div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:10px;color:#bbb;font-weight:600">
+      <span>BAJO</span>
+      <div style="display:flex;gap:2px">
+        <div style="width:12px;height:12px;border-radius:2px;background:#f0f4ff"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:#bfdbfe"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:#60a5fa"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:#2563eb"></div>
+        <div style="width:12px;height:12px;border-radius:2px;background:#1d4ed8"></div>
+      </div>
+      <span>ALTO</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="f-brand">DASHBOARD Me3e</div>
+  <div>PLATAFORMA DE GESTIÓN E-COMMERCE & INVENTARIO ·</div>
+  <div>v2.4.1 · BUILD #2025-07</div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.color = '#aaa';
+Chart.defaults.borderColor = '#f4f4f4';
+
+const C_BLUE='#1d4ed8', C_GREEN='#059669', C_AMBER='#d97706', C_GRAY='#e5e7eb', C_RED='#dc2626';
+
+new Chart(document.getElementById('c1'),{
+  type:'bar',
+  data:{
+    labels:['ENE','FEB','MAR','ABR','MAY','JUN','JUL'],
+    datasets:[
+      {label:'Ingresos',data:[520,680,590,740,820,760,847],
+       backgroundColor:['#dbeafe','#dbeafe','#dbeafe','#dbeafe','#dbeafe','#dbeafe','#1d4ed8'],
+       borderRadius:6,borderSkipped:false,borderWidth:0,order:2},
+      {label:'Objetivo',data:[600,650,650,700,750,800,850],
+       type:'line',borderColor:'#0a0a0a',borderWidth:1.5,borderDash:[4,4],
+       pointRadius:3,pointBackgroundColor:'#0a0a0a',fill:false,tension:0.4,order:1}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' $'+c.parsed.y+'K'}}},
+    scales:{
+      x:{grid:{display:false},border:{display:false},ticks:{font:{size:10,weight:'600'},letterSpacing:'0.08em'}},
+      y:{grid:{color:'#f8f8f8'},border:{display:false},ticks:{font:{size:10},callback:v=>'$'+v+'K'}}
+    }
+  }
+});
+
+new Chart(document.getElementById('c2'),{
+  type:'doughnut',
+  data:{
+    labels:['Shopify','WooCommerce','Mayoreo','POS'],
+    datasets:[{data:[42,28,18,12],backgroundColor:[C_BLUE,C_GREEN,C_AMBER,C_GRAY],borderWidth:3,borderColor:'#fff',hoverOffset:8}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,cutout:'72%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed+'%'}}}
+  }
+});
+
+const hrs=[0,0,1,1,3,7,20,42,65,86,70,62,87,95,74,78,92,108,128,148,130,98,70,38];
+new Chart(document.getElementById('c3'),{
+  type:'line',
+  data:{
+    labels:hrs.map((_,i)=>i%4===0?(i<10?'0'+i:i)+'h':''),
+    datasets:[{data:hrs,borderColor:C_BLUE,borderWidth:2,pointRadius:0,
+      fill:true,backgroundColor:'rgba(29,78,216,0.06)',tension:0.5}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed.y+' pedidos'}}},
+    scales:{
+      x:{grid:{display:false},border:{display:false},ticks:{font:{size:10},maxRotation:0,autoSkip:false,callback:(_,i)=>i%4===0?(i<10?'0'+i:i)+'h':''}},
+      y:{grid:{color:'#f8f8f8'},border:{display:false},ticks:{font:{size:10}}}
+    }
+  }
+});
+
+new Chart(document.getElementById('c4'),{
+  type:'bar',
+  data:{
+    labels:['ELECTRÓNICA','ROPA','HOGAR','ALIMENTOS','OTROS'],
+    datasets:[{data:[34,22,18,14,12],
+      backgroundColor:['#1d4ed8','#3b82f6','#93c5fd','#bfdbfe','#dbeafe'],
+      borderRadius:5,borderSkipped:false}]
+  },
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.parsed.x+'%'}}},
+    scales:{
+      x:{grid:{color:'#f8f8f8'},border:{display:false},ticks:{font:{size:10},callback:v=>v+'%'}},
+      y:{grid:{display:false},border:{display:false},ticks:{font:{size:10,weight:'600'},letterSpacing:'0.06em'}}
+    }
+  }
+});
+
+
+new Chart(document.getElementById('c5'),{ 
+  type:'line',
+  data:{
+    labels:['L','M','X','J','V','S','D'],
+    datasets:[
+      {label:'Shopify',data:[320,410,380,450,520,610,560],borderColor:C_BLUE,borderWidth:2,pointRadius:4,pointBackgroundColor:C_BLUE,fill:false,tension:0.4},
+      {label:'WooCommerce',data:[210,240,220,280,310,350,320],borderColor:C_GREEN,borderWidth:2,pointRadius:4,pointBackgroundColor:C_GREEN,fill:false,tension:0.4,borderDash:[4,4]},
+      {label:'POS',data:[80,90,70,100,120,150,110],borderColor:C_AMBER,borderWidth:2,pointRadius:4,pointBackgroundColor:C_AMBER,fill:false,tension:0.4,borderDash:[2,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{mode:'index',intersect:false}},
+    scales:{
+      x:{grid:{display:false},border:{display:false},ticks:{font:{size:11,weight:'600'}}},
+      y:{grid:{color:'#f8f8f8'},border:{display:false},ticks:{font:{size:10},callback:v=>'$'+v+'K'}}
+    }
+  }
+});
+
+new Chart(document.getElementById('c6'),{
+  type:'line',
+  data:{
+    labels:['ABR 1','ABR 7','ABR 14','ABR 21','ABR 28','MAY 5','MAY 12','MAY 19','MAY 26','JUN 2','JUN 9'],
+    datasets:[
+      {label:'Ingresos',data:[180,220,310,380,450,520,580,640,720,780,847],
+       borderColor:C_BLUE,borderWidth:2,pointRadius:3,pointBackgroundColor:C_BLUE,
+       fill:true,backgroundColor:'rgba(29,78,216,0.05)',tension:0.4},
+      {label:'Egresos',data:[120,145,190,230,280,310,340,380,420,450,490],
+       borderColor:C_RED,borderWidth:1.5,pointRadius:2,pointBackgroundColor:C_RED,
+       fill:false,tension:0.4,borderDash:[3,3]}
+    ]
+  },
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{display:false},border:{display:false},ticks:{font:{size:9},maxRotation:30,autoSkip:true,maxTicksLimit:6}},
+      y:{grid:{color:'#f8f8f8'},border:{display:false},ticks:{font:{size:10},callback:v=>'$'+v+'K'}}
+    }
+  }
+});
+
+const prods=[
+  {sku:'1043',name:'Nike Air Max 270',cat:'Calzado',stock:0,max:200,sales:312,sp:[40,55,80,60,90,100,72],price:'$2,890'},
+  {sku:'2187',name:'Samsung 65" OLED',cat:'Electrónica',stock:14,max:50,sales:28,sp:[10,12,8,14,20,18,28],price:'$22,500'},
+  {sku:'3301',name:'Mochila Patagonia 28L',cat:'Accesorios',stock:89,max:150,sales:145,sp:[20,18,22,25,28,30,145],price:'$1,650'},
+  {sku:'0920',name:'iPhone 15 Case Spigen',cat:'Accesorios',stock:8,max:300,sales:410,sp:[55,70,85,90,100,95,410],price:'$380'},
+  {sku:'4412',name:'Cafetera Nespresso Vertuo',cat:'Hogar',stock:11,max:60,sales:52,sp:[8,10,9,12,14,11,52],price:'$4,200'},
+  {sku:'5508',name:'Adidas Ultraboost 23',cat:'Calzado',stock:67,max:180,sales:203,sp:[28,35,40,45,50,55,203],price:'$3,100'},
+];
+
+const tbody=document.getElementById('inv');
+prods.forEach(p=>{
+  const pct=Math.round((p.stock/p.max)*100);
+  const status=p.stock===0?'<span class="pill p-out">AGOTADO</span>':pct<20?'<span class="pill p-lo">BAJO</span>':'<span class="pill p-ok">OK</span>';
+  const barColor=p.stock===0?C_RED:pct<20?C_AMBER:C_BLUE;
+  const maxSp=Math.max(...p.sp);
+  const sparkHtml=p.sp.map((v,i)=>`<div class="sp-bar${i===p.sp.length-1?' hi':''}" style="height:${Math.round((v/maxSp)*22)+2}px"></div>`).join('');
+  tbody.innerHTML+=`<tr>
+    <td style="font-family:'Orbitron',monospace;font-size:9px;color:#bbb;font-weight:700">SKU-${p.sku}</td>
+    <td style="font-weight:600;color:#0a0a0a">${p.name}</td>
+    <td style="color:#888;font-size:11px">${p.cat}</td>
+    <td style="font-family:'Orbitron',monospace;font-size:13px;font-weight:900">${p.stock}</td>
+    <td>${status}</td>
+    <td style="font-weight:600">${p.sales.toLocaleString()}</td>
+    <td><div class="sparkline">${sparkHtml}</div></td>
+    <td><div style="display:flex;align-items:center;gap:6px"><div class="mbar"><div class="mbar-f" style="width:${pct}%;background:${barColor}"></div></div><span style="font-size:10px;color:#aaa;font-weight:600">${pct}%</span></div></td>
+    <td style="font-weight:700;font-family:'Orbitron',monospace;font-size:11px">${p.price}</td>
+  </tr>`;
+});
+
+const heatmap=document.getElementById('heatmap');
+const hours=[9,10,11,12,13,14,15,16,17,18,19,20];
+heatmap.style.gridTemplateColumns='repeat(7,1fr)';
+const intensities=[[12,18,25,22,30,45,20],[15,22,30,28,35,50,25],[18,28,38,35,42,58,30],[20,32,42,40,48,62,35],[16,26,34,32,40,55,28],[10,15,22,20,28,40,18],[8,12,18,16,22,35,15],[14,20,28,26,32,48,22],[16,24,32,30,38,52,26],[18,28,38,36,44,60,30],[20,32,44,42,50,68,35],[15,24,34,32,40,55,28]];
+const colors=['#f0f4ff','#bfdbfe','#60a5fa','#2563eb','#1d4ed8'];
+hours.forEach((h,hi)=>{
+  const row=document.createElement('div');
+  row.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:center';
+  const label=document.createElement('div');
+  label.style.cssText='font-size:9px;font-weight:700;color:#bbb;letter-spacing:0.06em;text-align:right;padding-right:8px;grid-column:1/-1;margin-bottom:-2px';
+  const dayRow=document.createElement('div');
+  dayRow.style.cssText='display:contents';
+  intensities[hi].forEach(v=>{
+    const idx=v<20?0:v<35?1:v<50?2:v<60?3:4;
+    const cell=document.createElement('div');
+    cell.style.cssText=`height:22px;border-radius:4px;background:${colors[idx]};border:1px solid rgba(0,0,0,0.04)`;
+    cell.title=`${v} pedidos`;
+    dayRow.appendChild(cell);
+  });
+  heatmap.appendChild(dayRow);
+});
+</script>

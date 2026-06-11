@@ -1,0 +1,374 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif}
+.pg{background:linear-gradient(135deg,#0f0f1a 0%,#1a1a2e 50%,#16213e 100%);min-height:100vh;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:0}
+.card-picker{display:flex;gap:10px;justify-content:center;margin-bottom:2rem;flex-wrap:wrap}
+.picker-dot{width:44px;height:44px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:all .3s;overflow:hidden;position:relative}
+.picker-dot.active{border-color:#fff;transform:scale(1.15);box-shadow:0 0 16px rgba(255,255,255,0.4)}
+.picker-dot canvas{width:100%;height:100%;border-radius:50%}
+.card-scene{width:400px;height:240px;perspective:1200px;margin-bottom:-50px;position:relative;z-index:10}
+.card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,0,.2,1)}
+.card-inner.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;width:100%;height:100%;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.card-canvas{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:20px}
+.card-content{position:relative;z-index:2;width:100%;height:100%;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.card-back-face{transform:rotateY(180deg)}
+.back-content{position:relative;z-index:2;width:100%;height:100%}
+.stripe{height:48px;background:#111;margin-top:32px;width:100%}
+.cvv-area{padding:14px 24px}
+.cvv-label-sm{font-size:10px;color:rgba(255,255,255,0.6);text-align:right;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.cvv-white{background:rgba(255,255,255,0.95);border-radius:6px;padding:8px 14px;text-align:right;font-size:18px;letter-spacing:4px;color:#222;font-family:'Courier New',monospace;min-height:38px}
+.card-network{display:flex;align-items:center}
+.cir{width:34px;height:34px;border-radius:50%;opacity:.9}
+.cir-r{background:#EB001B;margin-right:-12px}
+.cir-l{background:#F79E1B}
+.chip-svg{width:44px;height:34px}
+.card-num-txt{font-size:22px;letter-spacing:3px;font-family:'Courier New',monospace;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.5)}
+.card-bot{display:flex;justify-content:space-between;align-items:flex-end}
+.lbl{font-size:10px;color:rgba(255,255,255,0.65);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.val{font-size:15px;font-weight:600;color:#fff;letter-spacing:1px;text-shadow:0 1px 3px rgba(0,0,0,0.4)}
+.form-wrap{background:rgba(255,255,255,0.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:4rem 2.2rem 2.2rem;width:100%;max-width:460px}
+.fgrp{margin-bottom:1.2rem}
+.flbl{display:block;font-size:11px;font-weight:600;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+.finp{width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;font-size:15px;color:#fff;outline:none;transition:all .2s;font-family:inherit}
+.finp::placeholder{color:rgba(255,255,255,0.25)}
+.finp:focus{border-color:rgba(255,255,255,0.4);background:rgba(255,255,255,0.1);box-shadow:0 0 0 3px rgba(255,255,255,0.06)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fsel{width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;font-size:15px;color:#fff;outline:none;cursor:pointer;font-family:inherit;-webkit-appearance:none}
+.fsel option{background:#1a1a2e;color:#fff}
+.sbtn{width:100%;padding:16px;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:.5px;margin-top:.8rem;transition:all .2s;position:relative;overflow:hidden}
+.sbtn-inner{position:relative;z-index:1}
+.card-name-badge{display:flex;align-items:center;gap:8px}
+.badge-new{font-size:9px;background:rgba(255,200,0,0.9);color:#000;padding:2px 7px;border-radius:20px;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.suc{display:none;flex-direction:column;align-items:center;gap:14px;padding:1.5rem 0;text-align:center}
+.suc-ring{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+.suc-t{font-size:20px;font-weight:700;color:#fff}
+.suc-s{font-size:14px;color:rgba(255,255,255,0.5)}
+.card-back-logo{padding:0 24px;margin-top:auto;padding-bottom:18px;display:flex;justify-content:flex-end}
+.tilt-card{transition:transform .1s ease-out}
+@media(max-width:480px){
+  .card-scene{width:340px;height:205px}
+  .card-num-txt{font-size:18px}
+  .form-wrap{padding:3.5rem 1.4rem 1.8rem;border-radius:20px}
+}
+</style>
+
+<div class="pg" id="pg">
+  <div class="card-picker" id="cardPicker"></div>
+
+  <div class="card-scene" id="cardScene">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face">
+        <canvas class="card-canvas" id="frontCanvas" width="800" height="480"></canvas>
+        <div class="card-content">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div class="card-name-badge">
+              <span id="cardBrandName" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:2px;text-transform:uppercase"></span>
+              <span class="badge-new" id="cardBadge" style="display:none">New</span>
+            </div>
+            <div class="card-network"><div class="cir cir-r"></div><div class="cir cir-l"></div></div>
+          </div>
+          <svg class="chip-svg" viewBox="0 0 44 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="44" height="34" rx="5" fill="url(#chipGrad)"/>
+            <rect x="10" y="8" width="24" height="18" rx="3" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1.5"/>
+            <line x1="22" y1="8" x2="22" y2="26" stroke="rgba(0,0,0,0.15)" stroke-width="1.2"/>
+            <line x1="10" y1="17" x2="34" y2="17" stroke="rgba(0,0,0,0.15)" stroke-width="1.2"/>
+            <defs><linearGradient id="chipGrad" x1="0" y1="0" x2="44" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f0d060"/><stop offset="40%" stop-color="#c8960a"/><stop offset="70%" stop-color="#f0d060"/><stop offset="100%" stop-color="#b07800"/></linearGradient></defs>
+          </svg>
+          <div id="numDisplay" class="card-num-txt">#### #### #### ####</div>
+          <div class="card-bot">
+            <div><div class="lbl">Titular</div><div class="val" id="holderDisplay">Nombre completo</div></div>
+            <div style="text-align:right"><div class="lbl">Vence</div><div class="val" id="expDisplay">MM/AA</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-face card-back-face">
+        <canvas class="card-canvas" id="backCanvas" width="800" height="480"></canvas>
+        <div class="back-content">
+          <div class="stripe"></div>
+          <div class="cvv-area">
+            <div class="cvv-label-sm">CVV</div>
+            <div class="cvv-white" id="cvvDisplay">***</div>
+          </div>
+          <div class="card-back-logo">
+            <div class="card-network"><div class="cir cir-r"></div><div class="cir cir-l"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-wrap" id="formWrap">
+    <div id="formContent">
+      <div class="fgrp">
+        <label class="flbl">Número de tarjeta</label>
+        <input class="finp" id="cardNum" maxlength="19" placeholder="0000  0000  0000  0000" autocomplete="cc-number"/>
+      </div>
+      <div class="fgrp">
+        <label class="flbl">Titular de la tarjeta</label>
+        <input class="finp" id="cardHolder" maxlength="24" placeholder="Nombre como aparece en la tarjeta" autocomplete="cc-name"/>
+      </div>
+      <div class="frow">
+        <div class="fgrp" style="margin-bottom:0">
+          <label class="flbl">Mes</label>
+          <select class="fsel" id="cardMonth">
+            <option value="">Mes</option>
+            <option>01</option><option>02</option><option>03</option><option>04</option>
+            <option>05</option><option>06</option><option>07</option><option>08</option>
+            <option>09</option><option>10</option><option>11</option><option>12</option>
+          </select>
+        </div>
+        <div class="fgrp" style="margin-bottom:0">
+          <label class="flbl">Año</label>
+          <select class="fsel" id="cardYear"><option value="">Año</option></select>
+        </div>
+      </div>
+      <div class="fgrp" style="margin-top:1.2rem">
+        <label class="flbl">CVV</label>
+        <input class="finp" id="cvv" maxlength="4" placeholder="***" type="password" autocomplete="cc-csc"/>
+      </div>
+      <button class="sbtn" id="submitBtn" onclick="handleSubmit()">
+        <span class="sbtn-inner">Pagar ahora</span>
+      </button>
+    </div>
+    <div class="suc" id="sucDiv">
+      <div class="suc-ring" id="sucRing">✓</div>
+      <div class="suc-t">¡Pago exitoso!</div>
+      <div class="suc-s">Tu transacción fue procesada correctamente.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CARDS = [
+  {
+    name:"Aurora",badge:true,
+    draw:(ctx,w,h)=>{
+      const g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'#0d0d2b');g.addColorStop(.5,'#1a0533');g.addColorStop(1,'#0a1628');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      for(let i=0;i<6;i++){
+        const rg=ctx.createRadialGradient(Math.random()*w,Math.random()*h,0,w/2,h/2,w*.7);
+        const cols=['rgba(0,255,200,0.06)','rgba(120,0,255,0.08)','rgba(0,150,255,0.06)','rgba(255,0,200,0.05)'];
+        rg.addColorStop(0,cols[i%cols.length]);rg.addColorStop(1,'transparent');
+        ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);
+      }
+      ctx.strokeStyle='rgba(0,255,200,0.15)';ctx.lineWidth=1;
+      for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(Math.random()*w,0);ctx.lineTo(Math.random()*w,h);ctx.stroke();}
+      for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,Math.random()*h);ctx.lineTo(w,Math.random()*h);ctx.stroke();}
+    },
+    btn:'linear-gradient(135deg,#00ffc8,#a855f7)',
+    btnTxt:'#000'
+  },
+  {
+    name:"Vulcan",badge:false,
+    draw:(ctx,w,h)=>{
+      const g=ctx.createLinearGradient(0,h,w,0);
+      g.addColorStop(0,'#1a0000');g.addColorStop(.4,'#3d0a00');g.addColorStop(.8,'#1a0500');g.addColorStop(1,'#0a0a0a');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      for(let i=0;i<200;i++){
+        const x=Math.random()*w,y=Math.random()*h;
+        const r=Math.random()*2+.5;
+        const rg=ctx.createRadialGradient(x,y,0,x,y,r*3);
+        rg.addColorStop(0,'rgba(255,100,0,0.9)');rg.addColorStop(1,'transparent');
+        ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      }
+      for(let i=0;i<12;i++){
+        ctx.strokeStyle=`rgba(255,${40+i*15},0,${.03+i*.008})`;
+        ctx.lineWidth=1+i*.5;
+        ctx.beginPath();ctx.moveTo(w*.3+Math.random()*w*.4,h);ctx.bezierCurveTo(Math.random()*w,h*.5,Math.random()*w,h*.3,Math.random()*w,0);ctx.stroke();
+      }
+    },
+    btn:'linear-gradient(135deg,#ff4500,#ff8c00)',
+    btnTxt:'#fff'
+  },
+  {
+    name:"Glaciar",badge:false,
+    draw:(ctx,w,h)=>{
+      const g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'#e8f4f8');g.addColorStop(.4,'#b3d9e8');g.addColorStop(.8,'#7ab8d0');g.addColorStop(1,'#4a90a8');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      for(let i=0;i<6;i++){
+        ctx.strokeStyle=`rgba(255,255,255,${.15+i*.05})`;ctx.lineWidth=.8;
+        ctx.beginPath();
+        const y=h*.3+i*h*.06;
+        ctx.moveTo(0,y);
+        for(let x=0;x<=w;x+=20){ctx.lineTo(x,y+(Math.sin(x/60+i))*8);}
+        ctx.stroke();
+      }
+      ctx.fillStyle='rgba(255,255,255,0.25)';
+      ctx.beginPath();ctx.moveTo(0,h*.6);
+      for(let x=0;x<=w;x+=15){ctx.lineTo(x,h*.6+Math.sin(x/40)*12);}
+      ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fill();
+    },
+    btn:'linear-gradient(135deg,#4a90a8,#7ab8d0)',
+    btnTxt:'#fff'
+  },
+  {
+    name:"Cosmos",badge:true,
+    draw:(ctx,w,h)=>{
+      ctx.fillStyle='#030010';ctx.fillRect(0,0,w,h);
+      for(let i=0;i<300;i++){
+        const x=Math.random()*w,y=Math.random()*h,r=Math.random()*1.5;
+        ctx.fillStyle=`rgba(255,255,255,${Math.random()*.8+.2})`;
+        ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+      }
+      const ng=ctx.createRadialGradient(w*.7,h*.3,0,w*.7,h*.3,w*.4);
+      ng.addColorStop(0,'rgba(100,50,255,0.2)');ng.addColorStop(.5,'rgba(50,0,200,0.08)');ng.addColorStop(1,'transparent');
+      ctx.fillStyle=ng;ctx.fillRect(0,0,w,h);
+      const ng2=ctx.createRadialGradient(w*.2,h*.7,0,w*.2,h*.7,w*.3);
+      ng2.addColorStop(0,'rgba(0,200,255,0.15)');ng2.addColorStop(1,'transparent');
+      ctx.fillStyle=ng2;ctx.fillRect(0,0,w,h);
+    },
+    btn:'linear-gradient(135deg,#6432ff,#00c8ff)',
+    btnTxt:'#fff'
+  },
+  {
+    name:"Sakura",badge:false,
+    draw:(ctx,w,h)=>{
+      const g=ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'#1a0a14');g.addColorStop(.5,'#2d1020');g.addColorStop(1,'#0d050f');
+      ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+      for(let i=0;i<80;i++){
+        const x=Math.random()*w,y=Math.random()*h,s=Math.random()*12+4;
+        ctx.save();ctx.translate(x,y);ctx.rotate(Math.random()*Math.PI*2);ctx.globalAlpha=Math.random()*.4+.05;
+        ctx.fillStyle=`hsl(${330+Math.random()*30},80%,${60+Math.random()*20}%)`;
+        for(let p=0;p<5;p++){
+          ctx.beginPath();ctx.ellipse(0,-s*.6,s*.25,s*.6,p*Math.PI*.4,0,Math.PI*2);ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.globalAlpha=1;
+    },
+    btn:'linear-gradient(135deg,#ff69b4,#ff1493)',
+    btnTxt:'#fff'
+  },
+  {
+    name:"Neo",badge:true,
+    draw:(ctx,w,h)=>{
+      ctx.fillStyle='#050510';ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle='rgba(0,255,65,0.08)';ctx.lineWidth=1;
+      const sz=30;
+      for(let x=0;x<=w;x+=sz){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+      for(let y=0;y<=h;y+=sz){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+      ctx.strokeStyle='rgba(0,255,65,0.5)';ctx.lineWidth=1.5;
+      for(let i=0;i<5;i++){
+        ctx.beginPath();ctx.moveTo(Math.random()*w,0);
+        const steps=8;const startX=Math.random()*w;
+        ctx.moveTo(startX,0);
+        for(let s=1;s<=steps;s++){
+          const nx=Math.round(Math.random()*w/sz)*sz;ctx.lineTo(nx,h/steps*s);
+        }
+        ctx.stroke();
+      }
+      const rg=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.6);
+      rg.addColorStop(0,'rgba(0,255,65,0.04)');rg.addColorStop(1,'transparent');
+      ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);
+    },
+    btn:'linear-gradient(135deg,#00ff41,#00b330)',
+    btnTxt:'#000'
+  }
+];
+
+let current=0;
+let drawnCards={};
+
+function drawCard(idx){
+  const c=CARDS[idx];
+  [document.getElementById('frontCanvas'),document.getElementById('backCanvas')].forEach(cv=>{
+    const ctx=cv.getContext('2d');
+    c.draw(ctx,cv.width,cv.height);
+  });
+}
+
+function applyCard(idx){
+  current=idx;
+  drawCard(idx);
+  const c=CARDS[idx];
+  document.getElementById('cardBrandName').textContent=c.name;
+  const badge=document.getElementById('cardBadge');
+  badge.style.display=c.badge?'inline':'none';
+  const btn=document.getElementById('submitBtn');
+  btn.style.background=c.btn;
+  btn.style.color=c.btnTxt;
+  document.querySelectorAll('.picker-dot').forEach((d,i)=>{
+    d.classList.toggle('active',i===idx);
+  });
+}
+
+function buildPicker(){
+  const picker=document.getElementById('cardPicker');
+  CARDS.forEach((c,i)=>{
+    const dot=document.createElement('div');
+    dot.className='picker-dot'+(i===0?' active':'');
+    const cv=document.createElement('canvas');
+    cv.width=88;cv.height=88;
+    const ctx=cv.getContext('2d');
+    ctx.save();ctx.beginPath();ctx.arc(44,44,44,0,Math.PI*2);ctx.clip();
+    c.draw(ctx,88,88);
+    ctx.restore();
+    dot.appendChild(cv);
+    dot.title=c.name+(c.badge?' ✦ Nuevo':'');
+    dot.onclick=()=>applyCard(i);
+    picker.appendChild(dot);
+  });
+}
+
+const yr=document.getElementById('cardYear');
+const cy=new Date().getFullYear();
+for(let y=cy;y<=cy+12;y++){const o=document.createElement('option');o.value=y;o.textContent=String(y).slice(2);yr.appendChild(o);}
+
+document.getElementById('cardNum').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'').substring(0,16);
+  this.value=v.replace(/(.{4})/g,'$1 ').trim();
+  let d=v.padEnd(16,'#').replace(/(.{4})/g,'$1 ').trim();
+  document.getElementById('numDisplay').textContent=d;
+});
+document.getElementById('cardHolder').addEventListener('input',function(){
+  document.getElementById('holderDisplay').textContent=(this.value||'Nombre completo').toUpperCase().substring(0,20);
+});
+function updateExp(){
+  const m=document.getElementById('cardMonth').value||'MM';
+  const y=document.getElementById('cardYear').value?String(document.getElementById('cardYear').value).slice(2):'AA';
+  document.getElementById('expDisplay').textContent=m+'/'+y;
+}
+document.getElementById('cardMonth').addEventListener('change',updateExp);
+document.getElementById('cardYear').addEventListener('change',updateExp);
+document.getElementById('cvv').addEventListener('focus',()=>document.getElementById('cardInner').classList.add('flipped'));
+document.getElementById('cvv').addEventListener('blur',()=>document.getElementById('cardInner').classList.remove('flipped'));
+document.getElementById('cvv').addEventListener('input',function(){
+  document.getElementById('cvvDisplay').textContent='*'.repeat(this.value.length)||'***';
+});
+
+const scene=document.getElementById('cardScene');
+scene.addEventListener('mousemove',e=>{
+  const r=scene.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5;
+  const y=(e.clientY-r.top)/r.height-.5;
+  if(!document.getElementById('cardInner').classList.contains('flipped')){
+    document.getElementById('cardInner').style.transform=`rotateY(${x*18}deg) rotateX(${-y*12}deg)`;
+  }
+});
+scene.addEventListener('mouseleave',()=>{
+  if(!document.getElementById('cardInner').classList.contains('flipped')){
+    document.getElementById('cardInner').style.transform='';
+  }
+});
+
+function handleSubmit(){
+  const n=document.getElementById('cardNum').value.replace(/\s/g,'');
+  if(n.length<16){document.getElementById('cardNum').focus();return;}
+  if(!document.getElementById('cardHolder').value.trim()){document.getElementById('cardHolder').focus();return;}
+  if(!document.getElementById('cardMonth').value||!document.getElementById('cardYear').value)return;
+  if(document.getElementById('cvv').value.length<3){document.getElementById('cvv').focus();return;}
+  document.getElementById('formContent').style.display='none';
+  const suc=document.getElementById('sucDiv');
+  suc.style.display='flex';
+  const ring=document.getElementById('sucRing');
+  ring.style.background=CARDS[current].btn;
+}
+
+buildPicker();
+applyCard(0);
+</script>

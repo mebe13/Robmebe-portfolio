@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio Confidencial | Me3e</title>
+  <meta name="description" content="Acceso privado al portafolio de Robert Mebe (Me3e) — Diseñador UX/UI y marketing digital."/>
+  <meta name="theme-color" content="#ff8400"/>
+  <link rel="icon" href="orange/images/32icon.webp" type="image/png"/>
+
+  <!-- ================================================
+       OPEN GRAPH — Facebook, WhatsApp, LinkedIn, etc.
+       IMPORTANTE: Reemplaza https://TU_DOMINIO con tu URL real
+       Ejemplo: https://me3e.com
+  ================================================ -->
+  <meta property="og:type"         content="website"/>
+  <meta property="og:url"          content="beme13.netlify.app"/>
+  <meta property="og:title"        content="Portafolio Confidencial | Me3e"/>
+  <meta property="og:description"  content="Diseñador UX/UI &amp; Fullstack — acceso exclusivo al portafolio de Robert MeBe."/>
+  <meta property="og:image"        content="images/og-preview.svg"/>
+  <meta property="og:image:width"  content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt"    content="Me3e — Portafolio UX/UI y Fulstack"/>
+  <meta property="og:locale"       content="es_MX"/>
+  <meta property="og:site_name"    content="Me3e Portfolio"/>
+
+  <!-- ================================================
+       TWITTER / X CARD
+  ================================================ -->
+  <meta name="twitter:card"        content="summary_large_image"/>
+  <meta name="twitter:title"       content="Portafolio Confidencial | Me3e"/>
+  <meta name="twitter:description" content="Diseñador UX/UI &amp; Fullstack — Acceso exclusivo al portafolio de Robert MeBe."/>
+  <meta name="twitter:image"       content="images/og-preview.svg"/>
+  <meta name="twitter:image:alt"   content="Me3e — Portafolio UX/UI y Fullstack"/>
+
+  <!-- Google Tag Manager -->
+  <script>
+  (function(w,d,s,l,i){
+    w[l]=w[l]||[];
+    w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+    var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+    j.async=true;
+    j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+    f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GT-KTTM99X9');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at center, #001020, #000);
+      color: #fff; display: flex; justify-content: center; align-items: center;
+      transition: opacity 0.6s ease-in-out;
+    }
+    canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .lock-container {
+      z-index: 1; text-align: center; backdrop-filter: blur(8px);
+      background: rgba(0,0,0,0.5); padding: 40px 60px; border-radius: 16px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.8);
+    }
+    h1 { margin-bottom: 20px; font-weight: 600; font-size: 1.8rem;
+         background: linear-gradient(90deg,#006de7,#ff8400);
+         -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    button.option-btn {
+      display: block; width: 220px; margin: 15px auto;
+      padding: 14px 0; border: none; border-radius: 10px;
+      font-size: 1rem; cursor: pointer; color: #fff; transition: 0.3s;
+    }
+    .corporate { background: #006de7; }
+    .corporate:hover { background: #004bb5; transform: scale(1.05); }
+    .creative { background: #ff8400; }
+    .creative:hover { background: #ff6400; transform: scale(1.05); }
+    p { margin-top: 15px; font-size: 0.9rem; opacity: 0.8; }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+  <iframe src="https://www.googletagmanager.com/ns.html?id=GT-KTTM99X9"
+          height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<canvas id="plexusCanvas"></canvas>
+<div class="lock-container">
+  <h1>Portafolio Confidencial</h1>
+  <p>Elige tu experiencia:</p>
+  <button id="btnCorporate" class="option-btn corporate">Azul Corporativo</button>
+  <button id="btnCreative" class="option-btn creative">Creativo Energético</button>
+  <p>© 2026 BeMe</p>
+</div>
+
+<script>
+  // Funciones de navegación + evento GA4
+  const btnCorporate = document.getElementById('btnCorporate');
+  const btnCreative = document.getElementById('btnCreative');
+
+  btnCorporate.addEventListener('click', () => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ event: 'select_experience', experience: 'corporate' });
+    document.body.style.opacity = 0;
+    setTimeout(()=>window.location.href="blue/index.html",500);
+  });
+
+  btnCreative.addEventListener('click', () => {
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ event: 'select_experience', experience: 'creative' });
+    document.body.style.opacity = 0;
+    setTimeout(()=>window.location.href="orange/index.html",500);
+  });
+
+  // Efecto Plexus
+  const canvas = document.getElementById("plexusCanvas");
+  const ctx = canvas.getContext("2d");
+  let particles = [];
+  function resize(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener("resize", resize); resize();
+
+  const numParticles=70;
+  for(let i=0;i<numParticles;i++){
+    particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.6,vy:(Math.random()-0.5)*0.6});
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i]; p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width)p.vx*=-1;
+      if(p.y<0||p.y>canvas.height)p.vy*=-1;
+      ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill();
+      for(let j=i+1;j<particles.length;j++){
+        const q=particles[j]; const dx=p.x-q.x; const dy=p.y-q.y; const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<110){const alpha=1-dist/110; const grad=ctx.createLinearGradient(p.x,p.y,q.x,q.y); grad.addColorStop(0,"#006de7"); grad.addColorStop(1,"#ff8400"); ctx.strokeStyle=grad; ctx.globalAlpha=alpha*0.6; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+      }
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>

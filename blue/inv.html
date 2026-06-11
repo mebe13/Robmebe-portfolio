@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventario — Moda Urbana 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f11;
+    --bg2: #141518;
+    --bg3: #1c1d22;
+    --bg4: #23242b;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0ede8;
+    --text2: #9a9690;
+    --text3: #5a5855;
+    --accent: #d4a853;
+    --accent2: #e8c97a;
+    --green: #5aad7e;
+    --green-bg: rgba(90,173,126,0.12);
+    --amber: #d4943a;
+    --amber-bg: rgba(212,148,58,0.12);
+    --red: #c45a5a;
+    --red-bg: rgba(196,90,90,0.12);
+    --blue: #5a8fd4;
+    --blue-bg: rgba(90,143,212,0.12);
+    --pink: #c47aa0;
+    --pink-bg: rgba(196,122,160,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 220px;
+    height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0;
+    z-index: 100;
+  }
+  .logo {
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-label {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .logo-sub {
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav { padding: 20px 0; flex: 1; }
+  .nav-section {
+    font-size: 9px;
+    color: var(--text3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0 24px;
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 24px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+    font-weight: 400;
+  }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+  .nav-item.active {
+    color: var(--accent2);
+    border-left-color: var(--accent);
+    background: rgba(212,168,83,0.06);
+    font-weight: 500;
+  }
+  .nav-icon { width: 16px; height: 16px; opacity: 0.7; flex-shrink: 0; }
+  .nav-item.active .nav-icon { opacity: 1; }
+  .nav-spacer { height: 20px; }
+  .sidebar-footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .user-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #b8882e);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1a1100;
+    flex-shrink: 0;
+  }
+  .user-info p { font-size: 12px; font-weight: 500; }
+  .user-info span { font-size: 10px; color: var(--text3); }
+
+  /* MAIN */
+  .main {
+    margin-left: 220px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text3);
+  }
+  .topbar-left .sep { color: var(--border2); }
+  .topbar-left .current { color: var(--text); font-weight: 500; }
+  .topbar-right { display: flex; align-items: center; gap: 12px; }
+  .tag-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .pulse {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  .btn-ghost {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text2);
+    font-size: 12px;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 400;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent2); }
+  .btn-accent {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: #1a1100;
+    font-size: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-accent:hover { background: var(--accent2); }
+
+  /* CONTENT */
+  .content { padding: 32px; flex: 1; }
+
+  /* PAGE HEADER */
+  .page-header { margin-bottom: 28px; }
+  .page-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .page-header h1 em { color: var(--accent); font-style: italic; }
+  .page-header p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 6px;
+  }
+
+  /* METRICS GRID */
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .metric-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    animation: fadeUp 0.4s both;
+  }
+  .metric-card:hover { border-color: var(--border2); }
+  .metric-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    border-radius: 10px 10px 0 0;
+  }
+  .mc-gold::after { background: linear-gradient(90deg, var(--accent), transparent); }
+  .mc-green::after { background: linear-gradient(90deg, var(--green), transparent); }
+  .mc-amber::after { background: linear-gradient(90deg, var(--amber), transparent); }
+  .mc-red::after { background: linear-gradient(90deg, var(--red), transparent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .metric-card:nth-child(1) { animation-delay: 0.05s; }
+  .metric-card:nth-child(2) { animation-delay: 0.1s; }
+  .metric-card:nth-child(3) { animation-delay: 0.15s; }
+  .metric-card:nth-child(4) { animation-delay: 0.2s; }
+
+  .metric-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 10px;
+  }
+  .metric-val {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .mc-gold .metric-val { color: var(--accent2); }
+  .mc-green .metric-val { color: var(--green); }
+  .mc-amber .metric-val { color: var(--amber); }
+  .mc-red .metric-val { color: var(--red); }
+
+  .metric-delta {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+  }
+  .delta-up { color: var(--green); }
+  .delta-down { color: var(--red); }
+  .metric-icon {
+    position: absolute;
+    bottom: 16px; right: 16px;
+    opacity: 0.06;
+    font-size: 48px;
+    line-height: 1;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  /* CHART + SUMMARY ROW */
+  .mid-row { display: grid; grid-template-columns: 1fr 260px; gap: 16px; margin-bottom: 28px; }
+  .chart-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    animation: fadeUp 0.4s 0.2s both;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 16px;
+  }
+  .mini-bars { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+  .mini-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .mini-bar {
+    width: 100%;
+    border-radius: 3px 3px 0 0;
+    transition: opacity 0.2s;
+    cursor: default;
+  }
+  .mini-bar:hover { opacity: 0.8; }
+  .mini-bar-lbl { font-size: 9px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+  .donut-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp 0.4s 0.25s both;
+  }
+  .donut-wrap { position: relative; width: 120px; height: 120px; margin: 8px auto; }
+  .donut-wrap svg { width: 100%; height: 100%; }
+  .donut-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .donut-center strong { display: block; font-size: 20px; font-weight: 600; color: var(--text); }
+  .donut-center span { font-size: 9px; color: var(--text3); font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+  .legend { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; }
+  .legend-dot { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .legend-item span { flex: 1; color: var(--text2); }
+  .legend-item strong { color: var(--text); font-weight: 500; }
+
+  /* TOOLBAR */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 14px;
+    flex: 1;
+    min-width: 200px;
+    transition: border-color 0.15s;
+  }
+  .search:focus-within { border-color: var(--accent); }
+  .search input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 13px;
+    font-family: 'Outfit', sans-serif;
+    width: 100%;
+  }
+  .search input::placeholder { color: var(--text3); }
+  .filter-pill {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text3);
+    font-size: 12px;
+    font-family: 'Outfit', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .filter-pill:hover { border-color: var(--border2); color: var(--text2); }
+  .filter-pill.on {
+    background: rgba(212,168,83,0.12);
+    border-color: var(--accent);
+    color: var(--accent2);
+    font-weight: 500;
+  }
+  .toolbar-right { margin-left: auto; display: flex; gap: 8px; }
+
+  /* TABLE */
+  .tbl-container {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    animation: fadeUp 0.4s 0.3s both;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr {
+    background: var(--bg4);
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s;
+  }
+  th:hover { color: var(--text2); }
+  th.sorted { color: var(--accent); }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td {
+    background: rgba(255,255,255,0.02);
+    color: var(--text);
+  }
+  .td-name { color: var(--text) !important; font-weight: 500; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  .td-sku {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3) !important;
+  }
+  .td-price { font-weight: 600; color: var(--accent2) !important; font-family: 'DM Mono', monospace; }
+  .td-margin { font-family: 'DM Mono', monospace; font-size: 11px; }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .b-ropa { background: var(--blue-bg); color: var(--blue); }
+  .b-cal { background: var(--amber-bg); color: var(--amber); }
+  .b-acc { background: var(--pink-bg); color: var(--pink); }
+  .b-dep { background: var(--green-bg); color: var(--green); }
+  .s-ok { background: rgba(90,173,126,0.12); color: var(--green); }
+  .s-low { background: rgba(212,148,58,0.12); color: var(--amber); }
+  .s-out { background: rgba(196,90,90,0.12); color: var(--red); }
+
+  /* STOCK BAR */
+  .stock-row { display: flex; align-items: center; gap: 8px; }
+  .stock-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 2px;
+    overflow: hidden;
+    min-width: 50px;
+  }
+  .stock-fill { height: 100%; border-radius: 2px; }
+  .sf-ok { background: var(--green); }
+  .sf-low { background: var(--amber); }
+  .sf-out { background: var(--red); }
+  .stock-num { font-family: 'DM Mono', monospace; font-size: 11px; min-width: 22px; text-align: right; }
+
+  /* COLOR SWATCH */
+  .swatch-row { display: flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.1); }
+
+  /* PAGINATION */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+  .pg-btns { display: flex; gap: 4px; }
+  .pg-btn {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text3);
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pg-btn:hover { border-color: var(--border2); color: var(--text2); }
+  .pg-btn.pgon { background: rgba(212,168,83,0.15); border-color: var(--accent); color: var(--accent2); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .mid-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .sidebar { width: 60px; }
+    .logo-label, .logo-sub, .nav-section, .nav-item span, .user-info { display: none; }
+    .nav-item { padding: 10px; justify-content: center; }
+    .main { margin-left: 60px; }
+    .content { padding: 20px 16px; }
+    .topbar { padding: 0 16px; }
+  }
+  @media (max-width: 640px) {
+    .metrics { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* EMPTY / LOADING */
+  .empty-row td {
+    text-align: center;
+    padding: 40px;
+    color: var(--text3);
+    font-size: 13px;
+  }
+
+  /* SORT ARROW */
+  .sort-arrow { display: inline-block; margin-left: 4px; opacity: 0.4; }
+  th.sorted .sort-arrow { opacity: 1; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-label">Moda Urbana</div>
+    <div class="logo-sub">ERP v2.5 · 2025</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Principal</div>
+    <div class="nav-item active">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.5"/></svg>
+      <span>Dashboard</span>
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M4 8h8M6 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Inventario</span>
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Movimientos</span>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-section">Catálogos</div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 3h10v2H3zM3 7h10v2H3zM3 11h10v2H3z" fill="currentColor" opacity="0.6"/></svg>
+      <span>Productos</span>
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 12l4-4 3 3 5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Reportes</span>
+    </div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M9 9l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Auditoría</span>
+    </div>
+    <div class="nav-spacer"></div>
+    <div class="nav-section">Sistema</div>
+    <div class="nav-item">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.41 1.41M11.54 11.54l1.41 1.41M3.05 12.95l1.41-1.41M11.54 4.46l1.41-1.41" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      <span>Configuración</span>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-chip">
+      <div class="avatar">AM</div>
+      <div class="user-info">
+        <p>Ana Martínez</p>
+        <span>Administrador</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span>Sistema</span>
+      <span class="sep">/</span>
+      <span>Inventario</span>
+      <span class="sep">/</span>
+      <span class="current">Control de Stock</span>
+    </div>
+    <div class="topbar-right">
+      <div class="tag-live"><div class="pulse"></div>Live sync</div>
+      <button class="btn-ghost" onclick="exportCSV()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 1v9M5 7l3 3 3-3M2 11v2a1 1 0 001 1h10a1 1 0 001-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Exportar CSV
+      </button>
+      <button class="btn-accent" onclick="openAdd()">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Nuevo SKU
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <h1>Inventario <em>Primavera / Verano 2025</em></h1>
+      <p>Control de stock en tiempo real · Última sincronización hace 2 minutos</p>
+    </div>
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <div class="metric-card mc-gold">
+        <div class="metric-label">Total SKUs</div>
+        <div class="metric-val" id="mSkus">248</div>
+        <div class="metric-delta delta-up">↑ 12 nuevos este mes</div>
+        <div class="metric-icon">§</div>
+      </div>
+      <div class="metric-card mc-green">
+        <div class="metric-label">Valor inventario</div>
+        <div class="metric-val" id="mVal">$482,600</div>
+        <div class="metric-delta delta-up">↑ 4.2% vs. mes anterior</div>
+        <div class="metric-icon">$</div>
+      </div>
+      <div class="metric-card mc-amber">
+        <div class="metric-label">Unidades totales</div>
+        <div class="metric-val" id="mUnits">3,847</div>
+        <div class="metric-delta" style="color:var(--text3)">En 4 categorías activas</div>
+        <div class="metric-icon">#</div>
+      </div>
+      <div class="metric-card mc-red">
+        <div class="metric-label">Alertas stock</div>
+        <div class="metric-val" id="mAlerts">18</div>
+        <div class="metric-delta delta-down">↑ 3 más que la semana pasada</div>
+        <div class="metric-icon">!</div>
+      </div>
+    </div>
+
+    <!-- MID ROW -->
+    <div class="mid-row">
+      <!-- BAR MINI CHART -->
+      <div class="chart-card">
+        <div class="card-title">Stock por categoría · Unidades disponibles</div>
+        <div class="mini-bars" id="miniChart"></div>
+        <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap">
+          <span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">Total filtrado: <strong style="color:var(--text)" id="chartTotal">0</strong> uds.</span>
+          <span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace">Margen prom: <strong style="color:var(--accent2)" id="chartMargen">0</strong>%</span>
+        </div>
+      </div>
+
+      <!-- DONUT -->
+      <div class="donut-card">
+        <div class="card-title">Distribución SKUs</div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#5a8fd4" stroke-width="5" stroke-dasharray="33 100" stroke-dashoffset="-0" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#d4943a" stroke-width="5" stroke-dasharray="22 100" stroke-dashoffset="-33" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#c47aa0" stroke-width="5" stroke-dasharray="18 100" stroke-dashoffset="-55" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="#5aad7e" stroke-width="5" stroke-dasharray="27 100" stroke-dashoffset="-73" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+          </svg>
+          <div class="donut-center">
+            <strong>248</strong>
+            <span>SKUs</span>
+          </div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#5a8fd4"></div><span>Ropa</span><strong>33%</strong></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#5aad7e"></div><span>Deportivo</span><strong>27%</strong></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#d4943a"></div><span>Calzado</span><strong>22%</strong></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#c47aa0"></div><span>Accesorios</span><strong>18%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <div class="search">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" style="color:var(--text3);flex-shrink:0"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input type="text" id="searchInput" placeholder="Buscar por nombre, SKU, color…" oninput="doFilter()">
+      </div>
+      <button class="filter-pill on" onclick="setF(this,'todas')">Todas</button>
+      <button class="filter-pill" onclick="setF(this,'Ropa')">Ropa</button>
+      <button class="filter-pill" onclick="setF(this,'Calzado')">Calzado</button>
+      <button class="filter-pill" onclick="setF(this,'Accesorios')">Accesorios</button>
+      <button class="filter-pill" onclick="setF(this,'Deportivo')">Deportivo</button>
+      <button class="filter-pill" id="alertFilter" onclick="toggleAlerts(this)" style="margin-left:4px">⚠ Alertas</button>
+      <div class="toolbar-right">
+        <button class="btn-ghost" onclick="doSort('stock')">Ordenar stock</button>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="tbl-container">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="doSort('sku')" class="" id="h-sku">SKU <span class="sort-arrow">↕</span></th>
+            <th onclick="doSort('name')" id="h-name">Producto <span class="sort-arrow">↕</span></th>
+            <th onclick="doSort('cat')" id="h-cat">Categoría <span class="sort-arrow">↕</span></th>
+            <th>Talla</th>
+            <th>Color</th>
+            <th onclick="doSort('precio')" id="h-precio">Precio MXN <span class="sort-arrow">↕</span></th>
+            <th onclick="doSort('margen')" id="h-margen">Margen <span class="sort-arrow">↕</span></th>
+            <th onclick="doSort('stock')" id="h-stock">Stock <span class="sort-arrow">↕</span></th>
+            <th>Estatus</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="pagination">
+        <span id="pagInfo">—</span>
+        <div class="pg-btns" id="pgBtns"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+const SWATCHES = {
+  'Blanco':'#f0ede8','Negro':'#2c2c2a','Rosa':'#e8a0b4','Olivo':'#7a8a5a','Beige':'#c8b8a0',
+  'Terracota':'#c87050','Camel':'#c09060','Café':'#8a5a30','Natural':'#d4c090','Borgoña':'#804050',
+  'Coral':'#e08070','Gris':'#888780','Índigo':'#4060a0','Dorado':'#d4a853','Multicolor':'linear-gradient(135deg,#e07080,#d4a853,#5a8fd4)',
+  'Tortuga':'#9a7040'
+};
+const raw = [
+  {sku:'ROP-2401',name:'Camisa lino manga larga',cat:'Ropa',talla:'M',color:'Blanco',precio:899,costo:340,stock:42,max:60},
+  {sku:'ROP-2402',name:'Camisa lino manga larga',cat:'Ropa',talla:'L',color:'Blanco',precio:899,costo:340,stock:28,max:60},
+  {sku:'ROP-2403',name:'Vestido midi floral',cat:'Ropa',talla:'S',color:'Rosa',precio:1350,costo:520,stock:15,max:40},
+  {sku:'ROP-2404',name:'Vestido midi floral',cat:'Ropa',talla:'M',color:'Rosa',precio:1350,costo:520,stock:22,max:40},
+  {sku:'ROP-2405',name:'Pantalón cargo urbano',cat:'Ropa',talla:'30',color:'Olivo',precio:1190,costo:450,stock:35,max:50},
+  {sku:'ROP-2406',name:'Pantalón cargo urbano',cat:'Ropa',talla:'32',color:'Olivo',precio:1190,costo:450,stock:6,max:50},
+  {sku:'ROP-2407',name:'Blazer estructurado',cat:'Ropa',talla:'M',color:'Negro',precio:2490,costo:980,stock:18,max:30},
+  {sku:'ROP-2408',name:'Blazer estructurado',cat:'Ropa',talla:'L',color:'Beige',precio:2490,costo:980,stock:11,max:30},
+  {sku:'ROP-2409',name:'Top cruzado elástico',cat:'Ropa',talla:'XS',color:'Terracota',precio:590,costo:220,stock:0,max:35},
+  {sku:'ROP-2410',name:'Top cruzado elástico',cat:'Ropa',talla:'S',color:'Terracota',precio:590,costo:220,stock:48,max:35},
+  {sku:'ROP-2411',name:'Jeans slim premium',cat:'Ropa',talla:'28',color:'Índigo',precio:1490,costo:580,stock:19,max:40},
+  {sku:'CAL-1101',name:'Sneaker minimalista',cat:'Calzado',talla:'26',color:'Blanco',precio:1890,costo:740,stock:20,max:30},
+  {sku:'CAL-1102',name:'Sneaker minimalista',cat:'Calzado',talla:'27',color:'Blanco',precio:1890,costo:740,stock:14,max:30},
+  {sku:'CAL-1103',name:'Sandalia tejida piel',cat:'Calzado',talla:'24',color:'Camel',precio:1290,costo:490,stock:8,max:25},
+  {sku:'CAL-1104',name:'Sandalia tejida piel',cat:'Calzado',talla:'25',color:'Camel',precio:1290,costo:490,stock:3,max:25},
+  {sku:'CAL-1105',name:'Bota tobillera suede',cat:'Calzado',talla:'25',color:'Negro',precio:2190,costo:860,stock:16,max:20},
+  {sku:'CAL-1106',name:'Bota tobillera suede',cat:'Calzado',talla:'26',color:'Negro',precio:2190,costo:860,stock:9,max:20},
+  {sku:'CAL-1107',name:'Mocasín cuero plano',cat:'Calzado',talla:'27',color:'Borgoña',precio:1690,costo:650,stock:12,max:20},
+  {sku:'ACC-0501',name:'Bolsa tote canvas',cat:'Accesorios',talla:'Único',color:'Natural',precio:690,costo:260,stock:55,max:80},
+  {sku:'ACC-0502',name:'Cinturón trenzado',cat:'Accesorios',talla:'M',color:'Café',precio:490,costo:180,stock:32,max:50},
+  {sku:'ACC-0503',name:'Sombrero ala ancha',cat:'Accesorios',talla:'Único',color:'Beige',precio:890,costo:340,stock:7,max:30},
+  {sku:'ACC-0504',name:'Lentes cat-eye',cat:'Accesorios',talla:'Único',color:'Tortuga',precio:750,costo:280,stock:24,max:40},
+  {sku:'ACC-0505',name:'Collar cadena dorada',cat:'Accesorios',talla:'Único',color:'Dorado',precio:490,costo:160,stock:41,max:60},
+  {sku:'ACC-0506',name:'Bufanda seda estampada',cat:'Accesorios',talla:'Único',color:'Multicolor',precio:650,costo:230,stock:0,max:30},
+  {sku:'DEP-3301',name:'Legging compresión',cat:'Deportivo',talla:'S',color:'Negro',precio:890,costo:340,stock:38,max:50},
+  {sku:'DEP-3302',name:'Legging compresión',cat:'Deportivo',talla:'M',color:'Negro',precio:890,costo:340,stock:45,max:50},
+  {sku:'DEP-3303',name:'Top deportivo seamless',cat:'Deportivo',talla:'XS',color:'Coral',precio:690,costo:260,stock:5,max:40},
+  {sku:'DEP-3304',name:'Top deportivo seamless',cat:'Deportivo',talla:'S',color:'Coral',precio:690,costo:260,stock:22,max:40},
+  {sku:'DEP-3305',name:'Shorts running reflectivo',cat:'Deportivo',talla:'M',color:'Gris',precio:750,costo:280,stock:17,max:35},
+  {sku:'DEP-3306',name:'Hoodie oversize fleece',cat:'Deportivo',talla:'L',color:'Gris',precio:1290,costo:490,stock:29,max:45},
+  {sku:'DEP-3307',name:'Hoodie oversize fleece',cat:'Deportivo',talla:'XL',color:'Gris',precio:1290,costo:490,stock:12,max:45},
+  {sku:'DEP-3308',name:'Calcetines compresión x3',cat:'Deportivo',talla:'Único',color:'Blanco',precio:290,costo:90,stock:80,max:100},
+];
+
+let filterCat = 'todas', alertsOnly = false, sortKey = null, sortAsc = true, page = 1;
+const PER = 12;
+
+function getData() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  let d = raw.map(r => ({ ...r, margen: Math.round((r.precio - r.costo) / r.precio * 100) }));
+  if (filterCat !== 'todas') d = d.filter(r => r.cat === filterCat);
+  if (alertsOnly) d = d.filter(r => r.stock === 0 || r.stock / r.max < 0.25);
+  if (q) d = d.filter(r => r.name.toLowerCase().includes(q) || r.sku.toLowerCase().includes(q) || r.color.toLowerCase().includes(q));
+  if (sortKey) d.sort((a, b) => {
+    const va = typeof a[sortKey] === 'string' ? a[sortKey].toLowerCase() : a[sortKey];
+    const vb = typeof b[sortKey] === 'string' ? b[sortKey].toLowerCase() : b[sortKey];
+    return sortAsc ? (va > vb ? 1 : -1) : (va < vb ? 1 : -1);
+  });
+  return d;
+}
+
+function catBadge(c) {
+  const m = { Ropa:'b-ropa', Calzado:'b-cal', Accesorios:'b-acc', Deportivo:'b-dep' };
+  return `<span class="badge ${m[c]}">${c}</span>`;
+}
+
+function statusBadge(r) {
+  const pct = r.stock / r.max;
+  if (r.stock === 0) return `<span class="badge s-out">Agotado</span>`;
+  if (pct < 0.25) return `<span class="badge s-low">Stock bajo</span>`;
+  return `<span class="badge s-ok">Disponible</span>`;
+}
+
+function stockBar(r) {
+  const pct = Math.min(r.stock / r.max, 1);
+  const cls = r.stock === 0 ? 'sf-out' : pct < 0.25 ? 'sf-low' : 'sf-ok';
+  const numCol = r.stock === 0 ? 'var(--red)' : pct < 0.25 ? 'var(--amber)' : 'var(--text2)';
+  return `<div class="stock-row">
+    <div class="stock-track"><div class="stock-fill ${cls}" style="width:${Math.round(pct*100)}%"></div></div>
+    <span class="stock-num" style="color:${numCol}">${r.stock}</span>
+  </div>`;
+}
+
+function colorSwatch(c) {
+  const bg = SWATCHES[c] || '#888';
+  const style = bg.startsWith('linear') ? `background:${bg}` : `background:${bg}`;
+  return `<div class="swatch-row"><div class="swatch" style="${style}"></div><span>${c}</span></div>`;
+}
+
+function render() {
+  const data = getData();
+  const total = data.length;
+  const maxPages = Math.max(1, Math.ceil(total / PER));
+  if (page > maxPages) page = maxPages;
+  const slice = data.slice((page - 1) * PER, page * PER);
+
+  const tbody = document.getElementById('tbody');
+  if (slice.length === 0) {
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="9">Sin resultados para los filtros actuales</td></tr>`;
+  } else {
+    tbody.innerHTML = slice.map(r => `<tr>
+      <td class="td-sku">${r.sku}</td>
+      <td class="td-name" title="${r.name}">${r.name}</td>
+      <td>${catBadge(r.cat)}</td>
+      <td>${r.talla}</td>
+      <td>${colorSwatch(r.color)}</td>
+      <td class="td-price">$${r.precio.toLocaleString('es-MX')}</td>
+      <td class="td-margin" style="color:${r.margen >= 50 ? 'var(--green)' : r.margen >= 35 ? 'var(--amber)' : 'var(--red)'}">${r.margen}%</td>
+      <td>${stockBar(r)}</td>
+      <td>${statusBadge(r)}</td>
+    </tr>`).join('');
+  }
+
+  const start = (page - 1) * PER + 1;
+  const end = Math.min(page * PER, total);
+  document.getElementById('pagInfo').textContent = total === 0
+    ? 'Sin registros'
+    : `${start}–${end} de ${total} registros`;
+
+  // pagination buttons
+  const pgBtns = document.getElementById('pgBtns');
+  let html = `<button class="pg-btn" onclick="goPage(${page-1})">‹</button>`;
+  for (let i = 1; i <= maxPages; i++) {
+    if (maxPages <= 6 || (i <= 2 || i >= maxPages - 1 || Math.abs(i - page) <= 1)) {
+      html += `<button class="pg-btn ${i===page?'pgon':''}" onclick="goPage(${i})">${i}</button>`;
+    } else if (i === 3 && page > 4) {
+      html += `<button class="pg-btn" style="pointer-events:none;border:none">…</button>`;
+    }
+  }
+  html += `<button class="pg-btn" onclick="goPage(${page+1})">›</button>`;
+  pgBtns.innerHTML = html;
+
+  renderChart(data);
+  updateAlerts(data);
+}
+
+function renderChart(data) {
+  const cats = ['Ropa','Calzado','Accesorios','Deportivo'];
+  const colors = { Ropa:'#5a8fd4', Calzado:'#d4943a', Accesorios:'#c47aa0', Deportivo:'#5aad7e' };
+  const totals = {};
+  cats.forEach(c => totals[c] = data.filter(r => r.cat === c).reduce((s, r) => s + r.stock, 0));
+  const maxVal = Math.max(...Object.values(totals), 1);
+
+  document.getElementById('miniChart').innerHTML = cats.map(c => `
+    <div class="mini-bar-wrap">
+      <div class="mini-bar" style="height:${Math.round(totals[c]/maxVal*80)}px;background:${colors[c]}" title="${totals[c]} uds."></div>
+      <div class="mini-bar-lbl">${c.substring(0,4)}</div>
+    </div>`).join('');
+
+  const totalUnits = data.reduce((s, r) => s + r.stock, 0);
+  const avgMargen = data.length ? Math.round(data.reduce((s,r) => s + (r.precio-r.costo)/r.precio*100, 0) / data.length) : 0;
+  document.getElementById('chartTotal').textContent = totalUnits.toLocaleString('es-MX');
+  document.getElementById('chartMargen').textContent = avgMargen;
+}
+
+function updateAlerts(data) {
+  const a = raw.filter(r => r.stock === 0 || r.stock/r.max < 0.25).length;
+  document.getElementById('mAlerts').textContent = a;
+}
+
+function setF(el, cat) {
+  filterCat = cat;
+  page = 1;
+  document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  alertsOnly = false;
+  document.getElementById('alertFilter').classList.remove('on');
+  render();
+}
+
+function toggleAlerts(el) {
+  alertsOnly = !alertsOnly;
+  el.classList.toggle('on', alertsOnly);
+  if (alertsOnly) {
+    filterCat = 'todas';
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('on'));
+  }
+  page = 1;
+  render();
+}
+
+function doFilter() { page = 1; render(); }
+
+function doSort(key) {
+  if (sortKey === key) sortAsc = !sortAsc;
+  else { sortKey = key; sortAsc = true; }
+  document.querySelectorAll('th[id]').forEach(th => th.classList.remove('sorted'));
+  const el = document.getElementById('h-' + key);
+  if (el) {
+    el.classList.add('sorted');
+    el.querySelector('.sort-arrow').textContent = sortAsc ? '↑' : '↓';
+  }
+  render();
+}
+
+function goPage(n) {
+  const data = getData();
+  const max = Math.max(1, Math.ceil(data.length / PER));
+  page = Math.max(1, Math.min(n, max));
+  render();
+}
+
+function exportCSV() {
+  const data = getData();
+  const headers = ['SKU','Producto','Categoría','Talla','Color','Precio','Costo','Margen%','Stock','Estatus'];
+  const rows = data.map(r => {
+    const m = Math.round((r.precio-r.costo)/r.precio*100);
+    const est = r.stock===0?'Agotado':r.stock/r.max<0.25?'Stock bajo':'Disponible';
+    return [r.sku,r.name,r.cat,r.talla,r.color,r.precio,r.costo,m,r.stock,est].join(',');
+  });
+  const csv = [headers.join(','), ...rows].join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+  a.download = 'inventario-moda-urbana-2025.csv';
+  a.click();
+}
+
+function openAdd() {
+  alert('Módulo de alta de SKU — conectar con API backend aquí.');
+}
+
+render();
+</script>
+</body>
+</html>

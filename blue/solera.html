@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLERA — Zapatos Vintage Contemporáneos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0f0d0a;
+  --ink2:#2a2520;
+  --tan:#c8b49a;
+  --tan-light:#f0e8dc;
+  --tan-mid:#e2d4c4;
+  --rust:#b85c3a;
+  --rust-light:#f5ebe5;
+  --cream:#faf7f2;
+  --warm-gray:#8c8278;
+  --border:#ddd5c8;
+  --white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+/* ===== POPUP ===== */
+#pop-wrap{position:fixed;inset:0;background:rgba(15,13,10,.55);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fi .3s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+#pop{background:var(--white);width:92%;max-width:520px;display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden;animation:su .45s cubic-bezier(.34,1.4,.64,1)}
+@keyframes su{from{transform:translateY(50px);opacity:0}to{transform:none;opacity:1}}
+.pop-l{background:var(--ink);padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.pop-l::before{content:'';position:absolute;bottom:-40px;left:-40px;width:160px;height:160px;border:1px solid rgba(200,180,154,.15);border-radius:50%}
+.pop-l::after{content:'';position:absolute;bottom:-20px;left:-20px;width:100px;height:100px;border:1px solid rgba(200,180,154,.1);border-radius:50%}
+.pop-pct{font-family:'Playfair Display',serif;font-size:6rem;line-height:1;color:var(--white);letter-spacing:-.03em}
+.pop-pct em{color:var(--tan);font-style:italic}
+.pop-tagline{font-size:.7rem;color:var(--tan);letter-spacing:3px;text-transform:uppercase;margin-top:.5rem}
+.pop-img-area{margin-top:auto;padding-top:2rem}
+.pop-img{width:100%;border-radius:4px;object-fit:cover;height:120px;opacity:.7;filter:grayscale(20%)}
+.pop-r{padding:2.5rem 2rem;display:flex;flex-direction:column;justify-content:center;background:var(--cream)}
+.pop-close{align-self:flex-end;background:none;border:none;font-size:1.1rem;color:var(--warm-gray);cursor:pointer;margin-bottom:1.5rem;transition:color .2s}
+.pop-close:hover{color:var(--ink)}
+.pop-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--ink);margin-bottom:.5rem;line-height:1.3}
+.pop-sub{font-size:.8rem;color:var(--warm-gray);line-height:1.6;margin-bottom:1.5rem}
+.pop-inp{width:100%;border:1px solid var(--border);padding:.7rem 1rem;font-family:'Space Grotesk',sans-serif;font-size:.85rem;color:var(--ink);background:#fff;outline:none;margin-bottom:.75rem;transition:border .2s}
+.pop-inp:focus{border-color:var(--ink)}
+.pop-btn{width:100%;background:var(--ink);color:#fff;border:none;padding:.8rem;font-family:'Space Grotesk',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:background .2s}
+.pop-btn:hover{background:var(--ink2)}
+.pop-skip{display:block;text-align:center;margin-top:.75rem;font-size:.73rem;color:var(--warm-gray);cursor:pointer;text-decoration:underline}
+.pop-badge{display:inline-block;background:var(--rust);color:#fff;font-size:.63rem;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;margin-bottom:1.25rem}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:100;background:rgba(250,247,242,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 3rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink);letter-spacing:.04em}
+.logo em{color:var(--tan);font-style:italic}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.78rem;color:var(--warm-gray);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:1.25rem}
+.nav-search{background:none;border:none;color:var(--warm-gray);cursor:pointer;font-size:1rem;transition:color .2s}
+.nav-search:hover{color:var(--ink)}
+.nav-cart{background:var(--ink);color:#fff;border:none;padding:.45rem 1.2rem;font-family:'Space Grotesk',sans-serif;font-size:.75rem;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:background .2s;position:relative}
+.nav-cart:hover{background:var(--ink2)}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--rust);color:#fff;width:17px;height:17px;border-radius:50%;font-size:.6rem;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* ===== TICKER ===== */
+.ticker{overflow:hidden;border-bottom:1px solid var(--border);background:var(--ink);padding:.55rem 0}
+.ticker-inner{display:inline-block;white-space:nowrap;animation:tick 30s linear infinite;font-size:.67rem;color:var(--tan);letter-spacing:3px;text-transform:uppercase}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ===== HERO ===== */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-bottom:1px solid var(--border)}
+.hero-left{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border)}
+.hero-eyebrow{font-size:.68rem;letter-spacing:3.5px;color:var(--warm-gray);text-transform:uppercase;margin-bottom:2rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--tan)}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,5vw,5.5rem);line-height:1.0;letter-spacing:-.02em;color:var(--ink);margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--tan)}
+.hero-sub{font-size:.95rem;color:var(--warm-gray);line-height:1.8;max-width:420px;margin-bottom:2.5rem;font-weight:300}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-dark{background:var(--ink);color:#fff;border:none;padding:.85rem 2.2rem;font-family:'Space Grotesk',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:background .2s}
+.btn-dark:hover{background:var(--ink2)}
+.btn-ghost{background:none;color:var(--ink);border:1px solid var(--border);padding:.85rem 1.75rem;font-family:'Space Grotesk',sans-serif;font-size:.8rem;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.btn-ghost:hover{border-color:var(--ink)}
+.hero-right{background:var(--tan-light);display:grid;grid-template-rows:1fr auto;overflow:hidden;position:relative}
+.hero-img-main{width:100%;height:100%;object-fit:cover;display:block;transition:transform 8s ease;filter:sepia(5%) contrast(105%)}
+.hero-right:hover .hero-img-main{transform:scale(1.04)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);background:rgba(250,247,242,.92)}
+.stat{padding:1.2rem;text-align:center}
+.stat:not(:last-child){border-right:1px solid var(--border)}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--ink)}
+.stat-l{font-size:.65rem;color:var(--warm-gray);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+
+/* ===== CATEGORIES ===== */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid var(--border)}
+.cat-item{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4}
+.cat-item:not(:last-child){border-right:1px solid var(--border)}
+.cat-img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,.46,.45,.94);filter:sepia(8%) contrast(108%)}
+.cat-item:hover .cat-img{transform:scale(1.07)}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(15,13,10,.7) 0%,rgba(15,13,10,.1) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem}
+.cat-name{font-family:'Playfair Display',serif;font-size:1.3rem;color:#fff;margin-bottom:.25rem}
+.cat-count{font-size:.68rem;color:rgba(255,255,255,.65);letter-spacing:2px;text-transform:uppercase}
+.cat-arrow{margin-top:.75rem;display:inline-block;width:32px;height:32px;border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;transition:all .2s}
+.cat-item:hover .cat-arrow{background:#fff;color:var(--ink)}
+
+/* ===== SECTION ===== */
+.section{padding:5rem 3rem;max-width:1400px;margin:0 auto}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3rem;border-bottom:1px solid var(--border);padding-bottom:1rem}
+.section-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--ink)}
+.section-title em{font-style:italic;color:var(--tan)}
+.section-link{font-size:.75rem;color:var(--warm-gray);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:2px;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
+.section-link:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ===== PRODUCTS ===== */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.pcard{background:var(--white);cursor:pointer;transition:background .2s;position:relative;overflow:hidden}
+.pcard:hover{background:var(--cream)}
+.pcard-img{height:280px;overflow:hidden;position:relative}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;filter:sepia(5%) contrast(108%)}
+.pcard:hover .pcard-img img{transform:scale(1.06)}
+.pbadge{position:absolute;top:1rem;left:1rem;font-size:.6rem;padding:4px 10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;z-index:1}
+.pbadge.sale{background:var(--rust);color:#fff}
+.pbadge.new{background:var(--ink);color:#fff}
+.pbadge.limited{background:var(--tan);color:var(--ink)}
+.pcard-info{padding:1.25rem}
+.pcat{font-size:.64rem;color:var(--warm-gray);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:.4rem}
+.pname{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);margin-bottom:.35rem;line-height:1.3}
+.pdesc{font-size:.78rem;color:var(--warm-gray);line-height:1.55;margin-bottom:1.1rem;font-weight:300}
+.pfoot{display:flex;align-items:center;justify-content:space-between}
+.pprice{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--ink)}
+.pold{font-family:'Space Grotesk',sans-serif;font-size:.72rem;color:var(--warm-gray);text-decoration:line-through;margin-right:6px}
+.padd{background:none;border:1px solid var(--border);color:var(--ink);padding:.4rem 1rem;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:500;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
+.padd:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.psize-row{display:flex;gap:6px;margin-bottom:.85rem;flex-wrap:wrap}
+.psize{font-size:.65rem;color:var(--warm-gray);border:1px solid var(--border);padding:3px 7px;cursor:pointer;transition:all .15s;text-align:center}
+.psize:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ===== PROMO STRIP ===== */
+.promo-strip{background:var(--ink);padding:4rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.promo-left h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.1;margin-bottom:1rem}
+.promo-left h2 em{color:var(--tan);font-style:italic}
+.promo-left p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:380px;margin-bottom:1.75rem;font-weight:300}
+.coupon-box{display:inline-flex;align-items:center;gap:0;border:1px dashed rgba(200,180,154,.4);margin-bottom:1.5rem}
+.coupon-code{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--tan);padding:.6rem 1.5rem;letter-spacing:3px;cursor:pointer;transition:background .2s}
+.coupon-code:hover{background:rgba(200,180,154,.1)}
+.coupon-copy{font-size:.65rem;color:rgba(255,255,255,.4);padding:.6rem .75rem;border-left:1px dashed rgba(200,180,154,.4);letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.copy-ok{display:none;font-size:.7rem;color:var(--tan);margin-left:1rem;letter-spacing:1px}
+.promo-right{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.promo-img{overflow:hidden;aspect-ratio:4/5}
+.promo-img img{width:100%;height:100%;object-fit:cover;filter:sepia(15%) contrast(110%) brightness(.85);transition:transform .5s ease}
+.promo-img:hover img{transform:scale(1.06)}
+
+/* ===== FEATURES ===== */
+.features{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)}
+.feat{padding:2.25rem 2rem;border-right:1px solid var(--border)}
+.feat:last-child{border-right:none}
+.feat-icon{font-size:1.4rem;margin-bottom:.75rem}
+.feat-title{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--ink);margin-bottom:.4rem}
+.feat-desc{font-size:.75rem;color:var(--warm-gray);line-height:1.6;font-weight:300}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:var(--tan-light);padding:5rem 3rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3rem}
+.tcard{background:var(--white);padding:2rem;border:1px solid var(--border)}
+.tquote{font-family:'Playfair Display',serif;font-size:1.05rem;line-height:1.6;color:var(--ink);margin-bottom:1.25rem;font-style:italic}
+.tquote::before{content:'\201C';color:var(--tan);font-size:2rem;line-height:0;vertical-align:-.4em;margin-right:4px}
+.tauthor{font-size:.72rem;color:var(--warm-gray);letter-spacing:2px;text-transform:uppercase}
+.tstars{color:var(--rust);font-size:.8rem;margin-bottom:.75rem}
+
+/* ===== FOOTER ===== */
+footer{background:var(--ink);padding:4rem 3rem 2rem;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem}
+.foot-brand{}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff;margin-bottom:.75rem}
+.foot-logo em{color:var(--tan);font-style:italic}
+.foot-tagline{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.7;max-width:240px;font-weight:300;margin-bottom:1.5rem}
+.foot-social{display:flex;gap:.75rem}
+.foot-soc{width:34px;height:34px;border:1px solid rgba(200,180,154,.25);display:flex;align-items:center;justify-content:center;color:var(--tan);font-size:.75rem;cursor:pointer;transition:all .2s}
+.foot-soc:hover{background:var(--tan);color:var(--ink)}
+.foot-col h4{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--tan);margin-bottom:1.25rem;font-weight:600}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.foot-col a{font-size:.8rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;font-weight:300}
+.foot-col a:hover{color:rgba(255,255,255,.85)}
+.foot-bottom{grid-column:1/-1;border-top:1px solid rgba(200,180,154,.15);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center}
+.foot-copy{font-size:.72rem;color:rgba(255,255,255,.3);letter-spacing:.5px}
+.foot-pay{display:flex;gap:.5rem}
+.pay-badge{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);font-size:.6rem;padding:4px 8px;letter-spacing:1px}
+
+/* ===== CHAT ===== */
+#chat-wrap{position:fixed;bottom:28px;right:28px;z-index:500;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#chat-win{width:350px;height:500px;background:#fff;border:1px solid var(--border);display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.15);animation:su .3s cubic-bezier(.34,1.4,.64,1)}
+#chat-win.open{display:flex}
+.chat-hd{background:var(--ink);padding:1.1rem 1.25rem;display:flex;align-items:center;gap:.75rem}
+.chat-av{width:36px;height:36px;background:var(--tan);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);font-weight:700;flex-shrink:0}
+.chat-hd-name{font-size:.85rem;font-weight:600;color:#fff;letter-spacing:.3px}
+.chat-hd-status{font-size:.67rem;color:rgba(255,255,255,.55);margin-top:1px}
+.chat-hd-status::before{content:'●';color:#5bde8a;margin-right:4px;font-size:.55rem}
+.chat-close-btn{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.5);font-size:1rem;cursor:pointer;transition:color .2s}
+.chat-close-btn:hover{color:#fff}
+.chat-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;background:var(--cream)}
+.cmsg{max-width:82%;font-size:.82rem;line-height:1.55;padding:.75rem 1rem;word-break:break-word}
+.cmsg.bot{background:#fff;color:var(--ink);border:1px solid var(--border);border-radius:0 12px 12px 12px;align-self:flex-start}
+.cmsg.user{background:var(--ink);color:#fff;border-radius:12px 12px 0 12px;align-self:flex-end}
+.chat-quick{padding:.5rem .75rem;display:flex;flex-wrap:wrap;gap:6px;background:var(--white);border-top:1px solid var(--tan-mid)}
+.qbtn{background:var(--tan-light);border:1px solid var(--tan);color:var(--ink2);padding:5px 12px;font-family:'Space Grotesk',sans-serif;font-size:.7rem;cursor:pointer;transition:all .2s;letter-spacing:.3px;font-weight:500}
+.qbtn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chat-inp{padding:.75rem;border-top:1px solid var(--border);display:flex;gap:.5rem;background:#fff}
+.chat-inp input{flex:1;padding:.6rem .9rem;border:1px solid var(--border);font-family:'Space Grotesk',sans-serif;font-size:.8rem;color:var(--ink);outline:none;transition:border .2s;background:var(--cream)}
+.chat-inp input:focus{border-color:var(--ink)}
+.chat-send{background:var(--ink);color:#fff;border:none;padding:.6rem 1rem;font-family:'Space Grotesk',sans-serif;font-size:.72rem;font-weight:600;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:background .2s}
+.chat-send:hover{background:var(--ink2)}
+#chat-btn{width:56px;height:56px;background:var(--ink);color:#fff;border:none;cursor:pointer;font-size:1.4rem;box-shadow:0 8px 30px rgba(15,13,10,.35);transition:all .2s;display:flex;align-items:center;justify-content:center;position:relative}
+#chat-btn:hover{background:var(--ink2);transform:scale(1.07)}
+.chat-dot{position:absolute;top:-3px;right:-3px;width:14px;height:14px;background:#5bde8a;border-radius:50%;border:2px solid var(--cream)}
+
+/* ===== CART NOTIF ===== */
+.cart-notif{position:fixed;top:76px;right:28px;background:var(--ink);color:#fff;padding:12px 22px;font-size:.8rem;z-index:999;transform:translateY(-20px);opacity:0;transition:all .4s;pointer-events:none;letter-spacing:.5px;border-left:3px solid var(--rust)}
+.cart-notif.show{transform:translateY(0);opacity:1}
+
+/* ===== TYPING ===== */
+.typing-dots{display:flex;gap:4px;padding:6px 0}
+.typing-dots span{width:6px;height:6px;background:var(--tan);border-radius:50%;animation:tdot .9s infinite}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{height:50vw}
+  .cats{grid-template-columns:1fr 1fr}
+  .promo-strip{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  nav{padding:0 1.5rem}
+  .section{padding:3rem 1.5rem}
+  .hero-left{padding:3rem 2rem}
+}
+@media(max-width:600px){
+  .cats{grid-template-columns:1fr 1fr}
+  .tgrid{grid-template-columns:1fr}
+  .chat-window{width:calc(100vw - 32px);right:16px}
+  #chat-win{width:calc(100vw - 56px)}
+  .features{grid-template-columns:1fr 1fr}
+  footer{grid-template-columns:1fr 1fr}
+  #pop{grid-template-columns:1fr}
+  .pop-l{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CART NOTIF -->
+<div class="cart-notif" id="cartNotif">✓ Agregado al carrito</div>
+
+<!-- ===== POPUP ===== -->
+<div id="pop-wrap">
+  <div id="pop">
+    <div class="pop-l">
+      <div>
+        <div class="pop-pct">15<em>%</em></div>
+        <div class="pop-tagline">Descuento de bienvenida</div>
+      </div>
+      <img class="pop-img" src="https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=400&h=200&fit=crop" alt="Zapatos vintage" onerror="this.style.display='none'">
+    </div>
+    <div class="pop-r" id="pop-content">
+      <button class="pop-close" onclick="closePop()">✕</button>
+      <span class="pop-badge">Oferta exclusiva</span>
+      <div class="pop-title">Tu primera compra con<br>15% de descuento</div>
+      <p class="pop-sub">Únete a nuestra comunidad y recibe el código al instante. Solo pares seleccionados, alma atemporal.</p>
+      <input type="email" class="pop-inp" id="pop-email" placeholder="tu@correo.com">
+      <button class="pop-btn" onclick="claimPop()">Quiero mi descuento →</button>
+      <span class="pop-skip" onclick="closePop()">No, gracias — continuar sin descuento</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="logo">SOL<em>ERA</em></div>
+  <ul class="nav-links">
+    <li><a href="#coleccion">Colección</a></li>
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-search">⌕</button>
+    <button class="nav-cart" onclick="openChat()">
+      Carrito
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-inner">
+    Envío gratis en pedidos +$1,200 &nbsp;·&nbsp; Colección Otoño disponible &nbsp;·&nbsp; Código SOLERA15 — 15% en tu primera compra &nbsp;·&nbsp; Cuero genuino artesanal &nbsp;·&nbsp; Envío gratis en pedidos +$1,200 &nbsp;·&nbsp; Colección Otoño disponible &nbsp;·&nbsp; Código SOLERA15 — 15% en tu primera compra &nbsp;·&nbsp; Cuero genuino artesanal &nbsp;·&nbsp; Envío gratis en pedidos +$1,200 &nbsp;·&nbsp; Colección Otoño disponible &nbsp;·&nbsp; Código SOLERA15 — 15% en tu primera compra &nbsp;·&nbsp; Cuero genuino artesanal &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Colección Otoño · Invierno 2025</div>
+    <h1>El paso<br>que define<br>tu <em>estilo</em></h1>
+    <p class="hero-sub">Zapatos de diseño vintage reinterpretados para el día de hoy. Cuero artesanal, siluetas atemporales y el carácter que solo da el tiempo.</p>
+    <div class="hero-actions">
+      <button class="btn-dark" onclick="document.getElementById('coleccion').scrollIntoView({behavior:'smooth'})">Ver colección</button>
+      <button class="btn-ghost" onclick="openChat()">Asesoría de estilo</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img-main" 
+      src="https://images.pexels.com/photos/16259519/pexels-photo-16259519.jpeg"
+      alt="Zapatos vintage SOLERA"
+      onerror="this.src='https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=900'">
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-n">800+</div><div class="stat-l">Modelos</div></div>
+      <div class="stat"><div class="stat-n">12k</div><div class="stat-l">Clientes</div></div>
+      <div class="stat"><div class="stat-n">98%</div><div class="stat-l">Satisfacción</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATEGORIES ===== -->
+<div class="cats" id="categorias">
+  <div class="cat-item">
+    <img class="cat-img" src="https://images.pexels.com/photos/29253111/pexels-photo-29253111.jpeg" alt="Oxford">
+    <div class="cat-overlay">
+      <div class="cat-name">Oxford</div>
+      <div class="cat-count">34 modelos</div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+  <div class="cat-item">
+    <img class="cat-img" src="https://images.pexels.com/photos/8542594/pexels-photo-8542594.jpeg" alt="Botas">
+    <div class="cat-overlay">
+      <div class="cat-name">Botas</div>
+      <div class="cat-count">28 modelos</div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+  <div class="cat-item">
+    <img class="cat-img" src="https://images.pexels.com/photos/11157599/pexels-photo-11157599.jpeg" alt="Sneakers">
+    <div class="cat-overlay">
+      <div class="cat-name">Sneakers</div>
+      <div class="cat-count">41 modelos</div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+  <div class="cat-item">
+    <img class="cat-img" src="https://images.pexels.com/photos/31530552/pexels-photo-31530552.jpeg" alt="Mocasines">
+    <div class="cat-overlay">
+      <div class="cat-name">moka boots</div>
+      <div class="cat-count">22 modelos</div>
+      <div class="cat-arrow">→</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PRODUCTS ===== -->
+<div class="section" id="coleccion">
+  <div class="section-head">
+    <div class="section-title">Más <em>vendidos</em></div>
+    <a href="#" class="section-link">Ver toda la colección →</a>
+  </div>
+  <div class="products">
+
+    <div class="pcard">
+      <span class="pbadge sale">−20%</span>
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/16436060/pexels-photo-16436060.jpeg" alt="Oxford Clásico">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Oxford · Hombre</div>
+        <div class="pname">Oxford Marrón Ahumado</div>
+        <div class="pdesc">Cuero plena flor con acabado ahumado. Suela de cuero cosida a mano.</div>
+        <div class="psize-row">
+          <span class="psize">39</span><span class="psize">40</span><span class="psize">41</span><span class="psize">42</span><span class="psize">43</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice"><span class="pold">$2,200</span>$1,760</div>
+          <button class="padd" onclick="addCart(this,'Oxford Marrón Ahumado')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <span class="pbadge new">Nuevo</span>
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/33465705/pexels-photo-33465705.jpeg" alt="Bota Chelsea">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Bota · Unisex</div>
+        <div class="pname">Chelsea Vintage Cognac</div>
+        <div class="pdesc">Elásticos laterales, puntera almendra y cuero curtido vegetal en tono cognac.</div>
+        <div class="psize-row">
+          <span class="psize">36</span><span class="psize">37</span><span class="psize">38</span><span class="psize">39</span><span class="psize">40</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice">$2,890</div>
+          <button class="padd" onclick="addCart(this,'Chelsea Vintage Cognac')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <span class="pbadge limited">Últimas piezas</span>
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/18128732/pexels-photo-18128732.jpeg" alt="Sneaker Retro">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Sneaker · Unisex</div>
+        <div class="pname">Sneaker Retro '78</div>
+        <div class="pdesc">Corte de cuero con detalles en gamuza. Suela vulcanizada de goma cruda.</div>
+        <div class="psize-row">
+          <span class="psize">38</span><span class="psize">40</span><span class="psize">42</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice">$1,990</div>
+          <button class="padd" onclick="addCart(this,'Sneaker Retro 78')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/15895453/pexels-photo-15895453.jpeg" alt="Mocasín Tassel">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Mocasín · Hombre</div>
+        <div class="pname">Mocasín Tassel Castaño</div>
+        <div class="pdesc">Borlas decorativas auténticas, forro de cuero natural y plantilla acolchada.</div>
+        <div class="psize-row">
+          <span class="psize">39</span><span class="psize">40</span><span class="psize">41</span><span class="psize">42</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice">$1,650</div>
+          <button class="padd" onclick="addCart(this,'Mocasín Tassel Castaño')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <span class="pbadge sale">−15%</span>
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/4973659/pexels-photo-4973659.jpeg" alt="Derby Bicolor">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Derby · Hombre</div>
+        <div class="pname">Derby Bicolor Brogue</div>
+        <div class="pdesc">Combinación de cuero negro y marrón con perforaciones brogue decorativas.</div>
+        <div class="psize-row">
+          <span class="psize">39</span><span class="psize">40</span><span class="psize">41</span><span class="psize">43</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice"><span class="pold">$2,400</span>$2,040</div>
+          <button class="padd" onclick="addCart(this,'Derby Bicolor Brogue')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <span class="pbadge new">Nuevo</span>
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/32007547/pexels-photo-32007547.jpeg" alt="Bota Cowboy">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Bota · Mujer</div>
+        <div class="pname">Bota Cowboy Bordada</div>
+        <div class="pdesc">Inspiración western con bordados artesanales y cuero curtido al vegetal.</div>
+        <div class="psize-row">
+          <span class="psize">35</span><span class="psize">36</span><span class="psize">37</span><span class="psize">38</span><span class="psize">39</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice">$3,200</div>
+          <button class="padd" onclick="addCart(this,'Bota Cowboy Bordada')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <span class="pbadge limited">Edición limitada</span>
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/7330204/pexels-photo-7330204.jpeg" alt="Oxford Wingtip">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Oxford · Unisex</div>
+        <div class="pname">Wingtip Cuero Envejecido</div>
+        <div class="pdesc">Acabado envejecido hecho a mano. Solo 50 pares numerados disponibles.</div>
+        <div class="psize-row">
+          <span class="psize">38</span><span class="psize">39</span><span class="psize">40</span><span class="psize">41</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice">$3,890</div>
+          <button class="padd" onclick="addCart(this,'Wingtip Cuero Envejecido')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="https://images.pexels.com/photos/7609141/pexels-photo-7609141.jpeg" alt="Sandalia Vintage">
+      </div>
+      <div class="pcard-info">
+        <div class="pcat">Sandalia · Mujer</div>
+        <div class="pname">Sandalia Birkenstock Craft</div>
+        <div class="pdesc">Correas de cuero natural, plantilla ergonómica y suela de corcho natural.</div>
+        <div class="psize-row">
+          <span class="psize">35</span><span class="psize">36</span><span class="psize">37</span><span class="psize">38</span>
+        </div>
+        <div class="pfoot">
+          <div class="pprice">$1,450</div>
+          <button class="padd" onclick="addCart(this,'Sandalia Birkenstock Craft')">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== PROMO STRIP ===== -->
+<div class="promo-strip" id="nosotros">
+  <div class="promo-left">
+    <h2>Cuero que<br>cuenta una <em>historia</em></h2>
+    <p>Cada par de SOLERA está elaborado por artesanos con décadas de experiencia. Usamos cueros curtidos al vegetal que mejoran con el tiempo, como el buen estilo.</p>
+    <div class="coupon-box">
+      <div class="coupon-code" id="coupon" onclick="copyCode()">SOLERA15</div>
+      <div class="coupon-copy" onclick="copyCode()">Copiar</div>
+    </div>
+    <span class="copy-ok" id="copy-ok">✓ ¡Código copiado!</span>
+    <div style="margin-top:1.5rem">
+      <button class="btn-dark" onclick="document.getElementById('coleccion').scrollIntoView({behavior:'smooth'})">Ver toda la colección →</button>
+    </div>
+  </div>
+  <div class="promo-right">
+    <div class="promo-img">
+      <img src="https://images.pexels.com/photos/298863/pexels-photo-298863.jpeg?auto=compress&cs=tinysrgb&w=350&h=450&fit=crop" alt="Artesano">
+    </div>
+    <div class="promo-img">
+      <img src="https://images.pexels.com/photos/30428919/pexels-photo-30428919.jpeg" alt="Cuero">
+    </div>
+    <div class="promo-img">
+      <img src="https://images.pexels.com/photos/27173353/pexels-photo-27173353.jpeg" alt="Zapato detalle">
+    </div>
+    <div class="promo-img">
+      <img src="https://images.pexels.com/photos/36009639/pexels-photo-36009639.jpeg" alt="Colección">
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<div class="features">
+  <div class="feat">
+    <div class="feat-icon">🚚</div>
+    <div class="feat-title">Envío gratis</div>
+    <div class="feat-desc">En pedidos mayores a $1,200 MXN. CDMX en 24h, interior de la República en 3-5 días.</div>
+  </div>
+  <div class="feat">
+    <div class="feat-icon">🛡️</div>
+    <div class="feat-title">Garantía de cuero</div>
+    <div class="feat-desc">12 meses de garantía en defectos de fabricación. Devolución sin preguntas en 30 días.</div>
+  </div>
+  <div class="feat">
+    <div class="feat-icon">✂️</div>
+    <div class="feat-title">Talla personalizada</div>
+    <div class="feat-desc">¿No encontraste tu talla? Podemos fabricar tu par bajo pedido en 15 días hábiles.</div>
+  </div>
+  <div class="feat">
+    <div class="feat-icon">💬</div>
+    <div class="feat-title">Asesoría de estilo</div>
+    <div class="feat-desc">Nuestro equipo te ayuda a elegir el modelo perfecto para tu tipo de pie y estilo.</div>
+  </div>
+</div>
+
+<!-- ===== TESTIMONIALS ===== -->
+<div class="testimonials">
+  <div class="section-head" style="max-width:1400px;margin:0 auto">
+    <div class="section-title">Lo que dicen <em>nuestros clientes</em></div>
+  </div>
+  <div class="tgrid" style="max-width:1400px;margin:2rem auto 0">
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="tquote">Los Oxford Marrón Ahumado son simplemente perfectos. A los 3 meses ya tienen ese lustre hermoso que solo da el uso. Nunca había comprado unos zapatos tan bien hechos.</div>
+      <div class="tauthor">— Alejandro R., Ciudad de México</div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="tquote">Compré las Chelsea Cognac y me las enviaron en perfectas condiciones. El cuero es suavísimo y el diseño es exactamente lo que buscaba: vintage pero muy actual.</div>
+      <div class="tauthor">— Valentina M., Guadalajara</div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">★★★★★</div>
+      <div class="tquote">El servicio al cliente es increíble. Me ayudaron a elegir la talla correcta por chat y el par llegó en 2 días. Los Wingtip numerados ya son mi tesoro más preciado.</div>
+      <div class="tauthor">— Carlos P., Monterrey</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer id="contacto">
+  <div class="foot-brand">
+    <div class="foot-logo">SOL<em>ERA</em></div>
+    <p class="foot-tagline">Zapatos de diseño vintage reinterpretados para el presente. Cuero genuino, alma atemporal.</p>
+    <div class="foot-social">
+      <div class="foot-soc">ig</div>
+      <div class="foot-soc">fb</div>
+      <div class="foot-soc">tk</div>
+      <div class="foot-soc">wa</div>
+    </div>
+  </div>
+  <div class="foot-col">
+    <h4>Tienda</h4>
+    <ul>
+      <li><a href="#">Oxford & Derby</a></li>
+      <li><a href="#">Botas & Chelsea</a></li>
+      <li><a href="#">Sneakers</a></li>
+      <li><a href="#">Mocasines</a></li>
+      <li><a href="#">Ediciones Limitadas</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Ayuda</h4>
+    <ul>
+      <li><a href="#">Guía de tallas</a></li>
+      <li><a href="#">Envíos y devoluciones</a></li>
+      <li><a href="#">Cuidado del cuero</a></li>
+      <li><a href="#">Rastrear pedido</a></li>
+      <li><a href="#">Preguntas frecuentes</a></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Empresa</h4>
+    <ul>
+      <li><a href="#">Nuestra historia</a></li>
+      <li><a href="#">Artesanos</a></li>
+      <li><a href="#">Sostenibilidad</a></li>
+      <li><a href="#">Prensa</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2025 SOLERA · Todos los derechos reservados · México</div>
+    <div class="foot-pay">
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">OXXO</span>
+      <span class="pay-badge">SPEI</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CHAT ===== -->
+<div id="chat-wrap">
+  <div id="chat-win">
+    <div class="chat-hd">
+      <div class="chat-av">S</div>
+      <div>
+        <div class="chat-hd-name">SOLERA · Estilo & Ventas</div>
+        <div class="chat-hd-status">En línea ahora</div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-msgs" id="msgs">
+      <div class="cmsg bot">¡Hola! 👋 Soy tu asesor de estilo en SOLERA. ¿Buscas un modelo en especial o quieres que te ayude a encontrar el par perfecto?</div>
+    </div>
+    <div class="chat-quick" id="quick-area">
+      <button class="qbtn" onclick="qmsg('¿Qué modelos tienen disponibles?')">Ver modelos</button>
+      <button class="qbtn" onclick="qmsg('Necesito zapatos para una boda')">Para boda</button>
+      <button class="qbtn" onclick="qmsg('¿Cómo elijo mi talla?')">Guía de tallas</button>
+      <button class="qbtn" onclick="qmsg('¿Tienen descuentos activos?')">Descuentos</button>
+    </div>
+    <div class="chat-inp">
+      <input type="text" id="cin" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter')send()">
+      <button class="chat-send" onclick="send()">Enviar</button>
+    </div>
+  </div>
+  <button id="chat-btn" onclick="toggleChat()">
+    💬
+    <div class="chat-dot"></div>
+  </button>
+</div>
+
+<script>
+// ===== POPUP =====
+setTimeout(()=>{
+  const w=document.getElementById('pop-wrap');
+  if(w)w.style.display='flex';
+},1800);
+
+function closePop(){document.getElementById('pop-wrap').style.display='none'}
+
+function claimPop(){
+  const e=document.getElementById('pop-email');
+  if(!e.value||!e.value.includes('@')){e.style.borderColor='var(--rust)';return}
+  document.getElementById('pop-content').innerHTML=`
+    <div style="padding:1rem 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.9rem">
+      <div style="font-size:2.5rem">🎉</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ink)">¡Tu código está listo!</div>
+      <div style="border:1px dashed var(--tan);padding:.7rem 2rem;font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--ink);letter-spacing:3px">SOLERA15</div>
+      <p style="font-size:.75rem;color:var(--warm-gray);line-height:1.6">15% de descuento en toda la tienda.<br>También lo enviamos a tu correo.</p>
+      <button class="pop-btn" onclick="closePop()">Ir a la tienda →</button>
+    </div>`;
+}
+
+// ===== CART =====
+let cartN=0;
+function addCart(btn,name){
+  cartN++;
+  document.getElementById('cartCount').textContent=cartN;
+  const n=document.getElementById('cartNotif');
+  n.textContent='✓ '+name+' — agregado';
+  n.classList.add('show');
+  setTimeout(()=>n.classList.remove('show'),2400);
+}
+
+// ===== COPY CODE =====
+function copyCode(){
+  navigator.clipboard.writeText('SOLERA15').catch(()=>{});
+  const el=document.getElementById('copy-ok');
+  el.style.display='inline';
+  setTimeout(()=>el.style.display='none',2200);
+}
+
+// ===== CHAT =====
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  const w=document.getElementById('chat-win');
+  const b=document.getElementById('chat-btn');
+  if(chatOpen){w.classList.add('open');b.innerHTML='✕'}
+  else{w.classList.remove('open');b.innerHTML='💬<div class="chat-dot"></div>'}
+}
+function openChat(){
+  chatOpen=true;
+  document.getElementById('chat-win').classList.add('open');
+  document.getElementById('chat-btn').innerHTML='✕';
+}
+
+const KB={
+  modelos:'Tenemos más de 800 modelos en 4 categorías:\n👞 Oxford & Derby — clásicos formales\n👢 Botas & Chelsea — para el día a día\n👟 Sneakers Retro — casuales con alma vintage\n🥾 Mocasines — elegancia sin esfuerzo\n¿Cuál te llama más la atención?',
+  boda:'¡Para boda te recomiendo los Oxford Marrón Ahumado ($1,760 con 20% OFF) o los Wingtip Cuero Envejecido ($3,890, edición limitada). Los dos son impresionantes con traje. ¿Prefieres algo más oscuro o el tono castaño?',
+  talla:'Para encontrar tu talla ideal mide la longitud de tu pie en cm y suma 1 cm. Nuestra tabla:\n35=22cm · 36=23cm · 37=23.5cm · 38=24cm · 39=25cm · 40=25.5cm · 41=26cm · 42=27cm · 43=27.5cm\n¿Cuánto mide tu pie?',
+  descuento:'🎉 Tenemos 2 ofertas activas:\n• SOLERA15 — 15% en toda la tienda\n• Oxford Ahumado: $1,760 (antes $2,200)\n• Derby Bicolor: $2,040 (antes $2,400)\nEl código SOLERA15 aplica en tu primera compra. ¿Lo quieres usar ahora?',
+  envio:'📦 Envío GRATIS en pedidos +$1,200 MXN.\nCDMX: 24-48 horas hábiles.\nInterior de la República: 3-5 días hábiles.\nRastreo en tiempo real incluido con todos los envíos.',
+  cuero:'Usamos cuero plena flor curtido al vegetal 🌿 — el más premium. Mejora con el uso, desarrolla pátina natural y dura décadas. Sin cromo, sin sintéticos. También trabajamos con cuero curtido al vegetal de tenerías mexicanas.',
+  pago:'💳 Aceptamos: Tarjeta de crédito/débito, OXXO Pay, Transferencia SPEI y PayPal. Todos los precios incluyen IVA. Financiamiento disponible a 3 y 6 meses sin intereses con Banamex o BBVA.',
+  devolucion:'Si el par no te convence, tienes 30 días para devolver sin preguntas 🔄 Solo necesitas que estén en condiciones originales. El reembolso se aplica en 3-5 días hábiles. ¿Necesitas iniciar una devolución?',
+  cuidado:'Para cuidar tu cuero: 1) Limpia con paño seco, 2) Aplica crema de cuero cada 2-3 semanas, 3) Usa hormas de madera al guardarlos, 4) Deja airear 24h entre usos. ¿Quieres recomendaciones de productos para cuero?',
+  default:'Gracias por escribirnos 😊 Para asesorarte mejor, ¿puedes contarme para qué ocasión buscas los zapatos y cuál es tu talla aproximada? Así puedo recomendarte el par perfecto.'
+};
+
+function getReply(m){
+  const t=m.toLowerCase();
+  if(t.includes('modelo')||t.includes('tienes')||t.includes('catálog')||t.includes('ver'))return KB.modelos;
+  if(t.includes('boda')||t.includes('formal')||t.includes('evento')||t.includes('traje'))return KB.boda;
+  if(t.includes('talla')||t.includes('número')||t.includes('medida')||t.includes('tamaño'))return KB.talla;
+  if(t.includes('descuent')||t.includes('promoc')||t.includes('oferta')||t.includes('código')||t.includes('precio'))return KB.descuento;
+  if(t.includes('envio')||t.includes('envío')||t.includes('entrega')||t.includes('tarda')||t.includes('llega'))return KB.envio;
+  if(t.includes('cuero')||t.includes('material')||t.includes('calidad')||t.includes('hecho'))return KB.cuero;
+  if(t.includes('pago')||t.includes('pagar')||t.includes('tarjeta')||t.includes('oxxo')||t.includes('financi'))return KB.pago;
+  if(t.includes('devolu')||t.includes('cambio')||t.includes('regresa')||t.includes('quedo'))return KB.devolucion;
+  if(t.includes('cuidado')||t.includes('mantenim')||t.includes('limpiar')||t.includes('crema'))return KB.cuidado;
+  return KB.default;
+}
+
+function addMsg(txt,cls){
+  const c=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className='cmsg '+cls;
+  d.innerHTML=txt.replace(/\n/g,'<br>');
+  c.appendChild(d);
+  c.scrollTop=c.scrollHeight;
+}
+
+function showTyping(){
+  const c=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className='cmsg bot';
+  d.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+  return d;
+}
+
+function send(){
+  const i=document.getElementById('cin');
+  const v=i.value.trim();if(!v)return;
+  addMsg(v,'user');i.value='';
+  document.getElementById('quick-area').style.display='none';
+  const t=showTyping();
+  setTimeout(()=>{t.remove();addMsg(getReply(v),'bot')},700+Math.random()*500);
+}
+
+function qmsg(t){addMsg(t,'user');document.getElementById('quick-area').style.display='none';const ty=showTyping();setTimeout(()=>{ty.remove();addMsg(getReply(t),'bot')},600);}
+</script>
+</body>
+</html>

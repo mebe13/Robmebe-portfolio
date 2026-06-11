@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Robert Mebe </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-dark:#060E1E;
+      --bg-mid:#0A1830;
+      --bg-card:rgba(255,255,255,0.03);
+      --blue:#3A7AFE;
+      --blue-dim:rgba(58,122,254,0.12);
+      --blue-glow:rgba(58,122,254,0.25);
+      --text:#E8EDF6;
+      --muted:#7A8BA8;
+      --border:rgba(255,255,255,0.07);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--bg-dark);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none;}
+
+    /* ── CURSOR ── */
+    .cursor{
+      width:8px;height:8px;
+      background:var(--blue);
+      border-radius:50%;
+      position:fixed;pointer-events:none;
+      z-index:9999;
+      transition:transform .15s ease;
+    }
+    .cursor-ring{
+      width:32px;height:32px;
+      border:1px solid rgba(58,122,254,0.5);
+      border-radius:50%;
+      position:fixed;pointer-events:none;
+      z-index:9998;
+      transition:transform .35s ease, width .3s, height .3s, opacity .3s;
+    }
+    body:hover .cursor{opacity:1;}
+
+    /* ── GRID BG ── */
+    body::before{
+      content:'';
+      position:fixed;inset:0;
+      background-image:
+        linear-gradient(rgba(58,122,254,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58,122,254,0.04) 1px, transparent 1px);
+      background-size:60px 60px;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::after{
+      content:'';
+      position:fixed;inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events:none;
+      z-index:0;
+      opacity:0.4;
+    }
+
+    .container{max-width:1200px;margin:auto;padding:0 32px;position:relative;z-index:1;}
+
+    /* ── NAV ── */
+    .nav{
+      position:fixed;top:0;left:0;width:100%;
+      background:rgba(6,14,30,0.8);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      z-index:1000;
+    }
+    .nav-inner{
+      max-width:1200px;margin:auto;padding:18px 32px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .nav-logo{
+      font-family:'Poppins',sans-serif;
+      font-weight:700;font-size:1.1rem;
+      letter-spacing:0.05em;
+    }
+    .nav-logo span{color:var(--blue);}
+    .nav-links{display:flex;gap:32px;align-items:center;}
+    .nav-link{color:var(--muted);font-size:.875rem;transition:.2s;}
+    .nav-link:hover{color:var(--text);}
+    .nav-cta{
+      background:#FF8A00;
+      color:#fff;
+      padding:10px 22px;
+      border-radius:8px;
+      font-size:.85rem;
+      font-weight:500;
+      transition:.3s;
+    }
+
+
+    /* ── HERO ── */
+    .hero{
+      min-height:100vh;
+      display:flex;align-items:center;
+      padding-top:90px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(80px);
+      pointer-events:none;
+    }
+    .orb1{width:600px;height:600px;background:rgba(58,122,254,0.12);top:-100px;right:-100px;}
+    .orb2{width:400px;height:400px;background:rgba(58,122,254,0.07);bottom:-50px;left:10%;}
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+    }
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--blue-dim);
+      border:1px solid rgba(58,122,254,0.3);
+      padding:6px 14px;border-radius:999px;
+      font-size:.78rem;color:var(--blue);
+      font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+      margin-bottom:28px;
+    }
+    .hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s ease infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.4);}}
+
+    .hero h1{
+      font-family:'Poppins',sans-serif;
+      font-size:55px;
+      font-weight:800;
+      line-height:1.15;
+      letter-spacing:-0.03em;
+      margin-bottom:24px;
+      opacity:0;
+      animation:fadeUp .9s .1s ease forwards;
+    }
+    .hero h1 em{font-style:normal;color:var(--blue);}
+    .hero-sub{
+      font-size:1.05rem;color:var(--muted);
+      margin-bottom:40px;max-width:480px;
+      opacity:0;animation:fadeUp .9s .25s ease forwards;
+    }
+    .hero-actions{
+      display:flex;gap:14px;flex-wrap:wrap;
+      opacity:0;animation:fadeUp .9s .4s ease forwards;
+    }
+    .btn-primary{
+      background:var(--blue);color:#fff;
+      padding:15px 30px;border-radius:10px;
+      font-weight:500;font-size:.95rem;
+      box-shadow:0 8px 30px rgba(58,122,254,.3);
+      transition:.3s;display:inline-flex;align-items:center;gap:8px;
+    }
+    .btn-primary:hover{background:#2f64d6;transform:translateY(-2px);box-shadow:0 12px 40px rgba(58,122,254,.4);}
+    .btn-ghost{
+      border:1px solid var(--border);
+      padding:15px 30px;border-radius:10px;
+      color:var(--muted);font-size:.95rem;transition:.3s;
+    }
+    .btn-ghost:hover{border-color:rgba(58,122,254,0.5);color:var(--text);}
+
+    /* stats */
+    .hero-stats{
+      display:flex;gap:40px;margin-top:40px;
+      opacity:0;animation:fadeUp .9s .55s ease forwards;
+    }
+    .stat-num{
+      font-family:'Poppins',sans-serif;
+      font-size:3.4rem;font-weight:660;color:var(--text);
+    }
+    .stat-num span{color:var(--blue);}
+    .stat-label{font-size:.6rem;color:var(--muted);margin-top:-15px;margin-bottom: 45px;}
+
+    /* hero right */
+    .hero-visual{
+      position:relative;
+      opacity:0;animation:fadeScale 1s .3s ease forwards;
+    }
+    @keyframes fadeScale{from{opacity:0;transform:scale(.95);}to{opacity:1;transform:scale(1);}}
+    .hero-img-wrap{
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      position:relative;
+    }
+    .hero-img-wrap img{width:100%;display:block;}
+    .hero-img-wrap::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to top, rgba(6,14,30,.6) 0%, transparent 50%);
+    }
+    .hero-badge{
+      position:absolute;bottom:20px;left:20px;z-index:2;
+      background:rgba(6,14,30,0.85);
+      backdrop-filter:blur(12px);
+      border:1px solid var(--border);
+      padding:12px 16px;border-radius:12px;
+      display:flex;align-items:center;gap:10px;
+      font-size:.82rem;
+    }
+    .badge-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;}
+    .floating-card{
+      position:absolute;top:-20px;right:-20px;
+      background:rgba(6,14,30,0.9);
+      backdrop-filter:blur(12px);
+      border:1px solid var(--border);
+      padding:14px 18px;border-radius:14px;
+      font-size:.8rem;
+      animation:float 4s ease-in-out infinite;
+    }
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+    .card-val{font-family:'Poppins',sans-serif;font-size:1.4rem;font-weight:700;color:var(--blue);}
+
+    /* ── LOGOS ── */
+    .logos-strip{
+      padding:20px 0;
+      border-top:1px solid var(--border);
+      border-bottom:1px solid var(--border);
+      position:relative;z-index:1;
+    }
+    .logos-label{
+      text-align:center;font-size:.75rem;color:var(--muted);
+      letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;
+    }
+    .logos-track{
+      display:flex;gap:60px;align-items:center;justify-content:center;flex-wrap:wrap;
+    }
+    .logo-item{
+      font-family:'Poppins',sans-serif;
+      font-size:.95rem;font-weight:600;
+      color:rgba(255,255,255,0.2);
+      letter-spacing:.05em;
+      transition:.3s;
+    }
+    .logo-item:hover{color:rgba(255,255,255,0.5);}
+
+    /* ── SECTIONS ── */
+    section{padding:110px 0;position:relative;z-index:1;}
+    .section-label{
+      font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+      color:var(--blue);font-weight:600;margin-bottom:14px;
+    }
+    .section-title{
+      font-family:'Poppins',sans-serif;
+      font-size:clamp(1.8rem,3vw,2.6rem);
+      font-weight:700;line-height:1.2;
+      margin-bottom:16px;
+    }
+    .section-sub{color:var(--muted);max-width:520px;font-size:1rem;}
+
+    /* ── SERVICES ── */
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:1px;
+      background:var(--border);
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+      margin-top:60px;
+    }
+    .svc{
+      background:var(--bg-dark);
+      padding:44px 40px;
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+    .svc::before{
+      content:'';position:absolute;inset:0;
+      background:var(--blue-dim);
+      opacity:0;transition:.4s;
+    }
+    .svc:hover::before{opacity:1;}
+    .svc:hover{transform:none;}
+    .svc-num{
+      font-family:'Poppins',sans-serif;
+      font-size:3rem;font-weight:800;
+      color:rgba(58,122,254,0.1);
+      position:absolute;top:20px;right:24px;
+      transition:.3s;
+    }
+    .svc:hover .svc-num{color:rgba(58,122,254,0.2);}
+    .svc-icon{
+      width:44px;height:44px;
+      background:var(--blue-dim);
+      border:1px solid rgba(58,122,254,0.25);
+      border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      margin-bottom:20px;font-size:18px;
+    }
+    .svc h3{
+      font-family:'Poppins',sans-serif;
+      font-size:1.15rem;font-weight:700;
+      margin-bottom:10px;
+    }
+    .svc p{color:var(--muted);font-size:.92rem;line-height:1.7;}
+    .svc-arrow{
+      display:inline-block;margin-top:16px;
+      color:var(--blue);font-size:.85rem;
+      opacity:0;transform:translateX(-8px);transition:.3s;
+    }
+    .svc:hover .svc-arrow{opacity:1;transform:translateX(0);}
+
+    /* ── PROCESS ── */
+    .process-steps{
+      display:grid;grid-template-columns:repeat(4,1fr);
+      gap:0;margin-top:60px;position:relative;
+    }
+    .process-steps::before{
+      content:'';position:absolute;
+      top:28px;left:10%;right:10%;height:1px;
+      background:linear-gradient(90deg,transparent,var(--blue),transparent);
+    }
+    .step{text-align:center;padding:0 20px;}
+    .step-num{
+      width:56px;height:56px;
+      border-radius:50%;
+      background:var(--bg-dark);
+      border:1px solid rgba(58,122,254,0.4);
+      display:flex;align-items:center;justify-content:center;
+      margin:0 auto 20px;
+      font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;
+      color:var(--blue);position:relative;z-index:1;
+    }
+    .step h4{font-family:'Poppins',sans-serif;font-size:.95rem;margin-bottom:8px;}
+    .step p{font-size:.83rem;color:var(--muted);}
+
+    /* ── MATRIX ── */
+    .matrix-section{padding:80px 0;overflow:hidden;}
+    #matrixWrap{
+      position:relative;width:100%;height:420px;overflow:hidden;
+      border-radius:0;
+    }
+    @keyframes matrixFall{
+      0%{transform:translateY(-100%);opacity:0;}
+      5%{opacity:1;}
+      90%{opacity:0.6;}
+      100%{transform:translateY(500px);opacity:0;}
+    }
+    .mcol{
+      position:absolute;top:0;
+      display:flex;flex-direction:column;gap:2px;
+      animation:matrixFall linear infinite;
+      font-family:monospace;font-size:14px;
+      color:#ffffff;pointer-events:none;will-change:transform;
+    }
+    .mcol span{display:block;line-height:1.5;}
+    @keyframes charFlicker{
+      0%,100%{opacity:1;}50%{opacity:0.75;}
+    }
+
+    /* ── PROFILE ── */
+    .profile-grid{
+      display:grid;grid-template-columns:420px 1fr;
+      gap:80px;align-items:center;
+    }
+    .profile-img-wrap{
+      position:relative;border-radius:24px;overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .profile-img-wrap img{width:100%;display:block;}
+    .profile-img-wrap::before{
+      content:'';position:absolute;inset:0;z-index:1;
+      background:linear-gradient(135deg,rgba(58,122,254,0.15),transparent);
+    }
+    .profile-tag{
+      position:absolute;bottom:20px;left:20px;z-index:2;
+      background:rgba(6,14,30,0.85);backdrop-filter:blur(12px);
+      border:1px solid var(--border);
+      padding:10px 16px;border-radius:10px;font-size:.8rem;
+      color:var(--muted);
+    }
+    .profile-tag strong{color:var(--text);display:block;font-size:.9rem;}
+    .skills-list{
+      display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;
+    }
+    .skill-pill{
+      background:var(--blue-dim);border:1px solid rgba(58,122,254,0.25);
+      padding:6px 14px;border-radius:999px;
+      font-size:.8rem;color:var(--blue);
+    }
+    .profile-quote{
+      margin-top:32px;
+      padding:20px 24px;
+      border-left:2px solid var(--blue);
+      background:var(--blue-dim);
+      border-radius:0 10px 10px 0;
+      font-size:.95rem;color:var(--muted);
+      font-style:italic;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:24px;margin-top:60px;
+    }
+    .testi{
+      background:var(--bg-card);
+      border:1px solid var(--border);
+      padding:32px;border-radius:18px;
+      transition:.3s;
+    }
+    .testi:hover{border-color:rgba(58,122,254,0.3);transform:translateY(-4px);}
+    .testi-stars{color:var(--blue);font-size:.85rem;margin-bottom:16px;letter-spacing:2px;}
+    .testi p{color:var(--muted);font-size:.9rem;line-height:1.75;}
+    .testi-author{
+      display:flex;align-items:center;gap:12px;margin-top:20px;
+      padding-top:20px;border-top:1px solid var(--border);
+    }
+    .testi-avatar{
+      width:36px;height:36px;border-radius:50%;
+      background:var(--blue-dim);border:1px solid rgba(58,122,254,0.3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:.75rem;font-weight:700;color:var(--blue);
+    }
+    .testi-name{font-size:.85rem;font-weight:500;}
+    .testi-role{font-size:.75rem;color:var(--muted);}
+
+    /* ── FINAL CTA ── */
+    .final-cta{
+      text-align:center;
+      padding:120px 0;
+      position:relative;overflow:hidden;
+    }
+    .final-cta::before{
+      content:'';position:absolute;
+      width:800px;height:800px;
+      background:radial-gradient(circle,rgba(58,122,254,0.1) 0%,transparent 70%);
+      top:50%;left:50%;transform:translate(-50%,-50%);
+    }
+    .final-cta h2{
+      font-family:'Poppins',sans-serif;
+      font-size:clamp(2rem,4vw,3rem);font-weight:800;
+      margin-bottom:20px;
+    }
+    .final-cta p{color:var(--muted);margin-bottom:40px;font-size:1.05rem;}
+    .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+    /* ── FOOTER ── */
+    footer{
+      padding:40px 0;
+      border-top:1px solid var(--border);
+      display:flex;justify-content:space-between;align-items:center;
+      font-size:.82rem;color:var(--muted);
+      position:relative;z-index:1;
+    }
+
+    /* ── CHAT WIDGET ── */
+    .chat-bubble{
+      position:fixed;bottom:30px;right:30px;z-index:2000;
+    }
+    .chat-toggle{
+      width:58px;height:58px;border-radius:50%;
+      background:var(--blue);border:none;cursor:pointer;
+      box-shadow:0 8px 30px rgba(58,122,254,.5);
+      display:flex;align-items:center;justify-content:center;
+      transition:.3s;position:relative;
+    }
+    .chat-toggle:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(58,122,254,.6);}
+    .chat-toggle svg{width:24px;height:24px;fill:#fff;}
+    .chat-badge{
+      position:absolute;top:-4px;right:-4px;
+      width:18px;height:18px;
+      background:#ef4444;border-radius:50%;
+      font-size:.65rem;font-weight:700;color:#fff;
+      display:flex;align-items:center;justify-content:center;
+      border:2px solid var(--bg-dark);
+      animation:badgePop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+    }
+    @keyframes badgePop{from{transform:scale(0);}to{transform:scale(1);}}
+
+    .chat-window{
+      position:absolute;bottom:70px;right:0;
+      width:360px;
+      background:#0C1929;
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,.6);
+      transform:scale(0.9) translateY(20px);
+      transform-origin:bottom right;
+      opacity:0;
+      pointer-events:none;
+      transition:transform .3s cubic-bezier(.34,1.56,.64,1), opacity .25s ease;
+    }
+    .chat-window.open{
+      transform:scale(1) translateY(0);
+      opacity:1;pointer-events:all;
+    }
+    .chat-head{
+      background:var(--blue);
+      padding:18px 20px;
+      display:flex;align-items:center;gap:12px;
+    }
+    .chat-avatar{
+      width:38px;height:38px;border-radius:50%;
+      background:rgba(255,255,255,0.2);
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;
+    }
+    .chat-head-info{}
+    .chat-head-name{font-weight:600;font-size:.9rem;}
+    .chat-head-status{font-size:.74rem;opacity:.8;display:flex;align-items:center;gap:5px;}
+    .chat-head-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;}
+    .chat-close{
+      margin-left:auto;background:none;border:none;
+      color:rgba(255,255,255,.7);cursor:pointer;font-size:1.2rem;
+      transition:.2s;
+    }
+    .chat-close:hover{color:#fff;}
+
+    .chat-messages{
+      height:280px;overflow-y:auto;padding:20px;
+      display:flex;flex-direction:column;gap:14px;
+      scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+    }
+    .msg{display:flex;flex-direction:column;gap:4px;max-width:85%;}
+    .msg.bot{align-self:flex-start;}
+    .msg.user{align-self:flex-end;align-items:flex-end;}
+    .msg-bubble{
+      padding:10px 14px;border-radius:14px;
+      font-size:.85rem;line-height:1.55;
+    }
+    .msg.bot .msg-bubble{
+      background:rgba(255,255,255,0.06);
+      border:1px solid var(--border);
+      border-bottom-left-radius:4px;
+    }
+    .msg.user .msg-bubble{
+      background:var(--blue);
+      color:#fff;
+      border-bottom-right-radius:4px;
+    }
+    .msg-time{font-size:.68rem;color:var(--muted);}
+
+    .typing-indicator{
+      display:flex;gap:4px;align-items:center;
+      padding:10px 14px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid var(--border);
+      border-radius:14px;border-bottom-left-radius:4px;
+      width:fit-content;
+    }
+    .typing-dot{
+      width:6px;height:6px;border-radius:50%;
+      background:var(--muted);
+      animation:typingBounce 1.2s ease infinite;
+    }
+    .typing-dot:nth-child(2){animation-delay:.2s;}
+    .typing-dot:nth-child(3){animation-delay:.4s;}
+    @keyframes typingBounce{0%,100%{transform:translateY(0);}40%{transform:translateY(-5px);}}
+
+    .chat-quick{
+      padding:10px 20px 0;
+      display:flex;flex-wrap:wrap;gap:8px;
+    }
+    .quick-btn{
+      background:var(--blue-dim);
+      border:1px solid rgba(58,122,254,0.3);
+      color:var(--blue);
+      padding:6px 12px;border-radius:999px;
+      font-size:.76rem;cursor:pointer;transition:.2s;
+      font-family:'DM Sans',sans-serif;
+    }
+    .quick-btn:hover{background:rgba(58,122,254,0.2);}
+
+    .chat-input-row{
+      padding:14px 16px;
+      display:flex;gap:10px;align-items:center;
+      border-top:1px solid var(--border);
+    }
+    .chat-input{
+      flex:1;background:rgba(255,255,255,0.05);
+      border:1px solid var(--border);
+      border-radius:10px;padding:10px 14px;
+      color:var(--text);font-size:.85rem;
+      font-family:'DM Sans',sans-serif;
+      outline:none;transition:.2s;
+    }
+    .chat-input:focus{border-color:rgba(58,122,254,0.5);}
+    .chat-input::placeholder{color:var(--muted);}
+    .chat-send{
+      width:38px;height:38px;border-radius:10px;
+      background:var(--blue);border:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      transition:.2s;flex-shrink:0;
+    }
+    .chat-send:hover{background:#2f64d6;}
+    .chat-send svg{width:16px;height:16px;fill:#fff;}
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+    .reveal.visible{opacity:1;transform:none;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      .hero-grid,.profile-grid{grid-template-columns:1fr;}
+      .services-grid{grid-template-columns:1fr;}
+      .process-steps{grid-template-columns:repeat(2,1fr);}
+      .testi-grid{grid-template-columns:1fr;}
+      .nav-links .nav-link{display:none;}
+      footer{flex-direction:column;gap:10px;text-align:center;}
+      .chat-window{width:300px;}
+      .floating-card{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Robert <span>Mebe</span></a>
+    <div class="nav-links">
+      <a href="#servicios" class="nav-link">Servicios</a>
+      <a href="#proceso" class="nav-link">Proceso</a>
+      <a href="#perfil" class="nav-link">Perfil</a>
+      <a href="experiencia.html" class="nav-link">Experiencia</a>
+      <a href="https://robertmebe.netlify.app/orange/"
+         class="nav-cta" target="_blank" rel="noopener">Creativo Energético</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">Disponible para proyectos</div>
+      <h1>Diseño estratégico & tecnología para <em>empresas en crecimiento</em></h1>
+      <p class="hero-sub">Convierto problemas complejos en productos digitales claros, escalables y rentables. FULLSTACK con resultados reales.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/525575128958?text=Hola,%20me%20gustaría%20trabajar%20contigo"
+           class="btn-primary" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.534 4.07 1.475 5.793L.057 23.852c-.073.268.169.51.437.437l6.059-1.418A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.007-1.37l-.36-.213-3.725.871.887-3.635-.233-.374A9.818 9.818 0 0112 2.182c5.428 0 9.818 4.39 9.818 9.818 0 5.427-4.39 9.818-9.818 9.818z"/></svg>
+          Agendar llamada
+        </a>
+        <a href="https://robertmebe.netlify.app/blue/experiencia.html" class="btn-ghost" target="_blank" rel="noopener">Ver experiencia →</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">14<span>+</span></div>
+          <div class="stat-label">Años de experiencia</div>
+        </div>
+        <div>
+          <div class="stat-num">80<span>+</span></div>
+          <div class="stat-label">Proyectos entregados</div>
+        </div>
+        <div>
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">Clientes satisfechos</div>
+        </div>
+      </div>
+    </div>
+
+      <div class="hero-img-wrap">
+        <img src="https://robertmebe.netlify.app/blue/webp/mex-hero.webp" alt="Estrategia digital y UX">
+        <div class="hero-badge">
+          <div class="badge-dot"></div>
+          <span>Proyectos activos ahora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LOGOS -->
+<div class="logos-strip">
+  <div class="container">
+    <p class="logos-label">Empresas con las que he colaborado</p>
+    <div class="logos-track">
+      <span class="logo-item">STARTUPS MX</span>
+      <span class="logo-item">FINTECH LAB</span>
+      <span class="logo-item">URBAN CO.</span>
+      <span class="logo-item">NEXGEN</span>
+      <span class="logo-item">DATACORE</span>
+      <span class="logo-item">CREATIX</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Lo que hago</p>
+      <h2 class="section-title">Soluciones que mueven el negocio</h2>
+      <p class="section-sub">Cada servicio está diseñado para generar resultados medibles, no solo entregables bonitos.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="svc">
+        <span class="svc-num">01</span>
+        <div class="svc-icon">🎯</div>
+        <h3>Product Design UX/UI</h3>
+        <p>Interfaces que convierten visitantes en clientes. Diseño orientado a métricas, no solo estética.</p>
+        <span class="svc-arrow">Ver casos → </span>
+      </div>
+      <div class="svc">
+        <span class="svc-num">02</span>
+        <div class="svc-icon">📈</div>
+        <h3>Estrategia Digital</h3>
+        <p>Alineación entre diseño, tecnología y crecimiento. Roadmaps claros con impacto directo en revenue.</p>
+        <span class="svc-arrow">Ver casos → </span>
+      </div>
+      <div class="svc">
+        <span class="svc-num">03</span>
+        <div class="svc-icon">⚙️</div>
+        <h3>Interfaces & Sistemas</h3>
+        <p>Design systems escalables para equipos que necesitan velocidad sin sacrificar calidad.</p>
+        <span class="svc-arrow">Ver casos → </span>
+      </div>
+      <div class="svc">
+        <span class="svc-num">04</span>
+        <div class="svc-icon">💡</div>
+        <h3>Consultoría Creativa</h3>
+        <p>Dirección estratégica para equipos y marcas que quieren diferenciarse de verdad.</p>
+        <span class="svc-arrow">Ver casos → </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" style="background:rgba(255,255,255,0.01);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label">Cómo trabajo</p>
+      <h2 class="section-title">Un proceso probado</h2>
+    </div>
+    <div class="process-steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Diagnóstico</h4>
+        <p>Entiendo tu negocio, usuarios y objetivos reales antes de diseñar cualquier cosa.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Estrategia</h4>
+        <p>Defino la dirección con datos, no suposiciones. Cada decisión tiene un por qué.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Diseño & Build</h4>
+        <p>Itero rápido con prototipos funcionales. Sin burocracia, con foco en resultados.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Lanzamiento</h4>
+        <p>Entrego, mido y optimizo. El trabajo termina cuando los números mejoran.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATRIX -->
+<section class="matrix-section">
+  <div class="container" style="text-align:center;">
+    <p class="section-label">Tecnología</p>
+    <h2 class="section-title" style="margin-bottom:40px;">Fusionando diseño y <br>desarrollo.</h2>
+    <div id="matrixWrap"></div>
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section id="perfil">
+  <div class="container profile-grid">
+    <div class="profile-img-wrap reveal">
+      <img src="https://robertmebe.netlify.app/blue/webp/wass.webp" alt="Robert Mebe">
+      <div class="profile-tag">
+        <strong>Robert Mebe</strong>
+        Fullstack Estratégico · CDMX
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="section-label">Quién soy</p>
+      <h2 class="section-title">Fullstack que habla el idioma del negocio</h2>
+      <p style="color:var(--muted);font-size:1rem;margin-top:16px;line-height:1.8;">
+        Con más de 14 años de experiencia en diseño digital, he trabajado con startups, empresas medianas y corporativos en México y Latinoamérica. Mi enfoque une pensamiento estratégico con ejecución técnica.
+      </p>
+      <div class="profile-quote">
+        "No diseño para que se vea bonito. Diseño para que funcione, convierta y escale."
+      </div>
+      <div class="skills-list">
+        <span class="skill-pill">UX Strategy</span>
+        <span class="skill-pill">UI Design</span>
+        <span class="skill-pill">Design Systems</span>
+        <span class="skill-pill">Branding</span>
+        <span class="skill-pill">Figma</span>
+        <span class="skill-pill">Growth Design</span>
+        <span class="skill-pill">Webflow</span>
+        <span class="skill-pill">Framer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section style="background:rgba(255,255,255,0.01);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label">Clientes</p>
+      <h2 class="section-title">Lo que dicen quienes ya trabajaron conmigo</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Robert transformó completamente nuestra plataforma. La tasa de conversión subió 40% en el primer mes tras el rediseño."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">CM</div>
+          <div>
+            <div class="testi-name">Carlos M.</div>
+            <div class="testi-role">CEO · Fintech startup</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Entrega con claridad estratégica. No solo diseña, piensa el producto completo. Lo recomiendo sin dudar."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AL</div>
+          <div>
+            <div class="testi-name">Ana L.</div>
+            <div class="testi-role">Product Manager · SaaS B2B</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Necesitábamos un partner, no solo un proveedor. Robert entiende el negocio antes de tocar Figma. Excelente."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div>
+            <div class="testi-name">Miguel R.</div>
+            <div class="testi-role">Fundador · Agencia digital</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="contacto">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Empecemos</p>
+      <h2>¿Listo para llevar tu<br>producto al siguiente nivel?</h2>
+      <p>Una llamada de 30 minutos puede cambiar el rumbo de tu producto digital.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/525575128958?text=Hola,%20me%20gustaría%20trabajar%20contigo"
+           class="btn-primary" target="_blank" rel="noopener">
+          Agendar llamada gratis →
+        </a>
+        <a href="https://robertmebe.netlify.app/blue/experiencia.html" class="btn-ghost" target="_blank" rel="noopener">Ver mi trabajo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="container">
+  <span>© 2026 Robert Mebe — </span>
+  <span>CDMX · México</span>
+</footer>
+
+<!-- ===== CHAT WIDGET ===== -->
+<div class="chat-bubble">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-head">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-head-info">
+        <div class="chat-head-name">Asistente de Robert</div>
+        <div class="chat-head-status">En línea ahora</div>
+      </div>
+      <button class="chat-close" id="chatClose">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-quick" id="quickReplies">
+      <button class="quick-btn" onclick="sendQuick('¿Cuánto cuesta un proyecto?')">💰 Precios</button>
+      <button class="quick-btn" onclick="sendQuick('¿Cuánto tarda un proyecto?')">⏱ Tiempos</button>
+      <button class="quick-btn" onclick="sendQuick('¿Qué servicios ofreces?')">🛠 Servicios</button>
+      <button class="quick-btn" onclick="sendQuick('Quiero agendar una llamada')">📞 Llamada</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Escribe tu pregunta..." />
+      <button class="chat-send" id="chatSendBtn">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+  <button class="chat-toggle" id="chatToggle">
+    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+    <span class="chat-badge" id="chatBadge">1</span>
+  </button>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script>
+/* ── CURSOR ── */
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX - 4 + 'px';
+  cur.style.top  = e.clientY - 4 + 'px';
+  ring.style.left = e.clientX - 16 + 'px';
+  ring.style.top  = e.clientY - 16 + 'px';
+});
+document.querySelectorAll('a,button,.svc,.testi').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    ring.style.width = '50px'; ring.style.height = '50px';
+    ring.style.borderColor = 'rgba(58,122,254,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    ring.style.width = '32px'; ring.style.height = '32px';
+    ring.style.borderColor = 'rgba(58,122,254,0.5)';
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(r => revealObs.observe(r));
+
+/* ── MATRIX ── */
+(function(){
+  const wrap = document.getElementById('matrixWrap');
+  const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const colW = 18, charCount = 28;
+  function buildCols(){
+    wrap.innerHTML = '';
+    const total = Math.floor(wrap.offsetWidth / colW);
+    for(let i=0;i<total;i++){
+      const col = document.createElement('div');
+      col.className = 'mcol';
+      col.style.left = (i*colW)+'px';
+      col.style.animationDuration = (6+Math.random()*10).toFixed(2)+'s';
+      col.style.animationDelay = (-Math.random()*12).toFixed(2)+'s';
+      for(let j=0;j<charCount;j++){
+        const span = document.createElement('span');
+        span.textContent = chars[Math.floor(Math.random()*chars.length)];
+        span.style.animationDuration = (0.08+Math.random()*0.25).toFixed(2)+'s';
+        span.style.animationDelay = (Math.random()*2).toFixed(2)+'s';
+        col.appendChild(span);
+      }
+      wrap.appendChild(col);
+    }
+  }
+  buildCols();
+  window.addEventListener('resize', buildCols);
+})();
+
+/* ── CHAT ── */
+const chatWindow  = document.getElementById('chatWindow');
+const chatToggle  = document.getElementById('chatToggle');
+const chatClose   = document.getElementById('chatClose');
+const chatMessages= document.getElementById('chatMessages');
+const chatInput   = document.getElementById('chatInput');
+const chatSendBtn = document.getElementById('chatSendBtn');
+const chatBadge   = document.getElementById('chatBadge');
+const quickDiv    = document.getElementById('quickReplies');
+
+const BOT_RESPONSES = {
+  precio: "Los proyectos varían según alcance. Un diseño UX/UI completo parte desde $1,500 USD. Para una cotización exacta, lo mejor es una llamada de 30 min sin costo. ¿Te agendo?",
+  costo: "Los proyectos varían según alcance. Un diseño UX/UI completo parte desde $1,500 USD. Para una cotización exacta, lo mejor es una llamada de 30 min sin costo. ¿Te agendo?",
+  cuánto: "Los proyectos varían según alcance. Un diseño UX/UI completo parte desde $1,500 USD. Para una cotización exacta, lo mejor es una llamada de 30 min sin costo. ¿Te agendo?",
+  tiempo: "Depende del alcance. Un proyecto típico de UX/UI toma entre 3-6 semanas. Sprints rápidos de 2 semanas también están disponibles para MVPs.",
+  tarda: "Depende del alcance. Un proyecto típico de UX/UI toma entre 3-6 semanas. Sprints rápidos de 2 semanas también están disponibles para MVPs.",
+  servicio: "Ofrezco: Product Design UX/UI, Estrategia Digital, Design Systems y Consultoría Creativa. ¿Sobre cuál te gustaría saber más?",
+  llamada: "¡Perfecto! Puedes agendar directo por WhatsApp ahora mismo 👉 <a href='https://wa.me/525575128958' target='_blank' style='color:var(--blue)'>Agendar llamada</a>. Es gratis y sin compromiso.",
+  hola: "¡Hola! Soy el asistente de Robert. Puedo ayudarte con información sobre servicios, precios y tiempos. ¿Qué necesitas?",
+  default: "Interesante pregunta. Para darte la mejor respuesta, te recomiendo hablar directamente con Robert en una llamada rápida. <a href='https://wa.me/525575128958' target='_blank' style='color:var(--blue)'>Agendar llamada →</a>"
+};
+
+function getBotReply(msg){
+  const m = msg.toLowerCase();
+  for(const key in BOT_RESPONSES){
+    if(m.includes(key)) return BOT_RESPONSES[key];
+  }
+  return BOT_RESPONSES.default;
+}
+
+function getTime(){
+  return new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+}
+
+function addMsg(text, who){
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.innerHTML = `<div class="msg-bubble">${text}</div><span class="msg-time">${getTime()}</span>`;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function showTyping(){
+  const t = document.createElement('div');
+  t.className = 'msg bot';
+  t.id = 'typingMsg';
+  t.innerHTML = `<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  chatMessages.appendChild(t);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeTyping(){
+  const t = document.getElementById('typingMsg');
+  if(t) t.remove();
+}
+
+function sendMsg(text){
+  if(!text.trim()) return;
+  quickDiv.style.display = 'none';
+  addMsg(text, 'user');
+  chatInput.value = '';
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMsg(getBotReply(text), 'bot');
+  }, 1000 + Math.random()*600);
+}
+
+function sendQuick(text){ sendMsg(text); }
+
+chatSendBtn.addEventListener('click', () => sendMsg(chatInput.value));
+chatInput.addEventListener('keydown', e => { if(e.key === 'Enter') sendMsg(chatInput.value); });
+
+chatToggle.addEventListener('click', () => {
+  chatWindow.classList.toggle('open');
+  if(chatBadge) chatBadge.remove();
+  if(chatWindow.classList.contains('open') && chatMessages.children.length === 0){
+    setTimeout(() => addMsg("¡Hola! 👋 Soy el asistente de Robert. ¿En qué puedo ayudarte hoy?", 'bot'), 400);
+  }
+});
+chatClose.addEventListener('click', () => chatWindow.classList.remove('open'));
+</script>
+
+</body>
+</html>

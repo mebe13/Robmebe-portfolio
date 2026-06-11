@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitación POS – SINTEK</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0eb;
+    --red: #e63329;
+    --red-dark: #b82820;
+    --gold: #d4a843;
+    --gray: #1e1e1e;
+    --gray2: #2e2e2e;
+    --muted: #7a7a7a;
+    --slide-w: 100vw;
+    --slide-h: 100vh;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--white);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: default;
+  }
+
+  /* ─── SLIDER WRAPPER ─── */
+  .slider {
+    display: flex;
+    width: 500vw;
+    height: 100vh;
+    transition: transform 0.7s cubic-bezier(0.77,0,0.18,1);
+    will-change: transform;
+  }
+
+  .slide {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gray2);
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--red);
+    transition: width 0.6s ease;
+  }
+
+  /* ─── NAV DOTS ─── */
+  .dots {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+  .dot.active {
+    background: var(--red);
+    transform: scale(1.4);
+  }
+
+  /* ─── ARROWS ─── */
+  .arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(230,51,41,0.15);
+    border: 1px solid rgba(230,51,41,0.3);
+    color: var(--white);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+    backdrop-filter: blur(8px);
+  }
+  .arrow:hover { background: var(--red); border-color: var(--red); }
+  .arrow-left { left: 20px; }
+  .arrow-right { right: 20px; }
+  .arrow:disabled { opacity: 0.2; pointer-events: none; }
+
+  /* ─── SLIDE COUNTER ─── */
+  .counter {
+    position: fixed;
+    top: 18px; right: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    z-index: 100;
+    letter-spacing: 2px;
+  }
+  .counter span { color: var(--red); }
+
+  /* ─── BRAND BADGE ─── */
+  .brand {
+    position: fixed;
+    top: 14px; left: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--white);
+    z-index: 100;
+  }
+  .brand em { color: var(--red); font-style: normal; }
+
+  /* ══════════════════════════════════════
+     SLIDE 1 — PORTADA
+  ══════════════════════════════════════ */
+  .s1 {
+    background: var(--black);
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 80px 80px 100px;
+  }
+  .s1::before {
+    content: '';
+    position: absolute;
+    right: -100px; top: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(230,51,41,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .s1::after {
+    content: '';
+    position: absolute;
+    right: 0; bottom: 0;
+    width: 50%;
+    height: 100%;
+    background: 
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 18px,
+        rgba(230,51,41,0.04) 18px,
+        rgba(230,51,41,0.04) 19px
+      );
+    pointer-events: none;
+  }
+
+  .s1-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .s1-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 130px);
+    line-height: 0.92;
+    color: var(--white);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .s1-title em { color: var(--red); font-style: normal; display: block; }
+  .s1-sub {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 24px;
+    max-width: 420px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .s1-roles {
+    display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.8s forwards;
+  }
+  .role-tag {
+    background: var(--gray);
+    border: 1px solid var(--gray2);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .s1-line {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--red);
+  }
+  .s1-number {
+    position: absolute;
+    bottom: 60px; right: 80px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 2 — ACCESO AL SISTEMA
+  ══════════════════════════════════════ */
+  .s2 {
+    background: var(--gray);
+    padding: 70px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .s2::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 39px,
+      rgba(255,255,255,0.02) 39px,
+      rgba(255,255,255,0.02) 40px
+    );
+    pointer-events: none;
+  }
+
+  .slide-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .slide-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 20px;
+    color: var(--white);
+  }
+  .slide-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .steps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .step-item:hover {
+    border-color: var(--red);
+    background: rgba(230,51,41,0.06);
+    transform: translateX(4px);
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--red);
+    line-height: 1;
+    min-width: 28px;
+  }
+  .step-text { font-size: 13px; font-weight: 500; padding-top: 4px; }
+
+  /* Mock POS screen */
+  .pos-screen {
+    background: #111;
+    border-radius: 20px;
+    border: 2px solid var(--gray2);
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .pos-topbar {
+    background: var(--red);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .pos-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+  .pos-body { padding: 30px; }
+  .pos-field {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pos-field.active { border-color: var(--red); color: var(--white); }
+  .pos-icon { font-size: 16px; }
+  .pos-btn {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+  }
+  .pos-btn:hover { background: var(--red-dark); }
+
+  .warning-box {
+    background: rgba(212,168,67,0.1);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #e8c97a;
+    margin-top: 20px;
+    line-height: 1.6;
+  }
+  .warning-box strong { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ══════════════════════════════════════
+     SLIDE 3 — PROCESO DE VENTA
+  ══════════════════════════════════════ */
+  .s3 {
+    background: #0d0d0d;
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .flow-step {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    position: relative;
+    cursor: pointer;
+  }
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px; top: 38px;
+    width: 2px;
+    height: calc(100% - 10px);
+    background: rgba(255,255,255,0.08);
+  }
+  .flow-step.active-step .flow-step-left::after {
+    background: var(--red);
+  }
+  .flow-step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 40px;
+  }
+  .flow-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gray2);
+    border: 2px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.3s;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+  .flow-step:hover .flow-circle,
+  .flow-step.active-step .flow-circle {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+  .flow-content {
+    padding: 8px 0 20px;
+  }
+  .flow-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 2px;
+    transition: color 0.3s;
+  }
+  .flow-step:hover .flow-title { color: var(--red); }
+  .flow-hint { font-size: 11px; color: var(--muted); }
+
+  /* Info panel */
+  .info-panel {
+    background: var(--gray);
+    border-radius: 20px;
+    padding: 36px;
+    border: 1px solid rgba(255,255,255,0.06);
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .info-panel::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(230,51,41,0.12) 0%, transparent 70%);
+  }
+  .info-step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    position: absolute;
+    right: 24px; bottom: 16px;
+  }
+  .info-icon { font-size: 40px; margin-bottom: 16px; }
+  .info-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .info-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    flex: 1;
+  }
+  .info-tag {
+    display: inline-block;
+    background: rgba(230,51,41,0.12);
+    color: var(--red);
+    border: 1px solid rgba(230,51,41,0.25);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 4 — MÉTODOS DE PAGO
+  ══════════════════════════════════════ */
+  .s4 {
+    background: var(--black);
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .s4::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(to left, var(--red), transparent);
+  }
+
+  .pay-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .pay-card {
+    background: var(--gray);
+    border-radius: 16px;
+    padding: 22px 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pay-card:hover, .pay-card.active-pay {
+    border-color: var(--red);
+    background: rgba(230,51,41,0.08);
+    transform: translateX(6px);
+  }
+  .pay-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .pay-card:hover::before, .pay-card.active-pay::before { transform: scaleY(1); }
+  .pay-card-top {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 8px;
+  }
+  .pay-icon { font-size: 26px; }
+  .pay-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+  .pay-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  /* Detail panel */
+  .pay-detail {
+    background: var(--gray);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255,255,255,0.06);
+    min-height: 380px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .pay-detail::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 28px,
+        rgba(255,255,255,0.015) 28px,
+        rgba(255,255,255,0.015) 29px
+      );
+    pointer-events: none;
+  }
+  .pay-detail-icon { font-size: 52px; margin-bottom: 20px; }
+  .pay-detail-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    margin-bottom: 16px;
+    color: var(--white);
+  }
+  .pay-steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pay-step-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+  }
+  .pay-step-bullet {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--red);
+    margin-top: 6px; flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════════════
+     SLIDE 5 — BUENAS PRÁCTICAS + CORTE
+  ══════════════════════════════════════ */
+  .s5 {
+    background: var(--gray);
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .s5::before {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(to right, var(--red) 40%, transparent);
+  }
+
+  .practices-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .practice-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .practice-card:hover {
+    background: rgba(230,51,41,0.07);
+    border-color: var(--red);
+    transform: translateY(-3px);
+  }
+  .practice-card::after {
+    content: '✓';
+    position: absolute;
+    top: -10px; right: -10px;
+    font-size: 80px;
+    color: rgba(230,51,41,0.04);
+    font-weight: 900;
+  }
+  .p-icon { font-size: 28px; margin-bottom: 10px; }
+  .p-title { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .p-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  .corte-panel {
+    background: #111;
+    border-radius: 20px;
+    padding: 36px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .corte-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .corte-sub { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+  .corte-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .corte-step {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .corte-step:hover {
+    border-color: rgba(230,51,41,0.3);
+    background: rgba(230,51,41,0.05);
+  }
+  .corte-step-icon { font-size: 18px; }
+  .corte-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(212,168,67,0.12);
+    border: 1px solid rgba(212,168,67,0.3);
+    color: var(--gold);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* ══════════════════════════════════════
+     ANIMATIONS
+  ══════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .slide-enter .step-item,
+  .slide-enter .flow-step,
+  .slide-enter .pay-card,
+  .slide-enter .practice-card,
+  .slide-enter .corte-step {
+    opacity: 0;
+    transform: translateX(-16px);
+    animation: slideInItem 0.4s forwards;
+  }
+  .slide-enter .step-item:nth-child(1),
+  .slide-enter .flow-step:nth-child(1),
+  .slide-enter .pay-card:nth-child(1),
+  .slide-enter .practice-card:nth-child(1),
+  .slide-enter .corte-step:nth-child(1) { animation-delay: 0.1s; }
+  .slide-enter .step-item:nth-child(2),
+  .slide-enter .flow-step:nth-child(2),
+  .slide-enter .pay-card:nth-child(2),
+  .slide-enter .practice-card:nth-child(2),
+  .slide-enter .corte-step:nth-child(2) { animation-delay: 0.2s; }
+  .slide-enter .step-item:nth-child(3),
+  .slide-enter .flow-step:nth-child(3),
+  .slide-enter .pay-card:nth-child(3),
+  .slide-enter .practice-card:nth-child(3),
+  .slide-enter .corte-step:nth-child(3) { animation-delay: 0.3s; }
+  .slide-enter .step-item:nth-child(4),
+  .slide-enter .flow-step:nth-child(4),
+  .slide-enter .practice-card:nth-child(4),
+  .slide-enter .corte-step:nth-child(4) { animation-delay: 0.4s; }
+
+  @keyframes slideInItem {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ─── KEYBOARD HINT ─── */
+  .key-hint {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    z-index: 100;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .s1 { padding: 60px 32px; }
+    .s2, .s3, .s4, .s5 { grid-template-columns: 1fr; padding: 60px 32px 80px; overflow-y: auto; }
+    .pos-screen, .info-panel, .pay-detail, .corte-panel { display: none; }
+    .s1-title { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- Brand -->
+<div class="brand">SIN<em>TEK</em></div>
+
+<!-- Counter -->
+<div class="counter"><span id="curr">01</span> / 05</div>
+
+<!-- Arrows -->
+<button class="arrow arrow-left" id="prev" onclick="navigate(-1)" disabled>&#8592;</button>
+<button class="arrow arrow-right" id="next" onclick="navigate(1)">&#8594;</button>
+
+<!-- Dots -->
+<div class="dots" id="dots"></div>
+
+<!-- Keyboard hint -->
+<div class="key-hint">← → PARA NAVEGAR</div>
+
+<!-- ═══════════════════════════════════
+     SLIDER
+════════════════════════════════════ -->
+<div class="slider" id="slider">
+
+  <!-- ── SLIDE 1: PORTADA ── -->
+  <div class="slide s1">
+    <div class="s1-line"></div>
+    <div class="s1-tag">Manual de Capacitación · 2025</div>
+    <div class="s1-title">MANEJO<em>POS</em></div>
+    <p class="s1-sub">Capacitación completa en el sistema Punto de Venta para el equipo SINTEK. Procesos ágiles, precisos y sin errores.</p>
+    <div class="s1-roles">
+      <span class="role-tag">🧑‍💼 Cajeros</span>
+      <span class="role-tag">🏪 Encargados</span>
+      <span class="role-tag">📋 Supervisores</span>
+    </div>
+    <div class="s1-number">POS</div>
+  </div>
+
+  <!-- ── SLIDE 2: ACCESO ── -->
+  <div class="slide s2">
+    <div>
+      <div class="slide-label">Módulo 01</div>
+      <div class="slide-heading">ACCESO AL<br>SISTEMA</div>
+      <p class="slide-desc">Sigue estos pasos para ingresar correctamente al POS y comenzar tu turno de forma segura.</p>
+      <ul class="steps-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <span class="step-text">Ingresar usuario y contraseña asignados</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <span class="step-text">Seleccionar sucursal (si aplica)</span>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <span class="step-text">Dar clic en "Entrar" para iniciar sesión</span>
+        </li>
+      </ul>
+      <div class="warning-box">
+        <strong>⚠ Importante</strong>
+        No compartir credenciales con otros usuarios · Cerrar sesión al finalizar tu turno
+      </div>
+    </div>
+    <div>
+      <div class="pos-screen">
+        <div class="pos-topbar">
+          <div class="pos-dot"></div>
+          <div class="pos-dot"></div>
+          <div class="pos-dot"></div>
+          SINTEK POS · SISTEMA DE VENTAS
+        </div>
+        <div class="pos-body">
+          <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:20px;letter-spacing:2px;">INICIAR SESIÓN</div>
+          <div class="pos-field active">
+            <span class="pos-icon">👤</span> cajero01@sintek.com
+          </div>
+          <div class="pos-field">
+            <span class="pos-icon">🔒</span> ••••••••
+          </div>
+          <div class="pos-field">
+            <span class="pos-icon">🏪</span> Sucursal Principal
+          </div>
+          <button class="pos-btn">ENTRAR AL SISTEMA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 3: PROCESO DE VENTA ── -->
+  <div class="slide s3">
+    <div>
+      <div class="slide-label">Módulo 02</div>
+      <div class="slide-heading">PROCESO<br>DE VENTA</div>
+      <p class="slide-desc">Flujo estándar de una venta. Haz clic en cada paso para ver más detalles.</p>
+      <div class="flow-steps" id="flowSteps">
+        <div class="flow-step active-step" onclick="setStep(0)">
+          <div class="flow-step-left"><div class="flow-circle">1</div></div>
+          <div class="flow-content">
+            <div class="flow-title">Buscar producto</div>
+            <div class="flow-hint">Por código de barras o nombre</div>
+          </div>
+        </div>
+        <div class="flow-step" onclick="setStep(1)">
+          <div class="flow-step-left"><div class="flow-circle">2</div></div>
+          <div class="flow-content">
+            <div class="flow-title">Seleccionar talla / color</div>
+            <div class="flow-hint">Verificar con el cliente</div>
+          </div>
+        </div>
+        <div class="flow-step" onclick="setStep(2)">
+          <div class="flow-step-left"><div class="flow-circle">3</div></div>
+          <div class="flow-content">
+            <div class="flow-title">Agregar al carrito</div>
+            <div class="flow-hint">Validar que el producto es correcto</div>
+          </div>
+        </div>
+        <div class="flow-step" onclick="setStep(3)">
+          <div class="flow-step-left"><div class="flow-circle">4</div></div>
+          <div class="flow-content">
+            <div class="flow-title">Aplicar descuentos</div>
+            <div class="flow-hint">Solo si están autorizados</div>
+          </div>
+        </div>
+        <div class="flow-step" onclick="setStep(4)">
+          <div class="flow-step-left"><div class="flow-circle">5</div></div>
+          <div class="flow-content">
+            <div class="flow-title">Seleccionar pago y confirmar</div>
+            <div class="flow-hint">Revisar total final antes de cobrar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-panel" id="infoPanel">
+      <div class="info-icon" id="infoIcon">🔍</div>
+      <div class="info-title" id="infoTitle">BUSCAR PRODUCTO</div>
+      <div class="info-text" id="infoText">Usa el lector de código de barras o escribe el nombre o clave del producto en el buscador del POS.<br><br>Asegúrate de que el resultado sea el artículo correcto antes de continuar.</div>
+      <span class="info-tag" id="infoTag">PASO 1 DE 5</span>
+      <div class="info-step-num" id="infoStepNum">1</div>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 4: MÉTODOS DE PAGO ── -->
+  <div class="slide s4">
+    <div>
+      <div class="slide-label">Módulo 03</div>
+      <div class="slide-heading">MÉTODOS<br>DE PAGO</div>
+      <p class="slide-desc">El sistema SINTEK acepta tres formas de pago. Selecciona para ver el procedimiento.</p>
+      <div class="pay-methods">
+        <div class="pay-card active-pay" onclick="setPay(0)">
+          <div class="pay-card-top">
+            <span class="pay-icon">💵</span>
+            <span class="pay-name">EFECTIVO</span>
+          </div>
+          <div class="pay-desc">Ingresa el monto recibido y verifica el cambio automático</div>
+        </div>
+        <div class="pay-card" onclick="setPay(1)">
+          <div class="pay-card-top">
+            <span class="pay-icon">💳</span>
+            <span class="pay-name">TARJETA</span>
+          </div>
+          <div class="pay-desc">Confirma el monto antes de procesar y espera autorización</div>
+        </div>
+        <div class="pay-card" onclick="setPay(2)">
+          <div class="pay-card-top">
+            <span class="pay-icon">🔄</span>
+            <span class="pay-name">PAGO MIXTO</span>
+          </div>
+          <div class="pay-desc">Combina efectivo y tarjeta para completar el monto total</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pay-detail" id="payDetail">
+      <div class="pay-detail-icon" id="payIcon">💵</div>
+      <div class="pay-detail-title" id="payTitle">PAGO EN EFECTIVO</div>
+      <ul class="pay-steps" id="paySteps">
+        <li class="pay-step-item"><div class="pay-step-bullet"></div>Ingresar el monto recibido en el campo correspondiente</li>
+        <li class="pay-step-item"><div class="pay-step-bullet"></div>El sistema calcula el cambio automáticamente</li>
+        <li class="pay-step-item"><div class="pay-step-bullet"></div>Verificar el cambio antes de entregarlo al cliente</li>
+        <li class="pay-step-item"><div class="pay-step-bullet"></div>Confirmar la venta para generar el ticket</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── SLIDE 5: BUENAS PRÁCTICAS ── -->
+  <div class="slide s5">
+    <div>
+      <div class="slide-label">Módulo 04</div>
+      <div class="slide-heading">BUENAS<br>PRÁCTICAS</div>
+      <p class="slide-desc">El estándar SINTEK para una operación impecable en cada turno.</p>
+      <div class="practices-grid">
+        <div class="practice-card">
+          <div class="p-icon">🔍</div>
+          <div class="p-title">Valida antes de cobrar</div>
+          <div class="p-desc">Confirma talla, color y precio con el cliente</div>
+        </div>
+        <div class="practice-card">
+          <div class="p-icon">💳</div>
+          <div class="p-title">Confirma el método</div>
+          <div class="p-desc">Pregunta siempre cómo pagará el cliente</div>
+        </div>
+        <div class="practice-card">
+          <div class="p-icon">🗂️</div>
+          <div class="p-title">Orden en caja</div>
+          <div class="p-desc">Mantén tu área limpia y organizada</div>
+        </div>
+        <div class="practice-card">
+          <div class="p-icon">⚡</div>
+          <div class="p-title">Atención rápida</div>
+          <div class="p-desc">Brinda servicio ágil y claro a cada cliente</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="corte-panel">
+      <div class="corte-title">CORTE DE CAJA</div>
+      <div class="corte-sub">Proceso al finalizar cada turno</div>
+      <div class="corte-steps">
+        <div class="corte-step">
+          <span class="corte-step-icon">💰</span>
+          <span>Contar efectivo físico en caja</span>
+        </div>
+        <div class="corte-step">
+          <span class="corte-step-icon">📊</span>
+          <span>Comparar con el total del sistema</span>
+        </div>
+        <div class="corte-step">
+          <span class="corte-step-icon">📝</span>
+          <span>Registrar el corte en el POS</span>
+        </div>
+        <div class="corte-step">
+          <span class="corte-step-icon">📢</span>
+          <span>Reportar cualquier diferencia</span>
+        </div>
+      </div>
+      <div class="corte-badge">
+        🏆 ¡CAPACITACIÓN COMPLETADA!
+      </div>
+    </div>
+  </div>
+
+</div><!-- /slider -->
+
+<script>
+  const TOTAL = 5;
+  let current = 0;
+
+  // ── Step data for slide 3 ──
+  const stepData = [
+    { icon: '🔍', title: 'BUSCAR PRODUCTO', text: 'Usa el lector de código de barras o escribe el nombre del artículo en el buscador del POS.\n\nVerifica que el resultado coincida exactamente con el producto solicitado.', tag: 'PASO 1 DE 5' },
+    { icon: '👕', title: 'SELECCIONAR TALLA/COLOR', text: 'Elige la talla y color correcto según lo que el cliente eligió.\n\nError común: cobrar una variante incorrecta que genere devolución después.', tag: 'PASO 2 DE 5' },
+    { icon: '🛒', title: 'AGREGAR AL CARRITO', text: 'Agrega el artículo al carrito y valida visualmente el nombre, precio y cantidad con el cliente antes de continuar.', tag: 'PASO 3 DE 5' },
+    { icon: '🏷️', title: 'APLICAR DESCUENTOS', text: 'Solo aplica descuentos que tengas autorizados por el supervisor.\n\nNunca apliques descuentos sin respaldo — se registra en el sistema.', tag: 'PASO 4 DE 5' },
+    { icon: '✅', title: 'PAGO Y CONFIRMACIÓN', text: 'Revisa el total final con el cliente, selecciona el método de pago y confirma la venta.\n\nSiempre entrega el ticket al cliente.', tag: 'PASO 5 DE 5' },
+  ];
+
+  // ── Pay data for slide 4 ──
+  const payData = [
+    {
+      icon: '💵', title: 'PAGO EN EFECTIVO',
+      steps: [
+        'Ingresar el monto recibido en el campo del sistema',
+        'El sistema calcula el cambio automáticamente',
+        'Verificar el cambio antes de entregarlo',
+        'Confirmar la venta para generar el ticket'
+      ]
+    },
+    {
+      icon: '💳', title: 'PAGO CON TARJETA',
+      steps: [
+        'Confirmar el monto total con el cliente antes de procesar',
+        'Pasar o ingresar la tarjeta en la terminal',
+        'Esperar la autorización del banco',
+        'Confirmar en POS y entregar ticket al cliente'
+      ]
+    },
+    {
+      icon: '🔄', title: 'PAGO MIXTO',
+      steps: [
+        'Ingresar el monto en efectivo que entrega el cliente',
+        'El sistema calcula el saldo pendiente automáticamente',
+        'Procesar la parte restante con tarjeta',
+        'Confirmar ambos pagos y generar ticket único'
+      ]
+    }
+  ];
+
+  // ── Dot setup ──
+  const dotsEl = document.getElementById('dots');
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('button');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function updateUI() {
+    const pct = ((current + 1) / TOTAL) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+    document.getElementById('curr').textContent = String(current + 1).padStart(2, '0');
+    document.getElementById('prev').disabled = current === 0;
+    document.getElementById('next').disabled = current === TOTAL - 1;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    document.getElementById('slider').style.transform = `translateX(-${current * 100}vw)`;
+    // Trigger enter animation on visible slide
+    document.querySelectorAll('.slide').forEach((s, i) => {
+      s.classList.toggle('slide-enter', i === current);
+    });
+  }
+
+  function navigate(dir) { goTo(current + dir); }
+
+  function goTo(i) {
+    if (i < 0 || i >= TOTAL) return;
+    current = i;
+    updateUI();
+  }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   navigate(-1);
+  });
+
+  // Touch/swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = touchX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+  });
+
+  // ── Slide 3: step interactions ──
+  function setStep(idx) {
+    document.querySelectorAll('.flow-step').forEach((s, i) => s.classList.toggle('active-step', i === idx));
+    const d = stepData[idx];
+    document.getElementById('infoIcon').textContent = d.icon;
+    document.getElementById('infoTitle').textContent = d.title;
+    document.getElementById('infoText').innerHTML = d.text.replace(/\n/g, '<br>');
+    document.getElementById('infoTag').textContent = d.tag;
+    document.getElementById('infoStepNum').textContent = idx + 1;
+  }
+
+  // ── Slide 4: pay interactions ──
+  function setPay(idx) {
+    document.querySelectorAll('.pay-card').forEach((c, i) => c.classList.toggle('active-pay', i === idx));
+    const d = payData[idx];
+    document.getElementById('payIcon').textContent = d.icon;
+    document.getElementById('payTitle').textContent = d.title;
+    const list = document.getElementById('paySteps');
+    list.innerHTML = d.steps.map(s =>
+      `<li class="pay-step-item"><div class="pay-step-bullet"></div>${s}</li>`
+    ).join('');
+  }
+
+  // Init
+  updateUI();
+</script>
+</body>
+</html>

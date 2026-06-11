@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SleepTech® Colchones</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+
+<style>
+:root{
+  --bg:#070b1a;
+  --bg-soft:#0b1430;
+  --white:#ffffff;
+  --border:rgba(255,255,255,.08);
+  --blue:#1e5bff;
+  --neon:#3fdcff;
+}
+
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+
+body{
+  background:radial-gradient(1200px 600px at top, #0d1b3f, var(--bg));
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+/* PLEXUS */
+#plexus{position:fixed;inset:0;z-index:-1;}
+
+/* GLOBAL */
+section{padding:90px 8%;}
+p{color:rgba(255,255,255,.78);line-height:1.6;}
+h1,h2,h3{letter-spacing:-0.5px;}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:14px 30px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--neon));
+  color:#fff;
+  font-weight:600;
+  text-decoration:none;
+  box-shadow:0 12px 35px rgba(63,220,255,.35);
+  transition:.35s;
+}
+.btn:hover{
+  box-shadow:0 0 25px rgba(63,220,255,.55),0 20px 60px rgba(63,220,255,.45);
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(10,15,40,.65);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-wrap{
+  max-width:1200px;
+  margin:auto;
+  padding:18px 8%;
+  display:flex;
+  justify-content:space-between;
+}
+.nav-wrap strong{color:var(--neon);}
+
+/* TEXT CAROUSEL */
+.text-carousel{
+  min-height:60vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.text-slide{display:none;}
+.text-slide.active{display:block;animation:fadeGlow 1.5s ease;}
+.text-slide h1{
+  font-size:4rem;
+  color:var(--neon);
+  text-shadow:0 0 15px rgba(63,220,255,.5),0 0 40px rgba(63,220,255,.4);
+}
+@keyframes fadeGlow{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* HERO */
+.hero{max-width:1200px;margin:auto;}
+.carousel{
+  border-radius:32px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#0c1636,#0a1028);
+  border:1px solid var(--border);
+  box-shadow:0 40px 120px rgba(30,91,255,.25);
+}
+.slide{
+  display:none;
+  padding:80px;
+  gap:60px;
+  align-items:center;
+}
+.slide.active{display:flex;}
+.slide-text h1{font-size:3rem;}
+.slide-img img{width:100%;border-radius:26px;}
+
+/* FEATURES CAPSULAS */
+.features{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+}
+.feature{
+  background:linear-gradient(180deg,#0c1636,#0a1028);
+  padding:42px;
+  border-radius:30px;
+  border:1px solid var(--border);
+  text-align:center;
+  font-weight:600;
+  transition:box-shadow .4s ease,border .4s ease;
+}
+.feature:hover{
+  border:1px solid rgba(63,220,255,.45);
+  box-shadow:inset 0 0 25px rgba(63,220,255,.12),0 0 35px rgba(63,220,255,.25);
+}
+
+/* PRODUCT 3D */
+.product{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.model{
+  background:linear-gradient(180deg,#0c1636,#0a1028);
+  padding:30px;
+  border-radius:30px;
+}
+
+/* SHOP */
+.shop{
+  max-width:1200px;
+  margin:auto;
+}
+.shop h2{
+  font-size:2.4rem;
+  text-align:center;
+  margin-bottom:40px;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+}
+.product-card{
+  background:linear-gradient(180deg,#0c1636,#0a1028);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:26px;
+  text-align:center;
+  transition:.35s;
+}
+.product-card:hover{
+  box-shadow:0 25px 60px rgba(63,220,255,.28);
+}
+.product-card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:18px;
+  margin-bottom:18px;
+}
+.price{
+  font-size:1.4rem;
+  font-weight:700;
+  color:var(--neon);
+  margin-bottom:18px;
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+  background:linear-gradient(180deg,#0a1028,#070b1a);
+  border-top:1px solid var(--border);
+}
+footer{
+  text-align:center;
+  padding:40px;
+  font-size:.85rem;
+  color:rgba(255,255,255,.5);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .slide{flex-direction:column;padding:50px 30px;}
+  .slide-text h1{font-size:2.2rem;}
+  .product{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="plexus"></canvas>
+
+<nav>
+  <div class="nav-wrap">
+    <strong>SleepTech®</strong>
+    <span>Comprar</span>
+  </div>
+</nav>
+
+<section class="text-carousel">
+  <div class="text-slide active"><h1>SleepTech®</h1></div>
+  <div class="text-slide"><h1>Tecnología para dormir mejor</h1></div>
+  <div class="text-slide"><h1>Descanso nivel premium</h1></div>
+</section>
+
+<section class="hero">
+  <div class="carousel">
+    <div class="slide active">
+      <div class="slide-text">
+        <h1>30% OFF<br>SleepTech</h1>
+        <p>Ingeniería avanzada para tu descanso.</p>
+        <a class="btn">Ver promociones</a>
+      </div>
+      <div class="slide-img">
+        <img src="https://images.unsplash.com/photo-1582582621959-48d27397dc69?q=80&w=1200">
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-text">
+        <h1>Descanso Premium</h1>
+        <p>Confort inteligente.</p>
+        <a class="btn">Conocer más</a>
+      </div>
+      <div class="slide-img">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=1200">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="features">
+    <div class="feature">Soporte Adaptativo</div>
+    <div class="feature">Control Térmico</div>
+    <div class="feature">Material Premium</div>
+    <div class="feature">Garantía 10 años</div>
+  </div>
+</section>
+
+<section>
+  <div class="product">
+    <div>
+      <h2>SleepTech One</h2>
+      <p>Equilibrio perfecto entre tecnología y confort.</p>
+      <a class="btn">Comprar ahora</a>
+    </div>
+    <div class="model">
+      <model-viewer src="https://cdn.tinyglb.com/models/c5f77417b0e246f0bc6b6d8d00802e36.glb"
+        auto-rotate camera-controls style="width:100%;height:420px">
+      </model-viewer>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section>
+  <div class="shop">
+    <h2>Compra tu SleepTech</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?q=80&w=800">
+        <h3>SleepTech One</h3>
+        <div class="price">$1,500.00</div>
+        <a class="btn">Comprar</a>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1582582621959-48d27397dc69?q=80&w=800">
+        <h3>SleepTech Cool</h3>
+        <div class="price">$3,500.00</div>
+        <a class="btn">Comprar</a>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800">
+        <h3>SleepTech Firm</h3>
+        <div class="price">$5,500.00</div>
+        <a class="btn">Comprar</a>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=800">
+        <h3>SleepTech Hybrid</h3>
+        <div class="price">$2,500.00</div>
+        <a class="btn">Comprar</a>
+      </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Duerme mejor desde hoy</h2>
+  <p>Envíos a todo México · Compra segura</p>
+  <a class="btn">Comprar colchón</a>
+</section>
+
+<footer>© 2026 SleepTech</footer>
+
+<script>
+/* TEXT CAROUSEL */
+const textSlides=document.querySelectorAll('.text-slide');
+let t=0;
+setInterval(()=>{
+  textSlides[t].classList.remove('active');
+  t=(t+1)%textSlides.length;
+  textSlides[t].classList.add('active');
+},3000);
+
+/* IMAGE CAROUSEL */
+const slides=document.querySelectorAll('.slide');
+let i=0;
+setInterval(()=>{
+  slides[i].classList.remove('active');
+  i=(i+1)%slides.length;
+  slides[i].classList.add('active');
+},5000);
+
+/* PLEXUS */
+const canvas=document.getElementById('plexus');
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+addEventListener('resize',resize);resize();
+const points=[...Array(78)].map(()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  vx:(Math.random()-.5)*.24,
+  vy:(Math.random()-.5)*.24
+}));
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<points.length;i++){
+    let p=points[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+    for(let j=i+1;j<points.length;j++){
+      let q=points[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<180){
+        ctx.strokeStyle=`rgba(63,220,255,${0.3*(1-d/180)})`;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C8A84B;--gold2:#e8c96b;--cream:#F5ECD7;
+  --bg:#0C0C0C;--bg2:#141414;--bg3:#1c1a17;
+  --text:#F0E8D8;--muted:#7a6a50;--border:#2a2420;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Georgia',serif;height:100%;overflow-x:hidden}
+
+.page{min-height:100vh;display:flex;flex-direction:column}
+
+/* — HERO — */
+.hero{
+  position:relative;overflow:hidden;
+  padding:3rem 2rem 0;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;opacity:.5;
+}
+.logo-line{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin-bottom:.5rem;
+}
+.logo-mark{width:28px;height:1px;background:var(--gold);display:block}
+.logo-text{font-size:11px;letter-spacing:8px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:400;line-height:1.05;color:var(--cream);margin-bottom:.5rem;letter-spacing:-1px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:13px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:2.5rem}
+.year-badge{
+  display:inline-block;border:1px solid var(--border);
+  font-size:11px;letter-spacing:3px;color:var(--muted);
+  padding:5px 18px;border-radius:100px;margin-bottom:2rem;
+}
+
+/* — TURNTABLE AREA — */
+.tt-section{
+  display:flex;flex-wrap:wrap;gap:0;
+  flex:1;
+}
+.tt-left{
+  flex:1;min-width:300px;
+  display:flex;align-items:center;justify-content:center;
+  padding:3rem 2rem;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.tt-right{
+  width:280px;min-width:260px;
+  display:flex;flex-direction:column;
+  border-right:1px solid var(--border);
+}
+
+/* platter */
+.platter-outer{
+  width:280px;height:280px;border-radius:50%;
+  background:#0a0a0a;
+  border:8px solid #1a1714;
+  position:relative;cursor:pointer;
+  transition:transform .1s;
+}
+.platter-outer:active{transform:scale(.98)}
+.platter-mat{
+  width:100%;height:100%;border-radius:50%;
+  background:#111;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.groove{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.025);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.vinyl-label{
+  width:90px;height:90px;border-radius:50%;
+  background:#1a1208;
+  border:1px solid #2a2010;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;z-index:2;
+  gap:3px;
+}
+.vl-brand{font-size:8px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.vl-title{font-size:9px;color:var(--cream);text-align:center;padding:0 6px;line-height:1.3}
+.vl-hole{width:7px;height:7px;border-radius:50%;background:#0a0a0a;border:1px solid #333;margin-top:2px}
+.spin{animation:spin var(--rpm,1.8s) linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* tonearm */
+.tt-arm-wrap{
+  position:absolute;
+  right:calc(50% - 220px);top:calc(50% - 220px);
+  width:160px;height:280px;
+  pointer-events:none;
+}
+.arm-svg{width:100%;height:100%}
+
+/* VU canvas */
+.vu-canvas-wrap{
+  height:60px;
+  border-bottom:1px solid var(--border);
+  padding:8px 16px;
+  display:flex;align-items:flex-end;gap:3px;
+  cursor:pointer;
+}
+.vu-b{
+  flex:1;border-radius:2px 2px 0 0;
+  background:#1a1a1a;
+  position:relative;overflow:hidden;transition:height .06s;
+}
+.vu-fill{
+  position:absolute;bottom:0;left:0;right:0;
+  border-radius:2px 2px 0 0;
+  background:var(--gold);
+  transition:height .06s;
+}
+.vu-peak{
+  position:absolute;left:0;right:0;height:2px;
+  background:var(--gold2);transition:top .3s;
+}
+
+/* right panel sections */
+.panel-sec{
+  padding:1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.sec-label{
+  font-size:9px;letter-spacing:3px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:1rem;
+  font-family:sans-serif;
+}
+/* track info */
+.track-name{font-size:18px;color:var(--cream);line-height:1.2;margin-bottom:4px}
+.track-artist{font-size:12px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-family:sans-serif}
+/* progress */
+.prog-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);font-family:sans-serif;margin-top:10px}
+.prog-track{flex:1;height:2px;background:#222;border-radius:1px;cursor:pointer;position:relative}
+.prog-fill{height:100%;background:var(--gold);border-radius:1px;width:0%;transition:width .4s linear}
+.prog-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--gold);
+  position:absolute;right:-5px;top:-4px;
+  opacity:0;transition:opacity .2s;
+}
+.prog-track:hover .prog-dot{opacity:1}
+
+/* controls */
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.c-btn{
+  background:none;border:none;color:var(--muted);
+  cursor:pointer;font-size:18px;padding:6px;
+  display:flex;align-items:center;transition:color .15s;
+}
+.c-btn:hover{color:var(--cream)}
+.c-btn.act{color:var(--gold)}
+.play-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--gold);border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:20px;color:#0C0C0C;
+  transition:background .15s,transform .1s;
+  flex-shrink:0;
+}
+.play-btn:hover{background:var(--gold2);transform:scale(1.05)}
+.play-btn:active{transform:scale(.95)}
+
+/* knobs row */
+.knobs-row{display:flex;gap:16px;align-items:center;justify-content:center}
+.knob-unit{display:flex;flex-direction:column;align-items:center;gap:5px}
+.knob{
+  width:38px;height:38px;border-radius:50%;
+  background:#1a1714;border:1px solid #2a2420;
+  cursor:pointer;position:relative;
+  transition:border-color .2s;
+  user-select:none;
+}
+.knob:hover{border-color:var(--gold)}
+.knob-tick{
+  width:2px;height:11px;background:var(--gold);
+  border-radius:1px;
+  position:absolute;top:5px;left:50%;margin-left:-1px;
+  transform-origin:center 14px;
+}
+.knob-lbl{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;font-family:sans-serif}
+
+/* vol slider */
+.vol-row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+input.vol{
+  flex:1;-webkit-appearance:none;height:2px;
+  background:#222;border-radius:1px;outline:none;cursor:pointer;
+}
+input.vol::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;
+  border-radius:50%;background:var(--gold);cursor:pointer;
+}
+
+/* queue */
+.queue-wrap{flex:1;overflow:hidden}
+.q-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 1.5rem;border-bottom:1px solid var(--border);
+  cursor:pointer;transition:background .12s;
+}
+.q-item:hover{background:rgba(200,168,75,.04)}
+.q-item.act{background:rgba(200,168,75,.07)}
+.q-num{width:16px;font-size:11px;color:var(--muted);font-family:sans-serif;text-align:center;flex-shrink:0}
+.q-item.act .q-num{color:var(--gold)}
+.q-dot{width:32px;height:32px;border-radius:6px;flex-shrink:0}
+.q-info{flex:1;min-width:0}
+.q-name{font-size:13px;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-item.act .q-name{color:var(--gold)}
+.q-by{font-size:11px;color:var(--muted);font-family:sans-serif}
+
+/* bottom bar */
+.bottom-bar{
+  border-top:1px solid var(--border);
+  padding:1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;color:var(--muted);font-family:sans-serif;
+  letter-spacing:2px;text-transform:uppercase;
+  flex-wrap:wrap;gap:8px;
+}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;margin-right:6px}
+.status-dot.off{background:#333}
+.like-btn{
+  background:none;border:1px solid var(--border);
+  color:var(--muted);font-size:13px;padding:6px 16px;
+  border-radius:100px;cursor:pointer;font-family:sans-serif;
+  letter-spacing:1px;transition:all .2s;
+  display:flex;align-items:center;gap:6px;
+}
+.like-btn:hover{border-color:var(--gold);color:var(--gold)}
+.like-btn.liked{border-color:#c0392b;color:#c0392b}
+
+/* particles canvas */
+#particles{position:absolute;inset:0;pointer-events:none;opacity:.4}
+</style>
+</head>
+<body>
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Reproductor de jazz moderno con tornamesa interactiva</h2>
+
+<div class="page">
+
+  <div class="hero">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="year-badge">Est. 1954 · Hi-Fi Series</div>
+    <div class="logo-line">
+      <span class="logo-mark"></span>
+      <span class="logo-text">Velvetone Records</span>
+      <span class="logo-mark"></span>
+    </div>
+    <h1>Late Night<br><em>Jazz</em></h1>
+    <p class="hero-sub">COMPAGNIABARTOLOMEOCOLOMBO</p>
+  </div>
+
+  <div class="tt-section">
+
+    <div class="tt-left">
+      <div class="platter-outer" id="platter" onclick="togglePlay()" title="Clic para reproducir">
+        <div class="platter-mat" id="vinylMat">
+          <div class="groove" style="width:264px;height:264px"></div>
+          <div class="groove" style="width:248px;height:248px"></div>
+          <div class="groove" style="width:232px;height:232px"></div>
+          <div class="groove" style="width:216px;height:216px"></div>
+          <div class="groove" style="width:198px;height:198px"></div>
+          <div class="groove" style="width:180px;height:180px"></div>
+          <div class="groove" style="width:164px;height:164px"></div>
+          <div class="groove" style="width:148px;height:148px"></div>
+          <div class="groove" style="width:132px;height:132px"></div>
+          <div class="groove" style="width:116px;height:116px"></div>
+          <div class="groove" style="width:100px;height:100px"></div>
+          <div class="vinyl-label">
+            <div class="vl-brand">Velvetone</div>
+            <div class="vl-title" id="vlTitle">Old Jazz</div>
+            <div class="vl-hole"></div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="arm-svg" id="armSvg" style="position:absolute;right:calc(50% - 235px);top:calc(50% - 230px);width:170px;height:290px;pointer-events:none" viewBox="0 0 170 290">
+        <circle cx="148" cy="18" r="10" fill="#1a1714" stroke="#2a2420" stroke-width="1.5"/>
+        <circle cx="148" cy="18" r="4" fill="#C8A84B"/>
+        <line id="arm1" x1="148" y1="18" x2="60" y2="190" stroke="#8a7a60" stroke-width="3.5" stroke-linecap="round"/>
+        <line id="arm2" x1="60" y1="190" x2="44" y2="218" stroke="#8a7a60" stroke-width="3" stroke-linecap="round"/>
+        <rect x="36" y="215" width="16" height="10" rx="2" fill="#2a2010" stroke="#3a3020" stroke-width="1"/>
+        <line id="needle" x1="44" y1="225" x2="44" y2="242" stroke="#C8A84B" stroke-width="1.2" stroke-linecap="round"/>
+        <circle id="stylus" cx="44" cy="243" r="2.5" fill="#ddd"/>
+      </svg>
+    </div>
+
+    <div class="tt-right">
+
+      <div class="vu-canvas-wrap" id="vuWrap" onclick="togglePlay()">
+        <div class="sec-label" style="position:absolute;top:8px;left:16px;margin:0">Level</div>
+        <div class="vu-b" style="height:44px" id="vu0"><div class="vu-fill" id="vuf0" style="height:0%"></div><div class="vu-peak" id="vup0" style="top:100%"></div></div>
+        <div class="vu-b" style="height:52px" id="vu1"><div class="vu-fill" id="vuf1" style="height:0%"></div><div class="vu-peak" id="vup1" style="top:100%"></div></div>
+        <div class="vu-b" style="height:40px" id="vu2"><div class="vu-fill" id="vuf2" style="height:0%"></div><div class="vu-peak" id="vup2" style="top:100%"></div></div>
+        <div class="vu-b" style="height:56px" id="vu3"><div class="vu-fill" id="vuf3" style="height:0%"></div><div class="vu-peak" id="vup3" style="top:100%"></div></div>
+        <div class="vu-b" style="height:44px" id="vu4"><div class="vu-fill" id="vuf4" style="height:0%"></div><div class="vu-peak" id="vup4" style="top:100%"></div></div>
+        <div class="vu-b" style="height:36px" id="vu5"><div class="vu-fill" id="vuf5" style="height:0%"></div><div class="vu-peak" id="vup5" style="top:100%"></div></div>
+        <div class="vu-b" style="height:48px" id="vu6"><div class="vu-fill" id="vuf6" style="height:0%"></div><div class="vu-peak" id="vup6" style="top:100%"></div></div>
+        <div class="vu-b" style="height:40px" id="vu7"><div class="vu-fill" id="vuf7" style="height:0%"></div><div class="vu-peak" id="vup7" style="top:100%"></div></div>
+        <div style="position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--border)"></div>
+      </div>
+
+      <div class="panel-sec">
+        <div class="sec-label">Now playing</div>
+        <div class="track-name" id="tName">Old Jazz</div>
+        <div class="track-artist" id="tArtist">Bensound</div>
+        <div class="prog-row">
+          <span id="curT">0:00</span>
+          <div class="prog-track" id="progTrack" onclick="seekTo(event)">
+            <div class="prog-fill" id="progFill"></div>
+            <div class="prog-dot"></div>
+          </div>
+          <span id="totT">0:00</span>
+        </div>
+      </div>
+
+      <div class="panel-sec">
+        <div class="ctrl-row">
+          <button class="c-btn" id="shufBtn" onclick="toggleShuffle()" aria-label="Aleatorio"><i class="ti ti-arrows-shuffle"></i></button>
+          <button class="c-btn" onclick="prevTrack()" aria-label="Anterior"><i class="ti ti-player-skip-back"></i></button>
+          <button class="play-btn" id="playBtn" onclick="togglePlay()" aria-label="Play/Pause">
+            <i class="ti ti-player-play" id="playIco"></i>
+          </button>
+          <button class="c-btn" onclick="nextTrack()" aria-label="Siguiente"><i class="ti ti-player-skip-forward"></i></button>
+          <button class="c-btn" id="repBtn" onclick="toggleRepeat()" aria-label="Repetir"><i class="ti ti-repeat"></i></button>
+        </div>
+      </div>
+
+      <div class="panel-sec">
+        <div class="sec-label">Volume</div>
+        <div class="vol-row">
+          <i class="ti ti-volume" aria-hidden="true"></i>
+          <input type="range" class="vol" min="0" max="100" value="80" step="1" id="volSlider" oninput="setVol(this.value)" aria-label="Volumen">
+          <i class="ti ti-volume-2" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <div class="panel-sec">
+        <div class="sec-label">Tone</div>
+        <div class="knobs-row">
+          <div class="knob-unit">
+            <div class="knob" id="kBass" data-angle="-30"><div class="knob-tick" style="transform:rotate(-30deg) translateX(-50%)"></div></div>
+            <span class="knob-lbl">Bass</span>
+          </div>
+          <div class="knob-unit">
+            <div class="knob" id="kMid" data-angle="10"><div class="knob-tick" style="transform:rotate(10deg) translateX(-50%)"></div></div>
+            <span class="knob-lbl">Mid</span>
+          </div>
+          <div class="knob-unit">
+            <div class="knob" id="kTreb" data-angle="-10"><div class="knob-tick" style="transform:rotate(-10deg) translateX(-50%)"></div></div>
+            <span class="knob-lbl">Treble</span>
+          </div>
+          <div class="knob-unit">
+            <div class="knob" id="kWarm" data-angle="20"><div class="knob-tick" style="transform:rotate(20deg) translateX(-50%)"></div></div>
+            <span class="knob-lbl">Warm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="queue-wrap">
+        <div class="panel-sec" style="border-bottom:1px solid var(--border);padding-bottom:.75rem">
+          <div class="sec-label" style="margin-bottom:0">Queue</div>
+        </div>
+        <div id="qList"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <span><span class="status-dot off" id="sDot"></span><span id="sTxt">Haz clic para reproducir</span></span>
+    <button class="like-btn" id="likeBtn" onclick="toggleLike()">
+      <i class="ti ti-heart"></i> <span id="likeTxt">Favorito</span>
+    </button>
+    <span>HiFi · 320 kbps</span>
+  </div>
+
+</div>
+
+<script>
+const TRACKS=[
+  {title:"Old Jazz",artist:"Bensound",color:"#1a1208",url:"music/oldjazz.mp3"},
+
+];
+
+let cur=0,
+    playing=false,
+    liked=false,
+    shuffle=false,
+    repeat=false;
+
+let spinAngle=0,
+    spinRaf=null,
+    lastTs=null;
+
+let vuTid=null,
+    peaks=[0,0,0,0,0,0,0,0];
+
+const audio=new Audio();
+
+audio.volume=0.8;
+audio.muted=false;
+audio.loop=true;
+
+function fmt(s){
+  s=Math.floor(s||0);
+  return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+
+/* — particles hero — */
+(function(){
+  const c=document.getElementById('particles');
+  const ctx=c.getContext('2d');
+
+  let pts=[];
+
+  function resize(){
+    c.width=c.offsetWidth;
+    c.height=c.offsetHeight;
+
+    pts=Array.from({length:40},()=>({
+      x:Math.random()*c.width,
+      y:Math.random()*c.height,
+      r:Math.random()*1.5+.5,
+      vx:(Math.random()-.5)*.2,
+      vy:(Math.random()-.5)*.2,
+      o:Math.random()*.4+.1
+    }));
+  }
+
+  resize();
+
+  window.addEventListener('resize',resize);
+
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+
+    pts.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,168,75,${p.o})`;
+      ctx.fill();
+
+      p.x+=p.vx;
+      p.y+=p.vy;
+
+      if(p.x<0||p.x>c.width)p.vx*=-1;
+      if(p.y<0||p.y>c.height)p.vy*=-1;
+    });
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+})();
+
+/* — vinyl spin — */
+function spinLoop(ts){
+  if(lastTs && playing){
+    spinAngle+=(ts-lastTs)*0.033;
+  }
+
+  lastTs=ts;
+
+  document.getElementById('vinylMat').style.transform=
+    `rotate(${spinAngle}deg)`;
+
+  spinRaf=requestAnimationFrame(spinLoop);
+}
+
+requestAnimationFrame(spinLoop);
+
+/* — VU meters — */
+function vuFrame(){
+
+  if(!playing){
+
+    peaks=peaks.map(p=>Math.max(0,p-3));
+
+    for(let i=0;i<8;i++){
+      document.getElementById('vuf'+i).style.height='0%';
+      document.getElementById('vup'+i).style.top='100%';
+    }
+
+    return;
+  }
+
+  for(let i=0;i<8;i++){
+
+    const h=Math.random()*55+25;
+
+    peaks[i]=Math.max(peaks[i]-1,h);
+
+    document.getElementById('vuf'+i).style.height=h+'%';
+    document.getElementById('vup'+i).style.top=(100-peaks[i])+'%';
+  }
+
+  vuTid=setTimeout(vuFrame,70);
+}
+
+/* — needle wobble — */
+function setNeedle(on){
+
+  const n=document.getElementById('needle');
+  const s=document.getElementById('stylus');
+
+  if(on){
+    n.style.animation='nWobble 2s ease-in-out infinite';
+    s.style.animation='nWobble 2s ease-in-out infinite';
+  }else{
+    n.style.animation='';
+    s.style.animation='';
+  }
+}
+
+const styleEl=document.createElement('style');
+
+styleEl.textContent=`
+@keyframes nWobble{
+  0%,100%{transform:translateX(0)}
+  50%{transform:translateX(1.5px)}
+}
+`;
+
+document.head.appendChild(styleEl);
+
+/* — status — */
+function setStatus(txt,on){
+
+  document.getElementById('sTxt').textContent=txt;
+
+  document.getElementById('sDot').className=
+    'status-dot'+(on?'':' off');
+}
+
+/* — load track — */
+function loadTrack(idx,autoplay=false){
+
+  cur=idx;
+
+  const t=TRACKS[idx];
+
+  document.getElementById('tName').textContent=t.title;
+  document.getElementById('tArtist').textContent=t.artist;
+  document.getElementById('vlTitle').textContent=t.title;
+
+  audio.src=t.url;
+
+  audio.load();
+
+  renderQueue();
+
+  if(autoplay){
+
+    audio.play()
+      .then(()=>{
+        setPlaying(true);
+      })
+      .catch(err=>{
+        console.log(err);
+      });
+  }
+}
+
+/* — set playing state — */
+function setPlaying(val){
+
+  playing=val;
+
+  document.getElementById('playIco').className=
+    val
+      ? 'ti ti-player-pause'
+      : 'ti ti-player-play';
+
+  clearTimeout(vuTid);
+
+  vuFrame();
+
+  setNeedle(val);
+
+  if(val){
+    setStatus('Reproduciendo — '+TRACKS[cur].title,true);
+  }else{
+    setStatus('Pausado',false);
+  }
+}
+
+/* — PLAY / PAUSE — */
+async function togglePlay(){
+
+  try{
+
+    if(playing){
+
+      audio.pause();
+
+      setPlaying(false);
+
+    }else{
+
+      await audio.play();
+
+      setPlaying(true);
+    }
+
+  }catch(err){
+
+    console.log(err);
+
+    setStatus('El navegador bloqueó el audio',false);
+  }
+}
+
+/* — controls — */
+function toggleShuffle(){
+
+  shuffle=!shuffle;
+
+  document.getElementById('shufBtn')
+    .classList.toggle('act',shuffle);
+}
+
+function toggleRepeat(){
+
+  repeat=!repeat;
+
+  audio.loop=repeat;
+
+  document.getElementById('repBtn')
+    .classList.toggle('act',repeat);
+}
+
+function prevTrack(){
+
+  loadTrack(
+    (cur-1+TRACKS.length)%TRACKS.length,
+    playing
+  );
+}
+
+function nextTrack(){
+
+  loadTrack(
+    (cur+1)%TRACKS.length,
+    playing
+  );
+}
+
+function setVol(v){
+
+  audio.volume=v/100;
+}
+
+function seekTo(e){
+
+  const r=document
+    .getElementById('progTrack')
+    .getBoundingClientRect();
+
+  const p=(e.clientX-r.left)/r.width;
+
+  if(audio.duration){
+    audio.currentTime=p*audio.duration;
+  }
+}
+
+function toggleLike(){
+
+  liked=!liked;
+
+  const b=document.getElementById('likeBtn');
+
+  b.classList.toggle('liked',liked);
+
+  document.getElementById('likeTxt').textContent=
+    liked
+      ? 'Me gusta'
+      : 'Favorito';
+}
+
+/* — progress — */
+audio.addEventListener('timeupdate',()=>{
+
+  const d=audio.duration||0;
+  const c2=audio.currentTime;
+
+  document.getElementById('curT').textContent=fmt(c2);
+  document.getElementById('totT').textContent=fmt(d);
+
+  document.getElementById('progFill').style.width=
+    d
+      ? (c2/d*100)+'%'
+      : '0%';
+});
+
+audio.addEventListener('ended',()=>{
+
+  if(!repeat){
+    nextTrack();
+  }
+});
+
+/* — queue — */
+function renderQueue(){
+
+  document.getElementById('qList').innerHTML=
+    TRACKS.map((t,i)=>`
+
+    <div class="q-item${i===cur?' act':''}"
+         onclick="loadTrack(${i},true)">
+
+      <div class="q-num">
+        ${i===cur?'♪':i+1}
+      </div>
+
+      <div class="q-dot"
+           style="background:${t.color};
+           border:1px solid #2a2420">
+      </div>
+
+      <div class="q-info">
+        <div class="q-name">${t.title}</div>
+        <div class="q-by">${t.artist}</div>
+      </div>
+
+    </div>
+
+  `).join('');
+}
+
+/* — knobs drag — */
+document.querySelectorAll('.knob').forEach(k=>{
+
+  let dragging=false;
+  let startY=0;
+  let startAngle=0;
+
+  k.addEventListener('mousedown',e=>{
+
+    dragging=true;
+
+    startY=e.clientY;
+
+    startAngle=parseFloat(k.dataset.angle)||0;
+
+    e.preventDefault();
+  });
+
+  document.addEventListener('mousemove',e=>{
+
+    if(!dragging)return;
+
+    const delta=(startY-e.clientY)*1.5;
+
+    const a=Math.max(
+      -150,
+      Math.min(150,startAngle+delta)
+    );
+
+    k.dataset.angle=a;
+
+    k.querySelector('.knob-tick').style.transform=
+      `rotate(${a}deg) translateX(-50%)`;
+  });
+
+  document.addEventListener('mouseup',()=>{
+
+    dragging=false;
+  });
+});
+
+/* — init — */
+loadTrack(0,false);
+</script>
+</body>
+</html>

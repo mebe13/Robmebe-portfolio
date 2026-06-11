@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --yellow:#F5C518;--yellow-dark:#D4A80F;--black:#0A0A0A;
+    --gray-dark:#1A1A1A;--gray-mid:#2E2E2E;--gray-text:#888;--white:#F0EDE8;
+  }
+  body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden;cursor:crosshair;}
+  ::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--black);}::-webkit-scrollbar-thumb{background:var(--yellow);}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;border-bottom:1px solid rgba(245,197,24,0.15);background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);}
+  .logo{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;letter-spacing:4px;color:var(--yellow);text-decoration:none;}
+  .logo span{color:var(--white);}
+  .nav-links{display:flex;gap:2.5rem;list-style:none;}
+  .nav-links a{color:var(--gray-text);text-decoration:none;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--yellow);}
+  .nav-cta{background:var(--yellow);color:var(--black);padding:0.5rem 1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;}
+  .nav-cta:hover{background:var(--yellow-dark);}
+
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:8rem 3rem 4rem;gap:4rem;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:0;right:0;width:50%;height:100%;background:var(--gray-dark);clip-path:polygon(15% 0,100% 0,100% 100%,0% 100%);z-index:0;}
+  .hero-grid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(245,197,24,0.04) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(245,197,24,0.04) 60px);pointer-events:none;}
+  .hero-content{position:relative;z-index:1;}
+  .hero-tag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;letter-spacing:4px;text-transform:uppercase;color:var(--yellow);margin-bottom:1.5rem;}
+  .hero-tag::before{content:'';display:block;width:30px;height:1px;background:var(--yellow);}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,8vw,7rem);line-height:0.92;letter-spacing:2px;margin-bottom:1.5rem;}
+  h1 em{color:var(--yellow);font-style:normal;display:block;}
+  .hero-desc{color:var(--gray-text);font-size:1rem;line-height:1.8;max-width:420px;font-weight:300;margin-bottom:2.5rem;}
+  .hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+  .btn-primary{background:var(--yellow);color:var(--black);padding:0.85rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;}
+  .btn-primary:hover{background:var(--yellow-dark);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--white);padding:0.85rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:1px solid rgba(240,237,232,0.3);cursor:pointer;transition:all 0.2s;}
+  .btn-outline:hover{border-color:var(--yellow);color:var(--yellow);}
+  .hero-stats{display:flex;gap:2rem;margin-top:2rem;}
+  .stat{border-left:2px solid var(--yellow);padding-left:1rem;}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--yellow);line-height:1;}
+  .stat-label{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray-text);margin-top:0.2rem;}
+  .hero-visual {transform: translateY(-40px);}
+  .hero-img-box{aspect-ratio:4/4;overflow:hidden;position:relative;}
+  .hero-img-box img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(0.8);}
+  .hero-img-box::after{content:'MOBO®';position:absolute;bottom:1.5rem;right:1.5rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:4px;color:rgba(245,197,24,0.8);}
+  .hero-img-box::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.6) 0%,transparent 50%);z-index:1;}
+  .hero-img-box .yellow-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--yellow);z-index:2;}
+
+  .section{padding:6rem 3rem;}
+  .section-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3rem;}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:2px;}
+  .section-title span{color:var(--yellow);}
+  .see-all{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);text-decoration:none;border-bottom:1px solid var(--yellow);padding-bottom:2px;}
+  .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(245,197,24,0.08);}
+  .product-card{background:var(--gray-dark);position:relative;overflow:hidden;cursor:pointer;transition:background 0.3s;}
+  .product-card:hover{background:var(--gray-mid);}
+  .product-card:hover .product-tag{background:var(--yellow);color:var(--black);}
+  .product-card:hover .product-img img{transform:scale(1.05);filter:contrast(1.1) saturate(0.7);}
+  .product-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(245,197,24,0.06);position:absolute;top:0.5rem;right:1rem;line-height:1;z-index:1;}
+  .product-img{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative;}
+  .product-img img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05) saturate(0.75);transition:transform 0.5s,filter 0.3s;}
+  .product-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(26,26,26,0.9) 100%);}
+  .product-info{padding:1.5rem;}
+  .product-tag{display:inline-block;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;background:rgba(245,197,24,0.12);color:var(--yellow);padding:0.3rem 0.8rem;margin-bottom:0.75rem;transition:all 0.3s;}
+  .product-name{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin-bottom:0.5rem;}
+  .product-price{font-size:0.85rem;color:var(--gray-text);}
+  .product-price strong{color:var(--yellow);font-size:1.1rem;}
+
+  /* HERO LOFT IMAGE STRIP */
+  .loft-strip{display:grid;grid-template-columns:repeat(3,1fr);height:280px;overflow:hidden;}
+  .loft-strip-item{overflow:hidden;position:relative;}
+  .loft-strip-item img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(0.6);transition:transform 0.6s;}
+  .loft-strip-item:hover img{transform:scale(1.08);}
+  .loft-strip-item::after{content:'';position:absolute;inset:0;background:rgba(10,10,10,0.3);}
+  .loft-strip-item:nth-child(2)::after{background:rgba(245,197,24,0.12);}
+
+  .industrial-banner{background:var(--yellow);padding:4rem 3rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;}
+  .banner-text{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,5rem);color:var(--black);line-height:0.95;letter-spacing:2px;}
+  .banner-sub{font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;color:rgba(10,10,10,0.5);margin-top:0.75rem;font-weight:500;}
+  .banner-btn{background:var(--black);color:var(--yellow);padding:1rem 2.5rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;white-space:nowrap;transition:all 0.2s;}
+  .banner-btn:hover{background:var(--gray-dark);}
+
+  .features{padding:6rem 3rem;background:var(--gray-dark);}
+  .features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;}
+  .feature{border-top:2px solid var(--yellow);padding-top:1.5rem;}
+  .feature-title{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:0.5rem;}
+  .feature-text{font-size:0.85rem;color:var(--gray-text);line-height:1.7;font-weight:300;}
+  .feature-icon{font-size:1.4rem;margin-bottom:1rem;}
+
+  footer{background:var(--gray-dark);border-top:1px solid rgba(245,197,24,0.15);padding:3rem;display:flex;align-items:center;justify-content:space-between;}
+  .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:4px;color:var(--yellow);}
+  .footer-text{font-size:0.75rem;letter-spacing:2px;color:var(--gray-text);text-transform:uppercase;}
+
+  .popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:500;display:flex;align-items:center;justify-content:center;}
+  .popup{background:var(--gray-dark);width:min(540px,92vw);position:relative;overflow:hidden;}
+  .popup::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--yellow);}
+  .popup-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--gray-text);font-size:1.2rem;cursor:pointer;z-index:2;}
+  .popup-close:hover{color:var(--yellow);}
+  .popup-body{display:grid;grid-template-columns:1fr 1.3fr;}
+  .popup-left{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;}
+  .popup-left img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(0.5) contrast(1.2);}
+  .popup-left::after{content:'';position:absolute;inset:0;background:rgba(245,197,24,0.75);}
+  .popup-left-text{position:relative;z-index:1;padding:2rem;}
+  .popup-pct{font-family:'Bebas Neue',sans-serif;font-size:6rem;color:var(--black);line-height:1;}
+  .popup-off{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--black);line-height:1;}
+  .popup-detail{font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;color:rgba(10,10,10,0.7);margin-top:0.5rem;}
+  .popup-right{padding:2.5rem 2rem;}
+  .popup-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;margin-bottom:0.5rem;}
+  .popup-desc{font-size:0.85rem;color:var(--gray-text);line-height:1.7;margin-bottom:1.5rem;font-weight:300;}
+  .popup-input{width:100%;background:rgba(255,255,255,0.05);border:1px solid rgba(245,197,24,0.2);color:var(--white);padding:0.75rem 1rem;font-family:'Barlow',sans-serif;font-size:0.9rem;margin-bottom:0.75rem;outline:none;}
+  .popup-input:focus{border-color:var(--yellow);}
+  .popup-input::placeholder{color:var(--gray-text);}
+  .popup-submit{width:100%;background:var(--yellow);color:var(--black);padding:0.85rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;}
+  .popup-skip{display:block;text-align:center;font-size:0.75rem;color:var(--gray-text);margin-top:0.75rem;cursor:pointer;letter-spacing:1px;}
+  .popup-skip:hover{color:var(--yellow);}
+
+  .chat-btn{position:fixed;bottom:2rem;right:2rem;z-index:200;width:60px;height:60px;background:var(--yellow);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,24,0.4);}50%{box-shadow:0 0 0 12px rgba(245,197,24,0);}}
+  .chat-window{position:fixed;bottom:6rem;right:2rem;z-index:200;width:340px;background:var(--gray-dark);border:1px solid rgba(245,197,24,0.2);display:none;flex-direction:column;max-height:480px;}
+  .chat-window.open{display:flex;}
+  .chat-header{background:var(--yellow);padding:1rem 1.25rem;display:flex;align-items:center;gap:0.75rem;}
+  .chat-avatar{width:36px;height:36px;background:var(--black);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--yellow);}
+  .chat-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:1px;color:var(--black);text-transform:uppercase;}
+  .chat-status{font-size:0.72rem;color:rgba(10,10,10,0.6);}
+  .chat-close{margin-left:auto;background:none;border:none;cursor:pointer;font-size:1.1rem;color:var(--black);}
+  .chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;}
+  .msg{max-width:80%;padding:0.65rem 0.9rem;font-size:0.85rem;line-height:1.5;}
+  .msg-bot{background:rgba(245,197,24,0.08);border-left:2px solid var(--yellow);color:var(--white);align-self:flex-start;}
+  .msg-user{background:var(--yellow);color:var(--black);align-self:flex-end;font-weight:500;}
+  .dot{width:6px;height:6px;background:var(--yellow);display:inline-block;animation:blink 1.2s infinite;}
+  .dot:nth-child(2){animation-delay:0.2s;}.dot:nth-child(3){animation-delay:0.4s;}
+  @keyframes blink{0%,80%,100%{opacity:0;}40%{opacity:1;}}
+  .quick-replies{display:flex;flex-wrap:wrap;gap:0.4rem;padding:0 1rem 0.5rem;}
+  .qr-btn{background:none;border:1px solid rgba(245,197,24,0.3);color:var(--yellow);padding:0.3rem 0.75rem;font-size:0.75rem;letter-spacing:1px;cursor:pointer;transition:all 0.2s;}
+  .qr-btn:hover{background:var(--yellow);color:var(--black);}
+  .chat-input-row{display:flex;border-top:1px solid rgba(245,197,24,0.15);}
+  .chat-input{flex:1;background:transparent;border:none;color:var(--white);padding:0.85rem 1rem;font-family:'Barlow',sans-serif;font-size:0.85rem;outline:none;}
+  .chat-input::placeholder{color:var(--gray-text);}
+  .chat-send{background:var(--yellow);border:none;padding:0 1.25rem;cursor:pointer;font-size:1rem;color:var(--black);}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">VIN.<span>TAg</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Colección</a></li>
+    <li><a href="#">Industrial</a></li>
+    <li><a href="#">Proyectos</a></li>
+    <li><a href="#">Nosotros</a></li>
+  </ul>
+  <button class="nav-cta">Cotizar ahora</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Diseño Industrial · MX</div>
+    <h1>FORJADO<em>PARA DURAR</em>SIEMPRE</h1>
+    <p class="hero-desc">Muebles de manufactura industrial con toque unico. Acero, madera maciza y diseño de tendencia para espacios que no se rinden ante lo ordinario.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">Ver Colección</button>
+      <button class="btn-outline">Proyectos Custom</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">12+</div><div class="stat-label">Años fabricando</div></div>
+      <div class="stat"><div class="stat-num">3K+</div><div class="stat-label">Piezas entregadas</div></div>
+      <div class="stat"><div class="stat-num">MX→</div><div class="stat-label">Envío nacional</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-box">
+      <img src="https://images.pexels.com/photos/6127386/pexels-photo-6127386.jpeg" alt="Silla industrial MOBO" />
+      <div class="yellow-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOFT IMAGE STRIP -->
+<div class="loft-strip">
+  <div class="loft-strip-item">
+    <img src="https://images.pexels.com/photos/6826796/pexels-photo-6826796.jpeg" alt="Interior industrial loft" />
+  </div>
+  <div class="loft-strip-item">
+    <img src="https://images.pexels.com/photos/36598202/pexels-photo-36598202.jpeg" alt="Espacio industrial MOBO" />
+  </div>
+  <div class="loft-strip-item">
+    <img src="https://images.pexels.com/photos/36598201/pexels-photo-36598201.jpeg" alt="Muebles industriales tendencia" />
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">NUESTRA <span>COLECCIÓN</span></div>
+    <a class="see-all" href="#">Ver todo →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-num">01</div>
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/8167312/pexels-photo-8167312.jpeg" alt="Steel Frame Chair" />
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Silla · Industrial</div>
+        <div class="product-name">FRAME CHAIR</div>
+        <div class="product-price">Desde <strong>$3,800 MXN</strong></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-num">02</div>
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/4552136/pexels-photo-4552136.jpeg" alt="Handy pipe" />
+      </div>
+      <div class="product-info">
+        <div class="product-tag">ILLUMINATI</div>
+        <div class="product-name">Handy pipe</div>
+        <div class="product-price">Desde <strong>$7,200 MXN</strong></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-num">03</div>
+      <div class="product-img">
+        <img src="https://images.pexels.com/photos/27872031/pexels-photo-27872031.jpeg" alt="Satellite Table " />
+      </div>
+      <div class="product-info">
+        <div class="product-tag">TABLE</div>
+        <div class="product-name">Satellite Table</div>
+        <div class="product-price">Desde <strong>$5,500 MXN</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANNER -->
+<div class="industrial-banner">
+  <div>
+    <div class="banner-text">FABRICAMOS<br>A TU MEDIDA</div>
+    <div class="banner-sub">Proyectos comerciales · Restaurantes · Oficinas · Hogar</div>
+  </div>
+  <button class="banner-btn">Iniciar proyecto →</button>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-header">
+    <div class="section-title">POR QUÉ <span>VIN.TAg</span></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">⚙️</div>
+      <div class="feature-title">Fabricación propia</div>
+      <div class="feature-text">Controlamos cada proceso desde el diseño hasta el acabado final en nuestra planta.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔩</div>
+      <div class="feature-title">Acero y madera</div>
+      <div class="feature-text">Materiales industriales de primera calidad. Piezas que aguantan décadas de uso real.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📐</div>
+      <div class="feature-title">Diseño a medida</div>
+      <div class="feature-text">Adaptamos cada pieza a tu espacio, marca y necesidades específicas.</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Envío nacional</div>
+      <div class="feature-text">Entregamos en toda la república. Armado e instalación incluidos en CDMX y área metropolitana.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">VIN.TAg</div>
+  <div class="footer-text">© 2025 VIN.TAg · Diseño Industrial Mexicano</div>
+  <div style="display:flex;gap:1.5rem;">
+    <a href="#" style="color:var(--gray-text);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;">IG</a>
+    <a href="#" style="color:var(--gray-text);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;">WA</a>
+    <a href="#" style="color:var(--gray-text);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;">FB</a>
+  </div>
+</footer>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-body">
+      <div class="popup-left">
+        <img src="https://images.pexels.com/photos/16023376/pexels-photo-16023376.jpeg" alt="Oferta VIN.TAg" />
+        <div class="popup-left-text">
+          <div class="popup-pct">15%</div>
+          <div class="popup-off">OFF</div>
+          <div class="popup-detail">En tu primera compra</div>
+        </div>
+      </div>
+      <div class="popup-right">
+        <div class="popup-title">OFERTA DE BIENVENIDA</div>
+        <div class="popup-desc">Suscríbete y recibe 15% de descuento en tu primer pedido. Válido por 72 horas.</div>
+        <input class="popup-input" type="text" placeholder="Tu nombre" />
+        <input class="popup-input" type="email" placeholder="correo@ejemplo.com" />
+        <button class="popup-submit" onclick="claimOffer()">Reclamar descuento</button>
+        <span class="popup-skip" onclick="closePopup()">No gracias, pago precio completo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<button class="chat-btn" id="chatBtn" onclick="toggleChat()">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" fill="#0A0A0A"/>
+  </svg>
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">MB</div>
+    <div>
+      <div class="chat-name">VIN.TAg Asistente</div>
+      <div class="chat-status">● En línea · Responde al instante</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">¡Hola! Soy el asistente de VIN.TAg 🔩 ¿En qué puedo ayudarte hoy?</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr-btn" onclick="sendQuick('Ver catálogo')">Ver catálogo</button>
+    <button class="qr-btn" onclick="sendQuick('Precios')">Precios</button>
+    <button class="qr-btn" onclick="sendQuick('Envíos')">Envíos</button>
+    <button class="qr-btn" onclick="sendQuick('Proyecto custom')">Proyecto custom</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Escribe tu mensaje..." onkeydown="if(event.key==='Enter')sendMsg()" />
+    <button class="chat-send" onclick="sendMsg()">→</button>
+  </div>
+</div>
+
+<script>
+  setTimeout(()=>{document.getElementById('popup').style.display='flex';},2000);
+  function closePopup(){document.getElementById('popup').style.display='none';}
+  function claimOffer(){
+    document.querySelector('.popup-right').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:2rem;text-align:center;"><div style="font-family:Bebas Neue,sans-serif;font-size:2rem;color:var(--yellow);margin-bottom:0.5rem;">¡LISTO!</div><div style="font-size:0.85rem;color:var(--gray-text);line-height:1.7;">Tu código llegará en minutos.<br><strong style="color:var(--white);">MOBO15</strong></div><button class="popup-submit" style="margin-top:1.5rem;" onclick="closePopup()">Explorar colección</button></div>';
+  }
+  function toggleChat(){document.getElementById('chatWindow').classList.toggle('open');}
+  const botReplies={
+    'ver catálogo':'Tenemos sillas industriales desde $3,800, mesas desde $7,200 y estantes desde $5,500 MXN. ¿Te interesa alguna categoría?',
+    'precios':'Nuestros precios: sillas desde $3,800, estantes desde $5,500 y mesas desde $7,200 MXN. También proyectos a medida. ¿Qué necesitas?',
+    'envíos':'Envíos a toda la República. En CDMX incluimos armado e instalación sin costo. ¿Cuál es tu ciudad?',
+    'proyecto custom':'Para proyectos a medida necesitamos saber: espacio disponible, materiales y cantidad de piezas. ¿Me compartes detalles?',
+  };
+  function sendQuick(text){
+    document.getElementById('quickReplies').style.display='none';
+    addMsg(text,'user');showTyping();
+    setTimeout(()=>{removeTyping();addMsg(botReplies[text.toLowerCase()]||'¡Gracias! Un asesor VIN.TAg te contactará pronto.','bot');},1200);
+  }
+  function sendMsg(){
+    const inp=document.getElementById('chatInput');
+    const text=inp.value.trim();if(!text)return;
+    inp.value='';document.getElementById('quickReplies').style.display='none';
+    addMsg(text,'user');showTyping();
+    const lower=text.toLowerCase();
+    let reply='Gracias por escribir. Un asesor especializado en diseño industrial te ayudará. ¿Me compartes tu nombre y contacto?';
+    for(const k in botReplies){if(lower.includes(k)){reply=botReplies[k];break;}}
+    setTimeout(()=>{removeTyping();addMsg(reply,'bot');},1200);
+  }
+  function addMsg(text,role){
+    const msgs=document.getElementById('chatMessages');
+    const div=document.createElement('div');div.className=`msg msg-${role}`;div.textContent=text;
+    msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;
+  }
+  let typingEl=null;
+  function showTyping(){
+    const msgs=document.getElementById('chatMessages');
+    typingEl=document.createElement('div');typingEl.className='msg msg-bot';
+    typingEl.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+    msgs.appendChild(typingEl);msgs.scrollTop=msgs.scrollHeight;
+  }
+  function removeTyping(){if(typingEl){typingEl.remove();typingEl=null;}}
+</script>
+</body>
+</html>

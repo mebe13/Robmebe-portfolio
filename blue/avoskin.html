@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVOSKIN – Cremas Naturales de Aguacate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --mint:#52c796;
+  --mint-light:#e8f9f2;
+  --mint-mid:#a8e4c8;
+  --mint-dark:#2e9b6e;
+  --mint-deeper:#1a6b4a;
+  --cream:#faf8f4;
+  --warm:#f5f0e8;
+  --text:#1a1a18;
+  --text-muted:#6b6b5e;
+  --border:#e0ddd6;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* NAVBAR */
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(250,248,244,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--mint-dark);letter-spacing:2px}
+.logo span{color:var(--text)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:13px;font-weight:400;color:var(--text-muted);text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--mint-dark)}
+.nav-cta{background:var(--mint);color:#fff;border:none;padding:10px 22px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.nav-cta:hover{background:var(--mint-dark)}
+
+/* HERO CAROUSEL */
+.hero{margin-top:64px;position:relative;height:88vh;overflow:hidden}
+.slides{display:flex;transition:transform .7s cubic-bezier(.77,0,.175,1)}
+.slide{min-width:100%;height:88vh;display:flex;align-items:center;position:relative}
+.slide-1{background:linear-gradient(135deg,#e8f9f2 0%,#d4f4e5 50%,#f0faf6 100%)}
+.slide-2{background:linear-gradient(135deg,#faf8f4 0%,#e8f9f2 60%,#d4f4e5 100%)}
+.slide-3{background:linear-gradient(135deg,#f5f0e8 0%,#e8f9f2 50%,#c8f0e0 100%)}
+.slide-content{padding:0 8%;max-width:52%;z-index:2}
+.slide-tag{display:inline-block;background:var(--mint);color:#fff;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:24px;font-weight:500}
+.slide-title{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5vw,72px);font-weight:300;line-height:1.1;color:var(--text);margin-bottom:20px}
+.slide-title em{color:var(--mint-dark);font-style:italic}
+.slide-desc{font-size:15px;color:var(--text-muted);line-height:1.8;max-width:420px;margin-bottom:36px;font-weight:300}
+.slide-btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--mint-dark);color:#fff;border:none;padding:14px 32px;border-radius:50px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;letter-spacing:.5px}
+.btn-primary:hover{background:var(--mint-deeper);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--mint-dark);border:1.5px solid var(--mint-dark);padding:14px 32px;border-radius:50px;font-size:14px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;letter-spacing:.5px}
+.btn-outline:hover{background:var(--mint-light)}
+.slide-visual{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:min(42%,420px)}
+.avocado-circle{width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%, #a8e4c8, #52c796 50%, #2e9b6e);display:flex;align-items:center;justify-content:center;font-size:min(10vw,110px);opacity:.9;box-shadow:0 30px 80px rgba(82,199,150,.3)}
+.avocado-circle-2{background:radial-gradient(circle at 35% 35%, #f5f0e8, #e8d4b8 50%, #d4b88a)}
+.avocado-circle-3{background:radial-gradient(circle at 35% 35%, #c8f0e0, #52c796 40%, #1a6b4a)}
+.hero-dots{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--border);border:none;cursor:pointer;transition:all .3s}
+.dot.active{background:var(--mint-dark);width:24px;border-radius:4px}
+.hero-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.8);border:1px solid var(--border);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;z-index:10;transition:all .2s;color:var(--mint-dark)}
+.hero-arrow:hover{background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+.arrow-left{left:24px}
+.arrow-right{right:24px}
+
+/* SECTION */
+section{padding:80px 5%}
+.section-tag{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mint-dark);font-weight:500;margin-bottom:12px}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:300;color:var(--text);margin-bottom:48px;line-height:1.2}
+.section-title em{color:var(--mint-dark);font-style:italic}
+
+/* PRODUCTS */
+.products-section{background:var(--warm)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.product-card{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--border);transition:all .3s;cursor:pointer;position:relative}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(82,199,150,.18)}
+.badge{position:absolute;top:14px;left:14px;background:var(--mint);color:#fff;font-size:11px;font-weight:500;padding:5px 12px;border-radius:50px;letter-spacing:.5px;z-index:1}
+.product-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:72px;background:var(--mint-light);position:relative}
+.product-img-2{background:#f0faf6}
+.product-img-3{background:#e8f5f0}
+.product-img-4{background:#f5faf8}
+.product-info{padding:20px}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;margin-bottom:6px;color:var(--text)}
+.product-desc{font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;font-weight:300}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-size:20px;font-weight:500;color:var(--mint-dark)}
+.product-price span{font-size:13px;color:var(--text-muted);font-weight:300;text-decoration:line-through;margin-left:6px}
+.add-btn{background:var(--mint);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'DM Sans',sans-serif}
+.add-btn:hover{background:var(--mint-dark);transform:scale(1.1)}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-top:16px}
+.feature-item{text-align:center;padding:32px 24px}
+.feature-icon{font-size:36px;margin-bottom:16px}
+.feature-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;margin-bottom:8px;color:var(--text)}
+.feature-text{font-size:13px;color:var(--text-muted);line-height:1.7;font-weight:300}
+
+/* FORM */
+.form-section{background:var(--mint-light)}
+.form-inner{max-width:600px;margin:0 auto;text-align:center}
+.form-card{background:#fff;border-radius:24px;padding:48px;border:1px solid var(--border);margin-top:16px}
+.form-group{margin-bottom:20px;text-align:left}
+.form-label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;font-weight:500}
+.form-input{width:100%;padding:14px 18px;border:1.5px solid var(--border);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:#fff;transition:border .2s;outline:none}
+.form-input:focus{border-color:var(--mint)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-submit{width:100%;background:var(--mint-dark);color:#fff;border:none;padding:16px;border-radius:12px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;margin-top:8px;letter-spacing:.5px}
+.form-submit:hover{background:var(--mint-deeper);transform:translateY(-1px)}
+.form-note{font-size:12px;color:var(--text-muted);margin-top:12px}
+.form-success{display:none;text-align:center;padding:32px 0}
+.form-success-icon{font-size:48px;margin-bottom:16px}
+.form-success h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--mint-dark);margin-bottom:8px}
+.form-success p{font-size:14px;color:var(--text-muted)}
+
+/* CHATBOT */
+.chat-btn{position:fixed;bottom:28px;right:28px;width:60px;height:60px;background:var(--mint-dark);color:#fff;border:none;border-radius:50%;font-size:26px;cursor:pointer;z-index:200;box-shadow:0 8px 32px rgba(46,155,110,.4);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.chat-btn:hover{background:var(--mint-deeper);transform:scale(1.08)}
+.chat-badge{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:#ff6b6b;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:600;border:2px solid #fff}
+.chat-window{position:fixed;bottom:104px;right:28px;width:360px;height:520px;background:#fff;border-radius:24px;box-shadow:0 20px 80px rgba(0,0,0,.15);z-index:199;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border)}
+.chat-window.open{display:flex}
+.chat-header{background:var(--mint-dark);padding:18px 20px;display:flex;align-items:center;gap:12px}
+.chat-avatar{width:40px;height:40px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.chat-header-info h4{color:#fff;font-size:15px;font-weight:500}
+.chat-header-info p{color:rgba(255,255,255,.75);font-size:12px}
+.chat-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.8);font-size:20px;cursor:pointer;line-height:1;transition:color .2s}
+.chat-close:hover{color:#fff}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;font-size:13.5px;line-height:1.6;padding:12px 16px;border-radius:16px;word-break:break-word}
+.msg-bot{background:var(--mint-light);color:var(--text);border-radius:16px 16px 16px 4px;align-self:flex-start}
+.msg-user{background:var(--mint-dark);color:#fff;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.chat-quick{padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.quick-btn{background:var(--mint-light);border:1px solid var(--mint-mid);color:var(--mint-deeper);padding:7px 14px;border-radius:50px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;font-weight:400}
+.quick-btn:hover{background:var(--mint);color:#fff;border-color:var(--mint)}
+.chat-input-area{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:10px}
+.chat-input{flex:1;padding:10px 16px;border:1.5px solid var(--border);border-radius:50px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border .2s}
+.chat-input:focus{border-color:var(--mint)}
+.chat-send{background:var(--mint-dark);color:#fff;border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.chat-send:hover{background:var(--mint-deeper)}
+.typing{display:flex;gap:5px;align-items:center;padding:12px 16px}
+.typing span{width:7px;height:7px;background:var(--mint-mid);border-radius:50%;animation:bounce .9s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}
+
+/* FOOTER */
+footer{background:var(--text);color:#fff;padding:60px 5% 32px;text-align:center}
+footer .logo{color:var(--mint);font-size:28px;margin-bottom:12px;display:block}
+footer p{font-size:14px;color:rgba(255,255,255,.5);font-weight:300}
+
+/* CART NOTIF */
+.cart-notif{position:fixed;top:80px;right:28px;background:var(--mint-dark);color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:999;transform:translateY(-20px);opacity:0;transition:all .4s;pointer-events:none}
+.cart-notif.show{transform:translateY(0);opacity:1}
+
+@media(max-width:640px){
+  .slide-content{max-width:100%;padding:0 24px}
+  .slide-visual{display:none}
+  .form-row{grid-template-columns:1fr}
+  .chat-window{width:calc(100vw - 32px);right:16px;bottom:96px}
+}
+</style>
+</head>
+<body>
+
+<div class="cart-notif" id="cartNotif">✓ Producto agregado al carrito</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">AVO<span>SKIN</span></div>
+    <ul class="nav-links">
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-cta">Tienda</button>
+  </div>
+</nav>
+
+<!-- HERO CAROUSEL -->
+<div class="hero">
+  <div class="slides" id="slides">
+    <div class="slide slide-1">
+      <div class="slide-content">
+        <span class="slide-tag">Natural · Vegano · Efectivo</span>
+        <h1 class="slide-title">Nutrición pura<br>de <em>aguacate</em></h1>
+        <p class="slide-desc">Cremas premium formuladas con aceite de aguacate frío-prensado. Tu piel merece lo mejor de la naturaleza.</p>
+        <div class="slide-btns">
+          <button class="btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver colección</button>
+          <button class="btn-outline" onclick="openChat()">Asesoría gratuita</button>
+        </div>
+      </div>
+      <div class="slide-visual"><div class="avocado-circle">🥑</div></div>
+    </div>
+    <div class="slide slide-2">
+      <div class="slide-content">
+        <span class="slide-tag">Bestseller 2025</span>
+        <h1 class="slide-title">Hidratación<br><em>24 horas</em></h1>
+        <p class="slide-desc">Nuestra crema estrella penetra 7 capas de la piel, dejándola suave, radiante y protegida todo el día.</p>
+        <div class="slide-btns">
+          <button class="btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Comprar ahora</button>
+          <button class="btn-outline" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Ver oferta</button>
+        </div>
+      </div>
+      <div class="slide-visual"><div class="avocado-circle avocado-circle-2" style="font-size:min(10vw,100px)">🧴</div></div>
+    </div>
+    <div class="slide slide-3">
+      <div class="slide-content">
+        <span class="slide-tag">Kit especial</span>
+        <h1 class="slide-title">El ritual<br><em>completo</em></h1>
+        <p class="slide-desc">Combina limpieza, hidratación y protección solar en una rutina de 3 pasos pensada para tu piel.</p>
+        <div class="slide-btns">
+          <button class="btn-primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">Ver kits</button>
+          <button class="btn-outline" onclick="openChat()">Quiero asesoría</button>
+        </div>
+      </div>
+      <div class="slide-visual"><div class="avocado-circle avocado-circle-3" style="font-size:min(10vw,100px)">✨</div></div>
+    </div>
+  </div>
+  <button class="hero-arrow arrow-left" onclick="prevSlide()">&#8592;</button>
+  <button class="hero-arrow arrow-right" onclick="nextSlide()">&#8594;</button>
+  <div class="hero-dots">
+    <button class="dot active" onclick="goSlide(0)"></button>
+    <button class="dot" onclick="goSlide(1)"></button>
+    <button class="dot" onclick="goSlide(2)"></button>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="beneficios">
+  <p class="section-tag">Por qué elegirnos</p>
+  <h2 class="section-title">La diferencia <em>AVOSKIN</em></h2>
+  <div class="features-grid">
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <h3 class="feature-title">100% Natural</h3>
+      <p class="feature-text">Ingredientes botánicos certificados, sin parabenos, sin sulfatos, sin crueldad animal.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🥑</div>
+      <h3 class="feature-title">Aguacate orgánico</h3>
+      <p class="feature-text">Aceite extraído en frío de aguacates cultivados en México para máxima concentración de nutrientes.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🔬</div>
+      <h3 class="feature-title">Respaldado por ciencia</h3>
+      <p class="feature-text">Formulaciones desarrolladas con dermatólogos. Clínicamente probado en todos los tipos de piel.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">♻️</div>
+      <h3 class="feature-title">Empaque sostenible</h3>
+      <p class="feature-text">Frascos de vidrio reciclado y cajas biodegradables. Cuida tu piel y el planeta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="productos" class="products-section">
+  <p class="section-tag">Nuestra colección</p>
+  <h2 class="section-title">Cremas de <em>aguacate</em></h2>
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="badge">Bestseller</span>
+      <div class="product-img">🥑</div>
+      <div class="product-info">
+        <h3 class="product-name">Crema Hidratante Profunda</h3>
+        <p class="product-desc">Hidratación de larga duración con aceite de aguacate y vitamina E. Para todo tipo de piel.</p>
+        <div class="product-footer">
+          <div class="product-price">$380 <span>$520</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img product-img-2" style="font-size:64px">🌙</div>
+      <div class="product-info">
+        <h3 class="product-name">Sérum Nocturno Renovador</h3>
+        <p class="product-desc">Regeneración celular mientras duermes. Retinol vegetal + aguacate para una piel radiante.</p>
+        <div class="product-footer">
+          <div class="product-price">$520</div>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <span class="badge">Nuevo</span>
+      <div class="product-img product-img-3" style="font-size:64px">☀️</div>
+      <div class="product-info">
+        <h3 class="product-name">Crema Solar SPF 50+ Aguacate</h3>
+        <p class="product-desc">Protección solar de alto espectro con base de aceite de aguacate. No deja residuo blanco.</p>
+        <div class="product-footer">
+          <div class="product-price">$420 <span>$560</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img product-img-4" style="font-size:64px">💚</div>
+      <div class="product-info">
+        <h3 class="product-name">Kit Rutina Completa</h3>
+        <p class="product-desc">Limpiador + hidratante + sérum nocturno. Tu ritual de skincare completo en una caja.</p>
+        <div class="product-footer">
+          <div class="product-price">$990 <span>$1,460</span></div>
+          <button class="add-btn" onclick="addToCart(this)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contacto" class="form-section">
+  <div class="form-inner">
+    <p class="section-tag" style="text-align:center">Únete a nuestra comunidad</p>
+    <h2 class="section-title" style="text-align:center;margin-bottom:0">Recibe <em>10% de descuento</em></h2>
+    <div class="form-card">
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-input" id="fname" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Apellido</label>
+            <input type="text" class="form-input" id="lname" placeholder="Tu apellido">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input type="email" class="form-input" id="femail" placeholder="tu@correo.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp (opcional)</label>
+          <input type="tel" class="form-input" id="fphone" placeholder="+52 55 0000 0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">¿Cuál es tu tipo de piel?</label>
+          <select class="form-input" id="fskin">
+            <option value="">Selecciona...</option>
+            <option>Piel seca</option>
+            <option>Piel grasa</option>
+            <option>Piel mixta</option>
+            <option>Piel sensible</option>
+            <option>Piel normal</option>
+          </select>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Obtener mi descuento del 10% →</button>
+        <p class="form-note">Sin spam. Puedes cancelar cuando quieras. Tu privacidad es importante para nosotros.</p>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">🥑</div>
+        <h3>¡Bienvenida a la familia!</h3>
+        <p>Te enviamos tu código de descuento al correo.<br>Revisa también tu bandeja de spam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">AVOSKIN</span>
+  <p>© 2025 AVOSKIN · Cremas naturales de aguacate · México</p>
+  <p style="margin-top:8px">Hecho con 💚 y aguacate mexicano</p>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-btn" id="chatBtn" onclick="toggleChat()">
+  💬
+  <span class="chat-badge" id="chatBadge">1</span>
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-avatar">🥑</div>
+    <div class="chat-header-info">
+      <h4>AVO Asistente</h4>
+      <p>En línea · Responde al instante</p>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg msg-bot">¡Hola! 👋 Soy <strong>AVO</strong>, tu asesora de skincare. ¿En qué puedo ayudarte hoy?</div>
+  </div>
+  <div class="chat-quick" id="quickReplies">
+    <button class="quick-btn" onclick="quickMsg('¿Cuál crema me recomiendas para piel seca?')">Piel seca</button>
+    <button class="quick-btn" onclick="quickMsg('¿Tienen promociones activas?')">Promociones</button>
+    <button class="quick-btn" onclick="quickMsg('¿Cómo funciona el aguacate para la piel?')">¿Por qué aguacate?</button>
+    <button class="quick-btn" onclick="quickMsg('Quiero el kit completo')">Kit completo</button>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter')sendMsg()">
+    <button class="chat-send" onclick="sendMsg()">➤</button>
+  </div>
+</div>
+
+<script>
+// CAROUSEL
+let cur=0,tot=3,autoT;
+function goSlide(n){
+  cur=n;
+  document.getElementById('slides').style.transform='translateX(-'+(cur*100)+'%)';
+  document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('active',i===cur)});
+}
+function nextSlide(){goSlide((cur+1)%tot)}
+function prevSlide(){goSlide((cur-1+tot)%tot)}
+autoT=setInterval(nextSlide,5000);
+
+// CART
+function addToCart(btn){
+  var notif=document.getElementById('cartNotif');
+  notif.classList.add('show');
+  setTimeout(function(){notif.classList.remove('show')},2200);
+}
+
+// FORM
+function submitForm(){
+  var n=document.getElementById('fname').value;
+  var e=document.getElementById('femail').value;
+  if(!n||!e){alert('Por favor completa nombre y correo.');return;}
+  document.getElementById('formContent').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+
+// CHAT
+function toggleChat(){
+  var w=document.getElementById('chatWindow');
+  var b=document.getElementById('chatBadge');
+  w.classList.toggle('open');
+  b.style.display='none';
+}
+function openChat(){
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('chatBadge').style.display='none';
+}
+
+var botKB={
+  'piel seca':'¡Para piel seca nuestra estrella es la Crema Hidratante Profunda ($380) 🥑 Tiene aceite de aguacate frío-prensado + vitamina E que hidrata hasta 24 horas. ¿Te gustaría agregarla al carrito o te cuento más?',
+  'piel grasa':'Para piel grasa recomendamos el Sérum Nocturno Renovador ($520). Es ligero, no obstruye poros y regula el exceso de sebo con nuestro complejo de aguacate purificado. ¿Lo ves interesante?',
+  'piel mixta':'Para piel mixta el combo ideal es la Crema Hidratante en zonas secas + Sérum Nocturno en todo el rostro. Tenemos ese dúo con 15% de descuento. ¿Quieres los detalles?',
+  'piel sensible':'Para piel sensible nuestra Crema Hidratante es perfecta — sin fragancias, sin alcohol, hipoalergénica. El aguacate tiene propiedades calmantes naturales 💚 ¿La quieres probar?',
+  'promocion':'¡Sí tenemos! Ahora mismo:\n• Kit completo: $990 (ahorra $470)\n• Crema Hidratante: $380 (antes $520)\n• Crema Solar SPF 50+: $420 (antes $560)\n¿Quieres que te ayude a elegir el mejor para ti?',
+  'aguacate':'El aguacate es súper rico en ácidos grasos omega-3, omega-6 y vitaminas A, C, D y E 🥑 Penetra profundamente en la piel hasta 7 capas, nutre, repara y protege sin obstruir poros.',
+  'kit':'¡El Kit Rutina Completa es nuestra opción favorita! 💚 Incluye:\n• Limpiador de aguacate\n• Crema Hidratante Profunda\n• Sérum Nocturno\nTodo por $990 (ahorras $470). ¿Te lo envuelvo? 😊',
+  'precio':'Nuestros precios van desde $380 hasta $990 (kit completo). Todos incluyen envío gratis en CDMX. ¿Cuánto tienes de presupuesto?',
+  'envio':'📦 Envío gratis en CDMX (2-3 días). Toda la república en 3-5 días hábiles con costo de $80.',
+  'default':'Gracias por tu pregunta 😊 Para darte la mejor recomendación personalizada, ¿puedes contarme cuál es tu tipo de piel? (seca, grasa, mixta, sensible o normal)'
+};
+function getBotResponse(msg){
+  var m=msg.toLowerCase();
+  if(m.includes('seca'))return botKB['piel seca'];
+  if(m.includes('grasa'))return botKB['piel grasa'];
+  if(m.includes('mixta'))return botKB['piel mixta'];
+  if(m.includes('sensible'))return botKB['piel sensible'];
+  if(m.includes('promoci')||m.includes('descuento')||m.includes('oferta'))return botKB['promocion'];
+  if(m.includes('aguacate')||m.includes('por qu'))return botKB['aguacate'];
+  if(m.includes('kit')||m.includes('completo'))return botKB['kit'];
+  if(m.includes('precio')||m.includes('costo')||m.includes('cu'))return botKB['precio'];
+  if(m.includes('env')||m.includes('entrega'))return botKB['envio'];
+  return botKB['default'];
+}
+function addMsg(text,cls){
+  var msgs=document.getElementById('chatMessages');
+  var d=document.createElement('div');
+  d.className='msg '+cls;
+  d.innerHTML=text.replace(/\n/g,'<br>');
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function showTyping(){
+  var msgs=document.getElementById('chatMessages');
+  var d=document.createElement('div');
+  d.className='msg msg-bot typing-indicator';
+  d.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+function sendMsg(){
+  var inp=document.getElementById('chatInput');
+  var txt=inp.value.trim();
+  if(!txt)return;
+  addMsg(txt,'msg-user');
+  inp.value='';
+  document.getElementById('quickReplies').style.display='none';
+  var t=showTyping();
+  setTimeout(function(){
+    t.remove();
+    addMsg(getBotResponse(txt),'msg-bot');
+  },900+Math.random()*600);
+}
+function quickMsg(txt){
+  document.getElementById('chatInput').value=txt;
+  sendMsg();
+}
+</script>
+</body>
+</html>

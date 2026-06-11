@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Ejecutivo – Tuyu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; font-family: 'Poppins', sans-serif; background:#F8F8F8; color:#333; line-height:1.6; }
+    header { background:#715D95; color:white; padding:60px 20px; text-align:center; }
+    header h1 { font-size:2.5rem; margin-bottom:10px; }
+    header p { font-size:1.2rem; margin-bottom:0; }
+
+    section { padding:50px 20px; max-width:1000px; margin:auto; }
+    h2 { color:#493577; margin-bottom:20px; }
+    ul { margin-left:20px; margin-bottom:20px; }
+    li { margin-bottom:10px; }
+    table { width:100%; border-collapse:collapse; margin-bottom:30px; }
+    th, td { border:1px solid #ccc; padding:10px; text-align:left; }
+    th { background:#E8DFED; }
+    .btn { display:inline-block; background:#59C1D3; color:white; font-weight:700; padding:10px 20px; border-radius:6px; text-decoration:none; margin-top:10px; }
+    footer { background:#715D95; color:white; text-align:center; padding:30px 20px; margin-top:50px; }
+
+    /* Sección de imágenes de artes */
+    .artes { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-bottom:40px; }
+    .artes img { width:100%; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+  </style>
+</head>
+<body>
+
+  <!-- Portada -->
+  <header>
+    <h1>Plan Ejecutivo – Tuyu</h1>
+    <p>Nombre: Robert Medina</p>
+  </header>
+
+  <!-- 1. Análisis Tuyu.mx -->
+  <section>
+    <h2>1. Análisis Tuyu.mx</h2>
+    <h3>Fortalezas:</h3>
+    <ul>
+      <li>Colores corporativos consistentes y reconocibles.</li>
+      <li>Categorías de productos definidas.</li>
+      <li>Slider principal destacando productos.</li>
+    </ul>
+    <h3>Áreas de oportunidad:</h3>
+    <ul>
+      <li>Slider con poca interactividad.</li>
+      <li>Categorías saturadas en móvil.</li>
+      <li>CTA visibles pero poco destacados.</li>
+      <li>Tiempo de carga elevado.</li>
+    </ul>
+  </section>
+
+  <!-- 2. Propuestas de publicaciones -->
+  <section>
+    <h2>2. Propuestas de publicaciones</h2>
+    <div class="artes">
+      <img src="Stories.webp" alt="Instagram Stories – Promoción rápida">
+      <img src="Feed.WebP" alt="Instagram Feed – Momento emocional">
+      <img src="tuyu-face.WebP" alt="Facebook – Sorprende con amor">
+      <img src="instss.WebP" alt="Instagram Reels – Ramos que enamoran">
+      <img src="pinterest.WebP" alt="Pinterest – Detalles que marcan la diferencia">
+    </div>
+
+    <table>
+      <tr>
+        <th>Red</th><th>Copy In</th><th>Copy Out</th><th>Hashtags</th><th>CTA</th><th>Objetivo</th>
+      </tr>
+      <tr>
+        <td>Instagram Stories</td>
+        <td>El detalle que nunca olvidará 💐</td>
+        <td>¡Programa tu envío hoy mismo!</td>
+        <td>#FloresPremium #TuyuDelivery</td>
+        <td>Desliza arriba</td>
+        <td>Ventas rápidas</td>
+      </tr>
+      <tr>
+        <td>Instagram Feed</td>
+        <td>Haz que su día sea inolvidable 💐</td>
+        <td>Descubre nuestras sorpresas y envía tu detalle hoy.</td>
+        <td>#TuyuMomentos #FloresConAmor</td>
+        <td>Comprar ahora</td>
+        <td>Conversiones y engagement</td>
+      </tr>
+      <tr>
+        <td>Facebook</td>
+        <td>Sorprende con amor</td>
+        <td>Entrega rápida a domicilio. Haz tu pedido</td>
+        <td>#FloresConAmor #EntregaRápida</td>
+        <td>Comprar</td>
+        <td>Leads y ventas</td>
+      </tr>
+      <tr>
+        <td>Instagram Reels</td>
+        <td>Ramos que enamoran 💐</td>
+        <td>Haz tu envío hoy y sorprende</td>
+        <td>#RamosPremium #TuyuDelivery</td>
+        <td>Comprar ahora</td>
+        <td>Brand awareness + ventas</td>
+      </tr>
+      <tr>
+        <td>Pinterest</td>
+        <td>Detalles que marcan la diferencia 🌷</td>
+        <td>Explora nuestra colección y envía tu detalle</td>
+        <td>#FloresElegantes #TuyuMX</td>
+        <td>Ver colección</td>
+        <td>Tráfico a web</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 3. Optimización de carga -->
+  <section>
+    <h2>3. Optimización de carga</h2>
+    <h3>Problemas comunes:</h3>
+    <ul>
+      <li>Imágenes pesadas sin lazy-load.</li>
+      <li>Scripts bloqueando renderizado.</li>
+      <li>Slider con muchas imágenes cargadas de golpe.</li>
+    </ul>
+    <h3>Soluciones propuestas:</h3>
+    <ul>
+      <li>Implementar lazy-load en imágenes.</li>
+      <li>Usar formato WebP para optimización de peso.</li>
+      <li>Minificar CSS/JS y diferir scripts.</li>
+      <li>Utilizar CDN para contenido estático.</li>
+    </ul>
+    <p><strong>Antes:</strong> Tiempo de carga 5-6s | <strong>Después:</strong> Estimado 1.5-2s</p>
+  </section>
+
+  <!-- 4. Conclusión -->
+  <section>
+    <h2>4. Conclusión</h2>
+    <ul>
+      <li>Combina optimización técnica + estrategia visual y de contenidos.</li>
+      <li>Reposiciona Tuyu como marca emocional, confiable y elegante.</li>
+      <li>Resultados esperados: reducción de carga <2s, incremento de clics +20%, aumento de ventas online y fidelización.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Tuyu Flores | Presentación de plan ejecutivo | Redes sociales: Instagram, Facebook, Pinterest</p>
+  </footer>
+
+</body>
+</html>
